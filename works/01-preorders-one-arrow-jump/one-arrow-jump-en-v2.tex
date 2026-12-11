@@ -1,0 +1,561 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Cl}{Cl}
+
+\title{How far can added pairs enlarge a preorder?\\ Exact extremal values for preorders, partial orders and covers}
+\author{Pavel Hinkulov\\ \small Independent research}
+\date{December 2026 (v2: Section~\ref{sec:allext} added)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $R$ be a preorder on an $n$-element set $X$ and $E$ a set of $k$ pairs not in $R$. We determine the largest possible value $J_k(n)$ of
+$|\Cl(R\cup E)|-|R|$, where $\Cl$ is the reflexive transitive closure: for all $n\ge2$,
+$J_k(n)=\min\{n^2-3n+3k,\;n^2-2n+k,\;n^2-n\}$. For one pair this is $n^2-3n+3$, attained for $n\ge3$ exactly when $R$ consists of the
+loops, all pairs into some $b$ and all pairs out of some $a\ne b$, and the added pair is $(b,a)$. The upper bound rests on a lower bound
+for $|R|$ in terms of the numbers of minimal and maximal classes. We also prove sharp one-pair bounds for three restricted versions:
+$\lfloor n^2/4\rfloor$ when $R$ and its closure are partial orders, $(n-2)^2+1$ when the closure is not $X\times X$, and
+$\lfloor n^2/4\rfloor$ along a cover in the lattice of preorders. For $n\ge3$ (for $n=3$ by enumeration) we also determine all extremal configurations for every $k$ and their number; for $2k\le n$ it is $n!\,k^{n-2k-1}/(n-2k)!$. All values were checked by exhaustive enumeration for $n\le7$ (for $J_k$, all $k\le5$).
+\end{abstract}
+
+\noindent\textit{MSC 2020:} 06A06, 05C20, 05C35.\quad \textit{Keywords:} preorder, quasi-order, transitive closure, reachable pairs,
+extremal problem, strong connectivity augmentation, lattice of topologies.
+
+\section{Introduction}
+Let $X$ be a finite set with $|X|=n$. A \emph{preorder} on $X$ is a reflexive and transitive relation $R\subseteq X\times X$; we write $xRy$
+for $(x,y)\in R$ and $|R|$ for the number of pairs, loops included. The preorders on $X$ are exactly the sets of reachable pairs of digraphs on
+$X$ (each vertex reaching itself), and they correspond bijectively to topologies on $X$~\cite{sharp}; see~\cite[Section~1]{sw}. Their
+numbers are $1,4,29,355,6942,209527,9535241$ for $n=1,\dots,7$ (labelled, OEIS~A000798~\cite{oeis798}) and $1,3,9,33,139$ for $n\le5$ (up to
+isomorphism, OEIS~A001930~\cite{oeis1930}).
+
+For $a,b\in X$ put
+\[ D_b=\{x\in X: xRb\},\qquad U_a=\{y\in X: aRy\}, \]
+and write $\Cl(S)$ for the smallest preorder containing a relation $S\subseteq X\times X$. The \emph{classes} of $R$ are the classes of the
+equivalence relation $xRy\wedge yRx$; we write $[x]$ for the class of $x$. The classes are partially ordered by $[x]\le[y]$ iff $xRy$.
+
+\begin{lemma}[folklore]\label{lem:closure}
+For every preorder $R$ and every pair $(b,a)\in X\times X$, $\Cl(R\cup\{(b,a)\})=R\cup(D_b\times U_a)$.
+\end{lemma}
+\begin{proof}
+Every pair $(x,y)\in D_b\times U_a$ is forced, by $xRb$, $(b,a)$ and $aRy$. Conversely $R'=R\cup(D_b\times U_a)$ contains $(b,a)$, is
+reflexive, and is transitive: if $(x,y)\in D_b\times U_a$ and $yRz$, then $aRyRz$, so $(x,z)\in D_b\times U_a$; if $wRx$ and
+$(x,y)\in D_b\times U_a$, then $wRxRb$, so $(w,y)\in D_b\times U_a$; and two pairs of $D_b\times U_a$ compose to a pair of $D_b\times U_a$.
+(If $(b,a)\in R$, then $D_b\times U_a\subseteq R$ by transitivity, and the formula reduces to $\Cl(R)=R$.)
+\end{proof}
+
+So one added pair can force many others. For $n\ge2$ and $1\le k\le n^2-n$ we ask how many, and put
+\[ J_k(n)=\max\bigl\{\,|\Cl(R\cup E)|-|R|\;:\;R \text{ a preorder on } X,\ E\subseteq (X\times X)\setminus R,\ |E|=k\,\bigr\}, \]
+and $J(n)=J_1(n)$.
+
+\paragraph{Related work.} The set $W(n)$ of possible numbers of reachable pairs in a digraph on $n$ vertices, that is, of possible sizes of
+preorders on $n$ points, is studied by Swartz and Werner~\cite{sw}, who show how to determine $W(n)$ recursively and list $W(n)$ for $n\le12$
+in their Table~1. As stated in~\cite[Section~1]{sw}, $W(n)$ never includes integers in the range $[n^2-n+2,\,n^2-1]$, and for $n\ge5$ it does
+not meet $[n^2-2n+5,\,n^2-n]$ (Rao~\cite[Corollary~2]{rao}). Under the correspondence with topologies, covers of preorders are covers in the
+lattice of topologies on $X$ (Remark~\ref{rem:top}); for this lattice see Steiner~\cite{steiner} and the survey of Larson and
+Andima~\cite{la}, and for topologies on finite sets also~\cite{stephen}. On the algorithmic side, the maintenance of transitive closures under
+edge insertions goes back to Ibaraki and Katoh~\cite{ik}. These works ask which sizes occur, how the lattice is built, or how fast the closure
+can be maintained; they do not determine the extremal increases studied here. That a preorder whose partial order of classes has many
+minimal or many maximal classes needs many added pairs before its closure becomes $X\times X$ is the easy direction of a theorem of Eswaran
+and Tarjan~\cite{et} on making a digraph strongly connected (Lemma~\ref{lem:fullk}); what is new here is its combination with the lower
+bound on $|R|$ in Lemma~\ref{lem:count} and the exact values of $J(n)$ and $J_k(n)$. We did not find the values of $J(n)$ and $J_k(n)$ in
+the literature we checked.
+
+\paragraph{Results.} Theorem~\ref{thm:main} gives $J(n)=n^2-3n+3$ for all $n\ge2$ together with all extremal configurations.
+Section~\ref{sec:variants} proves sharp one-pair bounds for partial orders ($\lfloor n^2/4\rfloor$, Proposition~\ref{prop:po}), closures
+different from $X\times X$ ($(n-2)^2+1$, Proposition~\ref{prop:nf}) and covers in the lattice of preorders ($\lfloor n^2/4\rfloor$,
+Proposition~\ref{prop:cover}). Section~\ref{sec:k} determines $J_k(n)$ for all $n$ and $k$ (Theorem~\ref{thm:k}); in particular
+$J_2(n)=n^2-3n+6$ for $n\ge4$. Section~\ref{sec:allext} determines all extremal configurations for every $k$ and their number $N_k(n)$
+(Theorem~\ref{thm:allext}). Section~\ref{sec:remarks} collects remarks and the numerical data.
+
+\section{One added pair}
+
+\begin{theorem}\label{thm:main}
+For every $n\ge2$,
+\[ J(n)=n^2-3n+3. \]
+More precisely, let $R$ be a preorder on $X$, $|X|=n\ge2$, and $(b,a)\notin R$. Then
+\[ |\Cl(R\cup\{(b,a)\})|-|R|\le n^2-3n+3. \]
+For $n=2$ every such pair $(R,(b,a))$ attains the bound. For $n\ge3$ equality holds if and only if
+\[ R=\Delta_X\cup(X\times\{b\})\cup(\{a\}\times X),\qquad \Delta_X=\{(x,x):x\in X\}; \]
+this $R$ is a preorder with $|R|=3n-3$, and $\Cl(R\cup\{(b,a)\})=X\times X$. In particular, for $n\ge3$ there are exactly $n(n-1)$ extremal
+pairs $(R,(b,a))$, one for each ordered pair $a\ne b$.
+\end{theorem}
+
+\begin{proof}
+Put $d=|D_b|$, $u=|U_a|$ and $c=|D_b\cap U_a|$. By Lemma~\ref{lem:closure} the increase is
+\begin{equation}\label{eq:jump}
+j=|\Cl(R\cup\{(b,a)\})|-|R|=du-|R\cap(D_b\times U_a)|.
+\end{equation}
+Since $R$ is reflexive and $(b,a)\notin R$, we have $a\ne b$, $b\in D_b$ and $a\in U_a$.
+
+\emph{Case 1: $aRb$.} Then $a\in D_b$ and $b\in U_a$, so $a,b\in D_b\cap U_a$ and $d,u\ge2$. The set $R\cap(D_b\times U_a)$ contains the three
+sets
+\[ S_1=D_b\times\{b\},\qquad S_2=\{a\}\times U_a,\qquad S_3=\{(x,x):x\in D_b\cap U_a\}, \]
+since $xRb$ for $x\in D_b$, $aRy$ for $y\in U_a$, and $R$ is reflexive. They meet pairwise exactly in $S_1\cap S_2=\{(a,b)\}$,
+$S_1\cap S_3=\{(b,b)\}$ and $S_2\cap S_3=\{(a,a)\}$, and $S_1\cap S_2\cap S_3=\emptyset$ because $a\ne b$. By inclusion--exclusion
+$|S_1\cup S_2\cup S_3|=d+u+c-3$, so by~\eqref{eq:jump}
+\begin{equation}\label{eq:case1}
+j\le du-d-u-c+3 .
+\end{equation}
+Since $|D_b\cup U_a|\le n$, we have $c\ge d+u-n$, hence
+\begin{equation}\label{eq:case1b}
+j\le du-2d-2u+n+3=(d-2)(u-2)+n-1\le(n-2)^2+n-1=n^2-3n+3,
+\end{equation}
+using $2\le d,u\le n$.
+
+\emph{Case 2: not $aRb$.} Then $D_b\cap U_a=\emptyset$: a common element $x$ would give $aRx$ and $xRb$, hence $aRb$. So $d+u\le n$, and
+by~\eqref{eq:jump}
+\begin{equation}\label{eq:case2}
+j\le du\le\Bigl\lfloor\frac{n^2}{4}\Bigr\rfloor\le n^2-3n+3,
+\end{equation}
+since $n^2-3n+3-\frac{n^2}{4}=3\bigl(\frac n2-1\bigr)^2\ge0$.
+
+\emph{Attainment and the case $n=2$.} For $n=2$ the bound is $1$, and adding one pair to a preorder on two points always adds exactly that
+pair, so every $(R,(b,a))$ attains it. For general $n$, let $R=\Delta_X\cup(X\times\{b\})\cup(\{a\}\times X)$ with $a\ne b$: the loops, all
+pairs into the ``sink'' $b$ and all pairs out of the ``source'' $a$. It is transitive: the only pair leaving $b$ is $(b,b)$, so a composite
+$(x,b),(b,z)$ is $(x,b)\in R$; the pairs leaving $y\ne a$ are $(y,y)$ and $(y,b)$, so a composite $(a,y),(y,z)$ is $(a,z)\in R$; composites
+with loops are trivial. It has $n+(n-1)+(n-1)-1=3n-3$ pairs (the pair $(a,b)$ is counted twice), and $(b,a)\notin R$. Here $D_b=U_a=X$, so by
+Lemma~\ref{lem:closure} the closure is $X\times X$ and the increase is $n^2-(3n-3)=n^2-3n+3$.
+
+\emph{Equality for $n\ge3$.} Suppose $n\ge3$ and $j=n^2-3n+3$. In Case~2 we would have $j\le n^2/4<n^2-3n+3$, because $3(\frac n2-1)^2>0$
+for $n\ne2$; so Case~1 holds and every inequality in~\eqref{eq:case1} and~\eqref{eq:case1b} is an equality. Equality
+$(d-2)(u-2)=(n-2)^2$ with $0\le d-2,\,u-2\le n-2$ and $n-2\ge1$ forces $d=u=n$, i.e.\ $D_b=U_a=X$. Then $D_b\times U_a=X\times X$, and
+equality in~\eqref{eq:case1} says $R=R\cap(D_b\times U_a)=S_1\cup S_2\cup S_3=(X\times\{b\})\cup(\{a\}\times X)\cup\Delta_X$. Conversely this
+$R$ attains the bound, as shown above. Distinct ordered pairs $(a,b)$ give distinct extremal pairs, which gives the count $n(n-1)$.
+\end{proof}
+
+\begin{remark}
+In the extremal configuration the added pair $(b,a)$ is the reverse of the pair $(a,b)\in R$, and this single pair carries a preorder of size
+$3n-3$ to $X\times X$: in the new preorder $a$ lies below every $x$, every $x$ lies below $b$, and $b$ lies below $a$, so $X$ becomes one
+class. The value $n^2-3n+3=(n-1)^2-(n-1)+1$ is the term of index $n-1$ of the sequence $m^2-m+1$, OEIS~A002061~\cite{oeis2061}.
+\end{remark}
+
+\section{Three restricted versions}\label{sec:variants}
+
+\subsection{Partial orders}
+A \emph{partial order} is an antisymmetric preorder. For partial orders the answer comes from Case~2 of the proof above.
+
+\begin{lemma}\label{lem:anti}
+Let $R$ be a partial order and $(b,a)\notin R$. Then $\Cl(R\cup\{(b,a)\})$ is a partial order if and only if $(a,b)\notin R$.
+\end{lemma}
+\begin{proof}
+If $aRb$, the closure contains $(a,b)$ and $(b,a)$ with $a\ne b$, so it is not antisymmetric. Suppose $(a,b)\notin R$ and that the closure
+$R\cup(D_b\times U_a)$ contains $(x,y)$ and $(y,x)$ with $x\ne y$. Both pairs cannot lie in $R$. If $(x,y)\in D_b\times U_a$ and $(y,x)\in R$,
+then $aRyRxRb$ (similarly with $x$ and $y$ exchanged); if both lie in $D_b\times U_a$, then $aRxRb$ (from $x\in U_a$ via $(y,x)$ and
+$x\in D_b$ via $(x,y)$). In either case $aRb$, a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:po}
+Let $n\ge2$. If $R$ and $\Cl(R\cup\{e\})$ are partial orders on $X$ and $e\notin R$, then $|\Cl(R\cup\{e\})|-|R|\le\lfloor n^2/4\rfloor$,
+and the bound is attained.
+\end{proposition}
+\begin{proof}
+Write $e=(b,a)$. By Lemma~\ref{lem:anti}, $(a,b)\notin R$, so we are in Case~2 of the proof of Theorem~\ref{thm:main}, and~\eqref{eq:case2}
+gives the bound. For equality, split $X=A\sqcup B$ with $|A|=\lfloor n/2\rfloor$, $|B|=\lceil n/2\rceil$, pick $b\in A$, $a\in B$, and put
+$R=\Delta_X\cup(A\times\{b\})\cup(\{a\}\times B)$. The only pair leaving $b$ is $(b,b)$, and the only pair leaving $y\in B\setminus\{a\}$
+is $(y,y)$, so composites stay in $R$ as in the proof of Theorem~\ref{thm:main}. Every pair of $R$ that is not a loop ends in $b$ or starts in
+$a$; the reverse $(b,x)$ of a pair $(x,b)$ with $x\ne b$ does neither (as $a\ne b$), and likewise for the reverse of $(a,y)$ with $y\ne a$, so $R$
+is antisymmetric. So $R$ is a partial order with $(a,b)\notin R$ and $(b,a)\notin R$. Here $D_b=A$, $U_a=B$ and $R\cap(A\times B)=\emptyset$,
+so by Lemma~\ref{lem:closure} the closure is $R\cup(A\times B)$, a partial order by Lemma~\ref{lem:anti}, and the increase is
+$|A|\,|B|=\lfloor n^2/4\rfloor$.
+\end{proof}
+
+\subsection{Closures different from $X\times X$}
+In Theorem~\ref{thm:main} the extremal closure is always $X\times X$. The next two lemmas describe when a closure is $X\times X$ and what a
+preorder different from $X\times X$ looks like.
+
+\begin{lemma}\label{lem:full}
+Let $R$ be a preorder and $(b,a)\notin R$. Then $\Cl(R\cup\{(b,a)\})=X\times X$ if and only if $D_b=U_a=X$.
+\end{lemma}
+\begin{proof}
+If $D_b=U_a=X$, Lemma~\ref{lem:closure} gives $X\times X$. If $z\notin D_b$, then $(z,b)$ lies neither in $R$ nor in $D_b\times U_a$, so it
+is not in the closure; similarly for $(a,z)$ if $z\notin U_a$.
+\end{proof}
+
+\begin{lemma}\label{lem:split}
+If $T\ne X\times X$ is a preorder on $X$, there is a set $L$ with $\emptyset\ne L\ne X$ such that $T\cap\bigl(L\times(X\setminus L)\bigr)=\emptyset$.
+In particular $|T|\le n^2-|L|\,(n-|L|)\le n^2-n+1$.
+\end{lemma}
+\begin{proof}
+Pick $(y,x)\notin T$ and put $L=\{z:(z,x)\notin T\}$; then $y\in L$ and $x\notin L$. If $z\in L$, $w\notin L$ and $(z,w)\in T$, then $(w,x)\in T$
+gives $(z,x)\in T$, a contradiction. The last inequality holds because $1\le|L|\le n-1$.
+\end{proof}
+
+The bound $n^2-n+1$ is the first gap of $W(n)$ stated in~\cite[Section~1]{sw}; Lemma~\ref{lem:split} is its one-line proof.
+
+\begin{proposition}\label{prop:nf}
+Let $n\ge2$, $R$ a preorder on $X$ and $e\notin R$ with $\Cl(R\cup\{e\})\ne X\times X$. Then
+\[ |\Cl(R\cup\{e\})|-|R|\le(n-2)^2+1=n^2-4n+5, \]
+and the bound is attained.
+\end{proposition}
+\begin{proof}
+Write $e=(b,a)$ and use the notation of the proof of Theorem~\ref{thm:main}. In Case~2,~\eqref{eq:case2} gives $j\le\lfloor n^2/4\rfloor$,
+and $\lfloor n^2/4\rfloor\le(n-2)^2+1$: for $n=2,3$ both sides are equal ($1$ and $2$), and for $n\ge4$ we have
+$(n-2)^2+1-\frac{n^2}{4}=\frac14(3n-10)(n-2)>0$. In Case~1, $d,u\ge2$, and by Lemma~\ref{lem:full} at least one of $d,u$ is at most $n-1$;
+in particular Case~1 does not occur for $n=2$. As the bound~\eqref{eq:case1b} is symmetric in $d$ and $u$, we may assume $d\le n-1$. Then
+$0\le d-2\le n-3$ and $0\le u-2\le n-2$, so
+\[ j\le(d-2)(u-2)+n-1\le(n-3)(n-2)+n-1=n^2-4n+5. \]
+For equality with $n=2$ take $R=\Delta_X$: the closure of $R\cup\{e\}$ is $R\cup\{e\}\ne X\times X$, and the increase is $1$. For $n\ge3$ pick
+distinct $a,b,z\in X$ and put $R=\Delta_X\cup\bigl((X\setminus\{z\})\times\{b\}\bigr)\cup(\{a\}\times X)$. As in the proof of
+Theorem~\ref{thm:main}, the only pair leaving $b$ is $(b,b)$ and the pairs leaving $y\ne a$ are $(y,y)$ and, for $y\ne z$, $(y,b)$, so $R$ is
+transitive; it has $n+(n-2)+(n-1)-1=3n-4$ pairs, and $(b,a)\notin R$. Here $D_b=X\setminus\{z\}$ and $U_a=X$, so the closure is
+$R\cup\bigl((X\setminus\{z\})\times X\bigr)$, which has $n(n-1)+1$ pairs (the row of $z$ is $\{(z,z)\}$) and is not $X\times X$. The increase is
+$n^2-n+1-(3n-4)=n^2-4n+5$.
+\end{proof}
+
+\subsection{Covers in the lattice of preorders}
+The preorders on $X$, ordered by inclusion, form a lattice. We write $R\lessdot R'$ if $R'$ \emph{covers} $R$, i.e.\ $R\subsetneq R'$ and no
+preorder lies strictly between them.
+
+\begin{lemma}\label{lem:cover}
+Let $R\subsetneq R'$ be preorders. Then $R\lessdot R'$ if and only if $\Cl(R\cup\{e\})=R'$ for every $e\in R'\setminus R$.
+\end{lemma}
+\begin{proof}
+If $R\lessdot R'$ and $e\in R'\setminus R$, then $R\subsetneq\Cl(R\cup\{e\})\subseteq R'$, so $\Cl(R\cup\{e\})=R'$. Conversely, a preorder $Q$
+with $R\subsetneq Q\subseteq R'$ contains some $e\in R'\setminus R$, hence $Q\supseteq\Cl(R\cup\{e\})=R'$.
+\end{proof}
+
+\begin{proposition}\label{prop:cover}
+Let $n\ge2$ and $R\lessdot R'$ be preorders on $X$. For every $(b,a)\in R'\setminus R$,
+\[ R'\setminus R=[b]\times[a], \]
+and the classes $[b]$, $[a]$ of $R$ are disjoint. Hence $|R'|-|R|\le\lfloor n^2/4\rfloor$, and the bound is attained.
+\end{proposition}
+\begin{proof}
+By Lemmas~\ref{lem:cover} and~\ref{lem:closure}, $R'=R\cup(D_b\times U_a)$. Let $(x,y)\in R'\setminus R$. By Lemma~\ref{lem:cover},
+$(b,a)\in\Cl(R\cup\{(x,y)\})=R\cup(D_x\times U_y)$, and $(b,a)\notin R$, so $bRx$ and $yRa$. Together with $(x,y)\in D_b\times U_a$, i.e.\ $xRb$
+and $aRy$, this gives $x\in[b]$ and $y\in[a]$. Conversely, if $(x,y)\in[b]\times[a]$, then $xRb$ and $aRy$, so $(x,y)\in D_b\times U_a\subseteq
+R'$; and $(x,y)\notin R$, since $xRy$ would give $bRxRyRa$. Hence $R'\setminus R=[b]\times[a]$. The classes $[b]$ and $[a]$ are disjoint, since a
+common element would give $bRa$. Therefore $|R'|-|R|=|[b]|\,|[a]|\le\lfloor n^2/4\rfloor$.
+
+For equality, split $X=A\sqcup B$ with $|A|=\lfloor n/2\rfloor$, $|B|=\lceil n/2\rceil$, and let $R=(A\times A)\cup(B\times B)$ and
+$R'=R\cup(A\times B)$. For every $(x,y)\in A\times B$ we have $D_x=A$ and $U_y=B$, so $\Cl(R\cup\{(x,y)\})=R'$ by Lemma~\ref{lem:closure}, and
+$R\lessdot R'$ by Lemma~\ref{lem:cover}. The increase is $|A|\,|B|=\lfloor n^2/4\rfloor$.
+\end{proof}
+
+\begin{remark}
+For partial orders the analogous question is trivial: if $R\subsetneq R'$ are partial orders, every preorder between them is antisymmetric, so
+$R'$ covers $R$ among partial orders exactly when it does so among preorders, and then Proposition~\ref{prop:cover} gives
+$R'\setminus R=\{(b,a)\}$, because the classes of a partial order are single points. A cover of partial orders adds exactly one pair.
+\end{remark}
+
+\begin{remark}\label{rem:top}
+Under the correspondence between preorders and topologies recalled in~\cite[Section~1]{sw} (see~\cite{sharp}), a preorder $R$ gives the
+topology $T(R)$ whose open sets are the unions of the sets $\{j: iRj\}$, that is, the up-sets of $R$. If $R\subseteq R'$, every up-set of $R'$
+is an up-set of $R$, so $T(R')\subseteq T(R)$; conversely, $T(R')\subseteq T(R)$ implies that the smallest $R'$-up-set containing $i$ is an
+$R$-up-set, hence contains $\{j:iRj\}$, so $R\subseteq R'$. Thus $R\mapsto T(R)$ reverses inclusion, covers of preorders correspond to covers
+in the lattice of topologies on $X$ (see~\cite{steiner,la}), and $|R|$ is the invariant $\sum_i|\{j:iRj\}|$ of $T(R)$ described
+in~\cite[Section~1]{sw}. Proposition~\ref{prop:cover} therefore bounds the change of this invariant along one cover of topologies by
+$\lfloor n^2/4\rfloor$.
+\end{remark}
+
+\section{Several added pairs}\label{sec:k}
+In this section we determine $J_k(n)$ for all $n\ge2$ and $1\le k\le n^2-n$. The constructions generalise the extremal example of
+Theorem~\ref{thm:main}.
+
+\begin{proposition}\label{prop:k}
+For $n\ge2$ and $1\le k\le n^2-n$,
+\[ J_k(n)\ge\min\{\,n^2-3n+3k,\;n^2-2n+k,\;n^2-n\,\}. \]
+\end{proposition}
+\begin{proof}
+Note that $n^2-3n+3k\le n^2-2n+k$ iff $2k\le n$, and $n^2-2n+k\le n^2-n$ iff $k\le n$.
+
+\emph{Case $2k\le n$.} Split $X$ into blocks $B_1,\dots,B_k$ with $|B_i|\ge2$, choose distinct $s_i,t_i\in B_i$, and let $R$ be the union of
+the preorders $\Delta_{B_i}\cup(B_i\times\{t_i\})\cup(\{s_i\}\times B_i)$ of Theorem~\ref{thm:main} on the blocks; $R$ is a preorder (there are
+no pairs between blocks) with $|R|=\sum_i(3|B_i|-3)=3n-3k$. Let $E=\{(t_i,s_{i+1}):1\le i\le k\}$, indices modulo $k$. For $k=1$ the pair
+$(t_1,s_1)$ is not in $R$ because $t_1$ is a sink: the only pair of $R$ leaving $t_1$ is $(t_1,t_1)$, and $s_1\ne t_1$. For $k\ge2$ the pairs of
+$E$ join different blocks, so they are not in $R$, and they are distinct because the $t_i$ are distinct. In $R\cup E$ every $x\in B_i$ reaches
+$t_i$, then $s_{i+1}$, and from there every element of $B_{i+1}$; so every element reaches every element, $\Cl(R\cup E)=X\times X$, and the
+increase is $n^2-3n+3k$.
+
+\emph{Case $n<2k\le 2n$.} Then $k\ge2$. Split $X$ into $n-k$ blocks of size $2$ and $2k-n$ blocks of size $1$, so $k$ blocks in all; on a
+block $\{s_i,t_i\}$ of size $2$ take the three pairs $(s_i,s_i),(t_i,t_i),(s_i,t_i)$, and on a block of size $1$ put $s_i=t_i$ and take its loop.
+Then $|R|=3(n-k)+(2k-n)=2n-k$, and with $E$ as before (pairs between different blocks, distinct and not in $R$) the same argument gives
+$\Cl(R\cup E)=X\times X$ and the increase $n^2-2n+k$.
+
+\emph{Case $k>n$.} Take $R=\Delta_X$ and let $E$ contain the $n$ pairs $(x_1,x_2),\dots,(x_{n-1},x_n),(x_n,x_1)$ of a cyclic ordering of $X$
+together with any $k-n$ further pairs off the diagonal. Then $\Cl(R\cup E)=X\times X$ and the increase is $n^2-n$.
+\end{proof}
+
+The matching upper bound rests on a lower bound for $|R|$. Call a class of $R$ \emph{minimal} (\emph{maximal}) if it is minimal (maximal) in
+the partial order of classes.
+
+\begin{lemma}\label{lem:count}
+Let $R$ be a preorder on $X$ with $\alpha$ minimal and $\beta$ maximal classes, $i$ of which are both minimal and maximal. Then
+\[ |R|\ge 3n-2(\alpha+\beta)+\max(\alpha,\beta)+i. \]
+Consequently, for an integer $k\ge1$, if $\alpha\le k$ and $\beta\le k$, then $|R|\ge\max(3n-3k,\;2n-k)$.
+\end{lemma}
+\begin{proof}
+Let $A$ and $B$ be the unions of the minimal and of the maximal classes, $\mathcal C$ the set of classes contained in $A\cup B$, $r=|\mathcal C|=
+\alpha+\beta-i$ and $m=|A\cup B|$. The following four families of pairs lie in $R$:
+\begin{enumerate}
+\item[(1)] $C\times C$ for each $C\in\mathcal C$;
+\item[(2)] the loops $(x,x)$ with $x\notin A\cup B$;
+\item[(3)] for each $x\notin A$, one pair $(y_x,x)$ with $y_x\in A$, $y_xRx$ and $y_x\notin[x]$ (below the class $[x]$ there is a minimal class,
+different from $[x]$ because $[x]$ is not minimal);
+\item[(4)] for each $x\notin A\cup B$, one pair $(x,z_x)$ with $z_x\in B$, $xRz_x$ and $z_x\notin[x]$.
+\end{enumerate}
+The families are pairwise disjoint: the pairs in (1) and (2) lie inside a class, those in (3) and (4) join different classes; (1) and (2) differ
+because $x\notin A\cup B$ in (2); the pairs in (3) have distinct second coordinates, those in (4) distinct first coordinates, and a pair in (3)
+starts in $A$ while a pair in (4) starts outside $A\cup B$. Since $(n-m)+(n-|A|)+(n-m)=3n-3m+|B\setminus A|$, we get
+\[ |R|\ge\sum_{C\in\mathcal C}|C|^2+3n-3m+|B\setminus A|=3n+\sum_{C\in\mathcal C}\bigl(|C|^2-3|C|\bigr)+|B\setminus A|\ge3n-2r+|B\setminus A|, \]
+because $t^2-3t\ge-2$ for every integer $t\ge1$. The set $B\setminus A$ contains the $\beta-i$ maximal classes that are not minimal, so
+$|R|\ge3n-2(\alpha+\beta-i)+\beta-i$. The same argument with minimal and maximal classes exchanged (pairs $(x,z_x)$ for $x\notin B$ and
+$(y_x,x)$ for $x\notin A\cup B$) gives $|R|\ge3n-2(\alpha+\beta-i)+\alpha-i$, and together $|R|\ge3n-2(\alpha+\beta)+\max(\alpha,\beta)+i$.
+
+For the consequence put $s=\alpha+\beta\le2k$. Then $\max(\alpha,\beta)\ge s/2$, and $i\ge s-n$ because the $s-i$ classes in $\mathcal C$ are
+disjoint and nonempty. Hence $|R|\ge3n-\frac32s+i$, which is at least $3n-\frac32s\ge3n-3k$ and at least $2n-\frac s2\ge2n-k$.
+\end{proof}
+
+The next lemma is the easy direction of the theorem of Eswaran and Tarjan~\cite{et} on the minimum number of arcs that make a digraph
+strongly connected; we include its short proof.
+
+\begin{lemma}[easy direction of~\cite{et}]\label{lem:fullk}
+Let $R$ be a preorder and $E$ a set of $k\ge1$ pairs not in $R$ with $\Cl(R\cup E)=X\times X$. Then $R$ has at most $k$ minimal and at most
+$k$ maximal classes.
+\end{lemma}
+\begin{proof}
+As $E\ne\emptyset$, $R\ne X\times X$, so every class is a proper subset of $X$. Let $C$ be a minimal class, $u\notin C$ and $v\in C$. A path from
+$u$ to $v$ in the digraph $R\cup E$ contains an arc $(w,z)$ with $w\notin C$ and $z\in C$. If $(w,z)\in R$, then $[w]\le[z]=C$, so $[w]=C$ by
+minimality, which is false; hence $(w,z)\in E$ and its head lies in $C$. Distinct minimal classes are disjoint, so they receive distinct arcs of
+$E$, and there are at most $k$ of them. The argument for maximal classes uses tails instead of heads.
+\end{proof}
+
+\begin{theorem}\label{thm:k}
+For $n\ge2$ and $1\le k\le n^2-n$,
+\[ J_k(n)=\min\{\,n^2-3n+3k,\;n^2-2n+k,\;n^2-n\,\}=
+\begin{cases} n^2-3n+3k, & 2k\le n,\\ n^2-2n+k, & n\le 2k\le 2n,\\ n^2-n, & k\ge n.\end{cases} \]
+\end{theorem}
+\begin{proof}
+The lower bound is Proposition~\ref{prop:k}, and $J_k(n)\le n^2-n$ because $R\supseteq\Delta_X$. Put $h(n,k)=\min\{n^2-3n+3k,\,n^2-2n+k\}$; we
+show $|\Cl(R\cup E)|-|R|\le h(n,k)$ for every preorder $R$ on $n\ge2$ points and every set $E$ of $k\ge1$ pairs not in $R$, by induction on
+$n$. Let $T=\Cl(R\cup E)$.
+
+\emph{If $T=X\times X$}, Lemmas~\ref{lem:fullk} and~\ref{lem:count} give $|R|\ge\max(3n-3k,2n-k)$, so the increase $n^2-|R|$ is at most
+$h(n,k)$.
+
+\emph{If $T\ne X\times X$}, take $L$ as in Lemma~\ref{lem:split}, and put $L'=X\setminus L$, $p=|L|$, $q=|L'|$, so $p,q\ge1$ and $p+q=n$. Since
+$R\cup E\subseteq T$, no pair of $R\cup E$ goes from $L$ to $L'$. Hence a path in the digraph $R\cup E$ that starts in $L$ stays in $L$, and a path
+that ends in $L'$ lies in $L'$. Therefore $T\cap(L\times L)$ is the closure of $R_L\cup E_L$ on $L$, where $R_L=R\cap(L\times L)$ and
+$E_L=E\cap(L\times L)$, and similarly for $L'$; and $T\cap(L\times L')=\emptyset$. With $k_1=|E_L|$ and $k_2=|E_{L'}|$ the increase is the sum of
+the increases on $L$ and on $L'$ and of at most $pq$ new pairs in $L'\times L$:
+\[ |T|-|R|\le g(p,k_1)+g(q,k_2)+pq, \]
+where $g(m,j)$ bounds the increase on a part with $m$ points and $j$ added pairs: $g(m,0)=0$, and $g(m,j)=h(m,j)$ for $j\ge1$ by the
+induction hypothesis (then $2\le m<n$). We check that the right-hand side is at most
+both $n^2-3n+3k$ and $n^2-2n+k$; recall $k_1+k_2\le k$.
+\begin{itemize}
+\item $k_1=k_2=0$: $pq\le n^2/4$, and $n^2/4\le n^2-3n+3$ (the difference is $3(\frac n2-1)^2$) and $n^2/4\le(n-1)^2=n^2-2n+1$ for $n\ge2$.
+\item $k_1,k_2\ge1$: then $p,q\ge2$, and $p^2-3p+3k_1+q^2-3q+3k_2+pq=n^2-pq-3n+3(k_1+k_2)<n^2-3n+3k$; likewise
+$p^2-2p+k_1+q^2-2q+k_2+pq=n^2-pq-2n+k_1+k_2<n^2-2n+k$.
+\item $k_1\ge1$, $k_2=0$: then $2\le p\le n-1$ and $n\ge3$, and $p^2-3p+3k_1+pq=p(n-3)+3k_1\le(n-1)(n-3)+3k_1=n^2-3n+3k_1-(n-3)\le n^2-3n+3k$;
+likewise $p^2-2p+k_1+pq=p(n-2)+k_1\le(n-1)(n-2)+k_1=n^2-2n+k_1-(n-2)\le n^2-2n+k$. The case $k_1=0$, $k_2\ge1$ is symmetric.
+\end{itemize}
+In every case $|T|-|R|\le h(n,k)$, which completes the induction. For $n=2$ only the first item can occur in the second case, so no separate
+base case is needed.
+\end{proof}
+
+\begin{corollary}\label{cor:j2}
+$J_2(n)=n^2-3n+6$ for $n\ge4$, while $J_2(2)=2$ and $J_2(3)=5$. Similarly $J_3(n)=n^2-3n+9$ for $n\ge6$, while $J_3(5)=18<19$. In
+particular the condition $2k\le n$ cannot be dropped from the first expression.
+\end{corollary}
+\begin{proof}
+Immediate from Theorem~\ref{thm:k}.
+\end{proof}
+
+For $k=1$, Theorem~\ref{thm:k} gives a second proof of the bound in Theorem~\ref{thm:main}; the direct proof of Section~2 also yields the
+extremal configurations. Lemma~\ref{lem:count} is sharp: equality holds for $\Delta_X$ ($\alpha=\beta=i=n$) and for the block preorders of
+Proposition~\ref{prop:k}.
+
+\section{All extremal configurations for $k$ pairs}\label{sec:allext}
+Call $(R,E)$ \emph{extremal} if $|\Cl(R\cup E)|-|R|=J_k(n)$, and let $N_k(n)$ be the number of extremal pairs. For $k=1$ Theorem~\ref{thm:main}
+gives $N_1(n)=n(n-1)$ for $n\ge3$. For $k\le n$ the constructions in the proof of Proposition~\ref{prop:k} turn out to be all extremal configurations, up to relabelling the
+blocks along the cycle; for $k>n$ they are all pairs with $R=\Delta_X$ and $E$ strongly connected (not only a Hamiltonian cycle plus further pairs).
+
+\begin{theorem}\label{thm:allext}
+Let $n\ge4$ and $1\le k\le n^2-n$. A pair $(R,E)$ is extremal if and only if $\Cl(R\cup E)=X\times X$ and one of the following holds.
+\begin{enumerate}
+\item[(a)] $2k\le n$: there are a partition $X=B_1\sqcup\dots\sqcup B_k$ with $|B_i|\ge2$ and distinct $s_i,t_i\in B_i$ such that
+$R=\bigcup_i\bigl(\Delta_{B_i}\cup(B_i\times\{t_i\})\cup(\{s_i\}\times B_i)\bigr)$ and $E=\{(t_i,s_{\sigma(i)}):1\le i\le k\}$ for a
+$k$-cycle $\sigma$ of $\{1,\dots,k\}$ ($\sigma=\mathrm{id}$ for $k=1$).
+\item[(b)] $n\le2k\le2n$: $R=\Delta_X\cup\{(s_1,t_1),\dots,(s_{n-k},t_{n-k})\}$ for $2(n-k)$ distinct points, and, labelling the
+remaining $2k-n$ points $s_i=t_i$ ($n-k<i\le k$), $E=\{(t_i,s_{\sigma(i)}):1\le i\le k\}$ for a $k$-cycle $\sigma$ of $\{1,\dots,k\}$.
+\item[(c)] $k\ge n$: $R=\Delta_X$ and the digraph $E$ is strongly connected.
+\end{enumerate}
+Consequently
+\[
+N_k(n)=\begin{cases}\dfrac{n!\,k^{\,n-2k-1}}{(n-2k)!}, & 2k\le n,\\[2mm]
+\dfrac{n!\,(k-1)!}{(2k-n)!\,(n-k)!}, & n\le 2k\le 2n,\\[2mm]
+\text{the number of strongly connected loopless digraphs on $X$ with $k$ arcs}, & k\ge n,\end{cases}
+\]
+and the expressions agree where the cases overlap ($n!/k$ at $2k=n$, and $(n-1)!$ at $k=n$).
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: $T=\Cl(R\cup E)=X\times X$.} In the proof of Theorem~\ref{thm:k}, the case $T\ne X\times X$ gives a strict inequality for
+$n\ge4$: in the first item $pq\le n^2/4<n^2-3n+3\le n^2-3n+3k$ and $n^2/4<(n-1)^2\le n^2-2n+k$; in the second item the bound is smaller by
+$pq>0$ (using $k_1+k_2\le k$); in the third item it is smaller by at least $n-3>0$, respectively $n-2>0$. This covers $k\le n$, where
+$J_k(n)=\min\{n^2-3n+3k,n^2-2n+k\}$. If $k>n$ and $T\ne X\times X$, then $|T|\le n^2-n+1$ by Lemma~\ref{lem:split} and $|R|\ge n$, so the
+increase is at most $n^2-2n+1<n^2-n=J_k(n)$. Hence an extremal pair has $T=X\times X$, the increase equals $n^2-|R|$, and $|R|$ is as small as
+possible: $|R|=3n-3k$ or $2n-k$ (the bounds of Lemma~\ref{lem:count} under Lemma~\ref{lem:fullk}) for $k\le n$, and $|R|=n$ (reflexivity) for
+$k\ge n$. Conversely every pair listed in (a)--(c) has $T=X\times X$ and this size of $R$ (proof of Proposition~\ref{prop:k}, after relabelling
+the blocks along $\sigma$; for every $k$-cycle the $k$ pairs of $E$ are distinct and not in $R$), so it is extremal. It remains to show that nothing else attains these sizes.
+
+\emph{Step 2: $k\ge n$.} $|R|=n$ means $R=\Delta_X$, and $T=X\times X$ means that $E$ is strongly connected.
+
+\emph{Step 3: $2k\le n$.} By Lemma~\ref{lem:fullk}, $\alpha,\beta\le k$. In the chain
+$|R|\ge3n-2(\alpha+\beta)+\max(\alpha,\beta)+i\ge3n-\tfrac32s+i\ge3n-3k$ ($s=\alpha+\beta\le2k$) from the proof of Lemma~\ref{lem:count}
+every inequality is an equality, so $\alpha=\beta=k$, $i=0$, and the counting in that proof is exact, in both versions (they give the same
+bound because $\alpha=\beta$). Thus every class in $\mathcal C$ has $|C|^2-3|C|=-2$, i.e.\ $|C|\in\{1,2\}$, and $R$ is exactly the union of
+the families (1)--(4), for any admissible choice of the elements $y_x$ and $z_x$; in particular these elements are unique (a second
+admissible choice $y'$ would put $(y',x)$ in $R$ but not in the union). A minimal class $C$ with two points is impossible: since
+$i=0$, some $x$ lies above $C$, and transitivity puts $(y,x)\in R$ for both $y\in C$, whereas family (3) contains only one pair of $R$ that
+enters $x$ from $A$ and the other families contain no such pair. By the exchanged version, maximal classes are singletons too, and the middle
+classes are singletons because family (2) contains only loops there. So $R$ is a partial order whose strict pairs are: for each
+$x\notin A$ one pair $(y_x,x)$ with $y_x\in A$, and for each $x\notin A\cup B$ one pair $(x,z_x)$ with $z_x\in B$. Transitivity of
+$y_x\,R\,x\,R\,z_x$ forces $(y_x,z_x)\in R$, so $y_x=y_{z_x}$. The map $B\to A$, $b\mapsto y_b$, is onto: if no $b$ had $y_b=a$, nothing
+would lie above $a$ (an element $x\notin A\cup B$ above $a$ has $y_{z_x}=y_x=a$), contradicting $i=0$. As $|A|=|B|=k$ it is a bijection, and
+$R$ is the union of the $k$ preorders $\Delta_{B_i}\cup(B_i\times\{t_i\})\cup(\{s_i\}\times B_i)$ on the blocks
+$B_i=\{s_i,t_i\}\cup\{x:z_x=t_i\}$, where $t_i\in B$ and $s_i=y_{t_i}$. By the proof of Lemma~\ref{lem:fullk}, the $k$ pairs of $E$ have
+distinct heads in the $k$ minimal classes and distinct tails in the $k$ maximal classes, so $E=\{(t_i,s_{\sigma(i)})\}$ for a permutation
+$\sigma$, and $R\cup E$ is strongly connected exactly when $\sigma$ is one cycle. This is (a).
+
+\emph{Step 4: $n\le2k\le2n$.} Now $|R|\ge3n-\tfrac32s+i$ and $i\ge s-n$ give $|R|\ge2n-\tfrac s2\ge2n-k$, so equality forces $s=2k$,
+$\alpha=\beta=k$, $i=2k-n$, and $|\mathcal C|=s-i=n$: the minimal and maximal classes are $n$ singletons covering $X$. Thus every point is
+minimal or maximal, $R$ is a partial order of height at most $2$ with $2k-n$ isolated points and $n-k$ points of each other kind, and its
+$|R|-n=n-k$ strict pairs must cover the $n-k$ non-isolated minimal and the $n-k$ non-isolated maximal points, so they form a perfect matching.
+As in Step 3, $E$ maps the $k$ maximal classes bijectively onto the $k$ minimal classes, and strong connectivity means a single cycle. This is (b).
+
+\emph{Step 5: counting.} In (a), the exponential generating function of one block with its ordered pair $(s_i,t_i)$ is
+$\sum_{m\ge2}m(m-1)x^m/m!=x^2e^x$, so the number of $R$ is $n![x^n](x^2e^x)^k/k!=n!\,k^{n-2k}/\bigl(k!\,(n-2k)!\bigr)$, and each has $(k-1)!$
+cyclic permutations. In (b) the matching of $n-k$ ordered pairs can be chosen in $n!/\bigl((2k-n)!\,(n-k)!\bigr)$ ways, again with $(k-1)!$
+cycles. In (c) at $k=n$ every in- and out-degree of a strongly connected digraph with $n$ arcs is at least $1$, hence exactly $1$, so it is a
+permutation consisting of one cycle: there are $(n-1)!$ of them. The parametrisations are injective: in (a) and (b) the blocks are the
+connected components of $R$, $s_i$ and $t_i$ are the unique minimum and maximum of a block, and $E$ determines $\sigma$.
+\end{proof}
+
+\begin{remark}\label{rem:allext}
+For $n=3$ the characterisation and the formulas also hold ($N_1=6$, $N_2=6$, $N_3=2$, $N_4=9$), by enumeration of the sets of extremal pairs
+(for $n\le5$, $k\le6$ the enumerated sets coincide with those described in (a)--(c)); the proof needs $n\ge4$ only in Step~1, whose third item
+is not strict at $n=3$. For $n=2$, $k=1$ there are $4$ extremal pairs (Theorem~\ref{thm:main}), not $2$. Table~\ref{tab:next} lists $N_k(n)$ for $n\le8$;
+all entries for $n\le7$ were computed by exhaustive enumeration before the formulas were found, and the entries for $n=8$, $k\le4$ were
+predicted from the formulas, recorded, and then computed (agreement in all cases). The case $k=n-1$ gives $N_{n-1}(n)=n!$: $R$ is $\Delta_X$
+plus one pair $(a,b)$, and $E$ completes $(a,b)$ to a Hamiltonian cycle.
+\end{remark}
+
+\begin{table}[ht]\centering\small
+\caption{Number $N_k(n)$ of extremal pairs $(R,E)$ by exhaustive enumeration (all listed entries were computed; $n=8$ for $k\le4$ only).}\label{tab:next}
+\begin{tabular}{rrrrrrrrr}\toprule
+$n\backslash k$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\\midrule
+3 & 6 & 6 & 2 & 9 & & & & \\
+4 & 12 & 12 & 24 & 6 & 84 & 316 & & \\
+5 & 20 & 120 & 120 & 120 & 24 & 720 & 6440 & \\
+6 & 30 & 720 & 240 & 1080 & 720 & 120 & 6480 & 107850\\
+7 & 42 & 3360 & 5040 & 5040 & 10080 & 5040 & & \\
+8 & 56 & 13440 & 60480 & 10080 & & & & \\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Remarks and data}\label{sec:remarks}
+
+\paragraph{Consistency with the known gaps.} In Theorem~\ref{thm:main} a preorder of size $3n-3$ is carried by one pair to $X\times X$, of size
+$n^2$; in Proposition~\ref{prop:nf} a preorder of size $3n-4$ is carried to size $n^2-n+1$. Both are consistent with the gap
+$[n^2-n+2,\,n^2-1]$ of $W(n)$ (as stated in~\cite[Section~1]{sw}; see Lemma~\ref{lem:split}). Our bounds concern the \emph{difference} between
+the sizes before and after a forced closure, not the set of sizes.
+
+\paragraph{Incremental closure.} In the setting of incremental transitive closure~\cite{ik}, Theorem~\ref{thm:k} says that inserting $k$
+edges into a digraph whose reachability relation (loops included) is known creates at most $\min\{n^2-3n+3k,\,n^2-2n+k,\,n^2-n\}$ new
+reachable pairs; already for $k=1$, $\Theta(n^2)$ new pairs can appear.
+
+\paragraph{Algebraic reading.} Let $K$ be a field or a commutative ring, and for a relation $S$ let $A_S$ be the set of matrices in
+$M_n(K)$ supported on $S$. If $R$ is a preorder, $A_R$ is a $K$-subalgebra containing the identity (the incidence algebra of the preorder, a
+standard object). The subalgebra generated by $A_R$ and one further matrix unit $E_{ba}$ contains $E_{xb}E_{ba}E_{ay}=E_{xy}$ for all
+$(x,y)\in D_b\times U_a$, so it contains $A_{\Cl(R\cup\{(b,a)\})}$; and $A_{\Cl(R\cup\{(b,a)\})}$ is itself a subalgebra, because
+$\Cl(R\cup\{(b,a)\})$ is transitive. Hence the generated subalgebra equals $A_{\Cl(R\cup\{(b,a)\})}$, and Theorem~\ref{thm:main} says that
+adjoining one matrix unit raises the rank of $A_R$ as a free $K$-module by at most $n^2-3n+3$; by Theorem~\ref{thm:k}, adjoining $k$ matrix
+units raises it by at most $\min\{n^2-3n+3k,\,n^2-2n+k,\,n^2-n\}$.
+
+\paragraph{Small values.} Tables~\ref{tab:small} and~\ref{tab:k} list the computed maxima. In Table~\ref{tab:small} the columns
+``preorders'' and ``sizes not attained'' are a check of the programs against OEIS~A000798~\cite{oeis798} and Table~1 of~\cite{sw}; all other
+entries agree with Theorems~\ref{thm:main} and~\ref{thm:k} and Propositions~\ref{prop:po}, \ref{prop:nf}, \ref{prop:cover}. The numbers of
+extremal pairs $(R,e)$ for $J$ are $4,6,12,20,30,42$ for $n=2,\dots,7$, in agreement with Theorem~\ref{thm:main}.
+
+\begin{table}[htb]
+\centering\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}cclcccc@{}}
+\toprule
+$n$ & preorders & sizes not attained & $J$ & $J_{\mathrm{po}}$ & $J_{\mathrm{nf}}$ & $J_{\mathrm{cov}}$\\
+\midrule
+2 & 4 & --- & 1 & 1 & 1 & 1\\
+3 & 29 & 8 & 3 & 2 & 2 & 2\\
+4 & 355 & 14, 15 & 7 & 4 & 5 & 4\\
+5 & 6942 & 20, 22--24 & 13 & 6 & 10 & 6\\
+6 & 209527 & 29, 30, 32--35 & 21 & 9 & 17 & 9\\
+7 & 9535241 & 36, 40--42, 44--48 & 31 & 12 & 26 & 12\\
+\midrule
+proved & & & $n^2-3n+3$ & $\lfloor n^2/4\rfloor$ & $(n-2)^2+1$ & $\lfloor n^2/4\rfloor$\\
+\bottomrule
+\end{tabular}
+\caption{One added pair, exhaustive enumeration for $n=2,\dots,7$. $J_{\mathrm{po}}$: $R$ and the closure are partial orders;
+$J_{\mathrm{nf}}$: the closure is not $X\times X$; $J_{\mathrm{cov}}$: covers $R\lessdot R'$.}\label{tab:small}
+\end{table}
+
+\begin{table}[htb]
+\centering\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$n$ & $k=1$ & $k=2$ & $k=3$ & $k=4$ & $k=5$\\
+\midrule
+2 & 1 & 2 & --- & --- & ---\\
+3 & 3 & 5 & 6 & 6 & 6\\
+4 & 7 & 10 & 11 & 12 & 12\\
+5 & 13 & 16 & 18 & 19 & 20\\
+6 & 21 & 24 & 27 & 28 & 29\\
+7 & 31 & 34 & 37 & 39 & 40\\
+\bottomrule
+\end{tabular}
+\caption{$J_k(n)$ by exhaustive enumeration (with exact pruning, Section~\ref{sec:comp}); every entry equals
+$\min\{n^2-3n+3k,\,n^2-2n+k,\,n^2-n\}$.}\label{tab:k}
+\end{table}
+
+\section{Computations}\label{sec:comp}
+All values in Tables~\ref{tab:small} and~\ref{tab:k} were obtained by exhaustive enumeration with two independent programs. A C program
+generates the preorders on $n\le7$ points without repetition by adding one point at a time, computes closures by Lemma~\ref{lem:closure},
+tests covers by Lemma~\ref{lem:cover}, and computes $J_k$ exactly, skipping a preorder $R$ only when $n^2-|R|$ does not exceed the best value
+found so far; it also checks the inequality of Lemma~\ref{lem:count} for every preorder on $n\le7$ points and Lemma~\ref{lem:fullk} for all
+$(R,E)$ with $n\le6$, $k\le3$. A Python program generates the preorders on $n\le6$ points by successive one-pair closures, computes all
+closures by Warshall's algorithm (so it also checks Lemma~\ref{lem:closure}), tests covers from the definition, confirms the characterisation
+of extremal pairs in Theorem~\ref{thm:main}, checks Lemma~\ref{lem:count}, and computes $J_k(n)$ for $n\le6$, $k\le4$. Code: ancillary files
+of the arXiv version. The counts $N_k(n)$ of Section~\ref{sec:allext} were computed by a modification of the C program that counts the pairs attaining $J_k(n)$ (file \texttt{anc-v2/ext\_count.c}, run for $n\le8$, at $n=8$ for $k\le4$) and, for $n\le5$, by an independent Python program
+(\texttt{anc-v2/count\_ext.py}); \texttt{anc-v2/charset\_check.py} compares the sets of extremal pairs with Theorem~\ref{thm:allext} for
+$n\le5$, $k\le6$.
+
+\small\setlength{\itemsep}{0pt}
+\begin{thebibliography}{11}\setlength{\itemsep}{1pt}
+\bibitem{et} K.~P.~Eswaran and R.~E.~Tarjan, Augmentation problems, \emph{SIAM J. Comput.} 5 (1976), no.~4, 653--665,
+\url{https://doi.org/10.1137/0205044}.
+\bibitem{ik} T.~Ibaraki and N.~Katoh, On-line computation of transitive closures of graphs, \emph{Inform. Process. Lett.} 16 (1983),
+95--97.
+\bibitem{la} R.~E.~Larson and S.~J.~Andima, The lattice of topologies: a survey, \emph{Rocky Mountain J. Math.} 5 (1975), no.~2, 177--198.
+\bibitem{oeis798} OEIS Foundation, The On-Line Encyclopedia of Integer Sequences, sequence A000798 (number of labelled preorders,
+equivalently topologies, on $n$ points), \url{https://oeis.org/A000798}.
+\bibitem{oeis1930} OEIS Foundation, The On-Line Encyclopedia of Integer Sequences, sequence A001930 (number of preorders on $n$ points up to
+isomorphism), \url{https://oeis.org/A001930}.
+\bibitem{oeis2061} OEIS Foundation, The On-Line Encyclopedia of Integer Sequences, sequence A002061 (central polygonal numbers
+$n^2-n+1$), \url{https://oeis.org/A002061}.
+\bibitem{rao} A.~R.~Rao, The number of reachable pairs in a digraph, \emph{Discrete Math.} 306 (2006), no.~14, 1595--1600.
+\bibitem{sharp} H.~Sharp, Jr., Quasi-orderings and topologies on finite sets, \emph{Proc. Amer. Math. Soc.} 17 (1966), 1344--1349.
+\bibitem{steiner} A.~K.~Steiner, The lattice of topologies: structure and complementation, \emph{Trans. Amer. Math. Soc.} 122 (1966),
+no.~2, 379--398.
+\bibitem{stephen} D.~Stephen, Topology on finite sets, \emph{Amer. Math. Monthly} 75 (1968), no.~7, 739, \url{https://doi.org/10.2307/2315186}.
+\bibitem{sw} E.~Swartz and N.~J.~Werner, On the number of reachable pairs in a digraph, \emph{Australas. J. Combin.} 77(2) (2020),
+184--223.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,461 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\QQ}{\widehat{\widehat{Q}}_n}
+\DeclareMathOperator{\spec}{spec}
+
+\title{Secular equations, the top eigenvalue and periodicity\\ for the twice punctured hypercube}
+\author{Pavel Hinkulov\\ Independent research}
+\date{v3, December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\QQ$ be the $n$-cube graph with an antipodal pair of vertices deleted. Its adjacency spectrum was recently described by
+Kim, Reiner and Schoenzeit in terms of the characteristic polynomials $K(x)$, $L(x)$, $M(x)$ of the Kac matrix and two of its principal
+submatrices. The antipodal map splits the adjacency matrix of $\QQ$ into two blocks $B_+$, $B_-$ of size $2^{n-1}-1$. We show that the
+characteristic polynomial of $B_\pm$ is an explicit product of linear factors times a ``radial'' factor $R_\pm(x)$, whose roots are the zeros of
+the secular function $f_{0/1}(\lambda)=\sum_{j\equiv 0/1\ (2)}\binom nj/(\lambda-n+2j)$, one in each interval between consecutive poles. It follows that
+$M(x)=4^{1-n}K(x)f_0(x)f_1(x)=R_+(x)R_-(x)$. The same resolvent computation recovers the identity $KM=L^2-(n!)^2$ and the value
+$L(n-2m)=(-1)^m n!$ of Kim--Reiner--Schoenzeit, and gives a short proof of the sign alternation from which they derive the interlacing of the
+positive roots of $M$ and $K$. For the defect $\delta=n-\lambda_{\max}(\QQ)$ (the distance of the largest eigenvalue from $n$) we prove explicit two-sided bounds which give
+$\delta\,2^{n-1}/n=1+O(1/n)$. Finally, for $n\ge3$ the block $B_\pm$ is periodic (that is, $e^{-itB_\pm}$ is a scalar matrix for some $t\neq0$) if and only
+if $n\in\{3,4\}$, and the graph $\QQ$ itself is periodic if and only if $n=3$.
+\end{abstract}
+
+\section{Introduction}
+Let $Q_n$ be the hypercube graph on $\Z_2^n$, with adjacency matrix $A=A_{Q_n}$, and let $\QQ=Q_n\setminus\{0^n,1^n\}$ be the graph obtained by
+deleting an antipodal pair of vertices. For $n\ge3$ this is the graph of the graphical zonotope of the $n$-cycle (for $n=2$ it consists of two isolated vertices); this motivated the recent note of
+Kim, Reiner and Schoenzeit~\cite{krs}. We use their notation: $x_k=n-2k$ $(0\le k\le n)$ are the eigenvalues of $Q_n$ (with multiplicities
+$\binom nk$, see~\cite[\S1.4.6]{bh}); $K$ is the $(n+1)\times(n+1)$ tridiagonal Kac matrix with $K_{k,k+1}=n-k$, $K_{k+1,k}=k+1$, by which $A$ acts on
+radial functions; $L$ and $M$ are its principal submatrices obtained by deleting the first row and column, respectively the first and the last rows
+and columns; and $K(x)$, $L(x)$, $M(x)$ are their characteristic polynomials.
+
+\paragraph{What is proved in \cite{krs}.} Kim, Reiner and Schoenzeit treat both $\QQ$ and the once punctured cube $\widehat Q_n=Q_n\setminus\{0^n\}$, whose radial part has characteristic polynomial $L(x)$, and they describe the action of the symmetric group $S_n$ on all eigenspaces. Their Theorem~4 states: (i) $K,L,M$ have simple roots,
+symmetric about $0$; (ii) the roots of $K$ are the $x_k$; (iii), (iv) the roots of $L$ strictly interlace those of $K$, and the roots of $M$ those of $L$;
+(v) the positive (negative) roots of $M$ strictly interlace the positive (negative) roots of $K$; (vi), (vii) the eigenvalues of $\QQ$ are the $x_k$,
+$1\le k\le n-1$, with multiplicity $\binom nk-1$, carried by explicit eigenspaces common to $Q_n$, $\widehat Q_n$ and $\QQ$, together with the simple roots of
+$M(x)$, whose eigenvectors are radial. The proof of~(v) is the subtle part; it goes through the identity $K(x)M(x)=L(x)^2-(n!)^2$ (Desnanot--Jacobi),
+$L(x_m)=(-1)^m n!$ (their Lemma~5), and an explicit formula for $L'(x_m)$ (their Lemma~6), and it establishes the sign alternation
+$\operatorname{sign}M(x_m)=(-1)^m$ for $0\le m<n/2$ (their~(7)). The note does not use the antipodal symmetry, contains no secular equation and no
+asymptotics of the top eigenvalue, and does not discuss periodicity.
+
+\paragraph{What is added here.} The antipodal map $J\colon v\mapsto v\oplus1^n$ is an automorphism of $\QQ$, and the adjacency matrix splits into
+blocks $B_+$, $B_-$ on $J$-even and $J$-odd functions. We use the resolvent of $Q_n$ (a rank-one perturbation in each sector, as for the secular
+equation of Golub~\cite{golub} and Bunch--Nielsen--Sorensen~\cite{bns}) to prove:
+\begin{itemize}
+\item Theorem~\ref{thm:secular}: the complete spectrum of $B_\pm$, with the radial factor $R_\pm$ given by a secular equation;
+\item Proposition~\ref{prop:M}: $M(x)=4^{1-n}K(x)f_0(x)f_1(x)=R_+(x)R_-(x)$, which recovers the identity $KM=L^2-(n!)^2$ and Lemma~5 of~\cite{krs};
+  Corollary~\ref{cor:sign}: a closed formula for $M(x_m)$ which gives a short direct proof of the sign alternation~(7) of~\cite{krs};
+\item Theorem~\ref{thm:gap}: the defect $\delta=n-\lambda_{\max}(\QQ)$ satisfies explicit bounds, and $\delta\,2^{n-1}/n\to1$;
+\item Theorem~\ref{thm:period} and Corollary~\ref{cor:graph}: periodicity of $B_\pm$ holds exactly for $n\in\{3,4\}$, and of $\QQ$ exactly for $n=3$.
+\item Theorem~\ref{thm:pow2}: $R_+$ is irreducible over $\Q$ for every $n=2^\ell$ (Eisenstein at $2$ after $x=2y+2$).
+\end{itemize}
+The method (the resolvent of a distance-regular graph, a rank-one compression in each symmetry sector) is standard, and several ingredients are
+classical: $L(x)/K(x)=[(x-K)^{-1}]_{00}=2^{-n}\sum_k\binom nk/(x-x_k)$ is the Stieltjes transform of the binomial distribution, the orthogonality
+measure of the Krawtchouk polynomials (Markov's theorem; cf.\ the references in~\cite[Remark~8]{krs}); $K(x)\,[(x-K)^{-1}]_{0n}=n!$ is the corner
+cofactor of a tridiagonal matrix, the product of its superdiagonal entries; and $M=R_+R_-$ is the usual splitting of the centrosymmetric matrix $M$
+into its parts on reversal-even and reversal-odd vectors. What we regard as added is: the sector-wise secular equation with the explicit integer part
+(Theorem~\ref{thm:secular}), the closed formula for $M(x_m)$ with the direct proof of~(7) (Corollary~\ref{cor:sign}), the explicit bounds for $\delta$
+(Theorem~\ref{thm:gap}), the periodicity results (Theorem~\ref{thm:period}, Corollary~\ref{cor:graph}) and the irreducibility of $R_+$ for $n=2^\ell$ (Theorem~\ref{thm:pow2}). We did not find these statements in the
+literature we checked: \cite{krs} and its references, and searches for the twice punctured cube and for vertex-deleted hypercubes.
+
+\paragraph{Status of the statements.} Proven here, with complete proofs: Lemma~\ref{lem:jacobi} (standard), Theorem~\ref{thm:secular},
+Proposition~\ref{prop:M}, Corollaries~\ref{cor:sign}, \ref{cor:graph}, Theorems~\ref{thm:gap}, \ref{thm:period}, Remarks~\ref{rem:distance}, \ref{rem:once}, Proposition~\ref{prop:irrcert} (part (b) computer-assisted: finite certificates,
+Section~\ref{sec:checks} and ancillary files), and Theorem~\ref{thm:pow2}.
+Known: the unsplit integer part of the spectrum and Theorem~4 of~\cite{krs} (we reprove parts of it). Numeric: Observation~\ref{obs:second}
+and the checks of Section~\ref{sec:checks}, with their ranges. Conjecture: Conjecture~\ref{conj:irr}.
+
+\paragraph{Index convention.} $n$ is always the dimension of the cube, so $B_\pm$ has size $2^{n-1}-1$.
+
+\section{Preliminaries}
+\paragraph{Resolvent of the cube.} For $S\subseteq\{1,\dots,n\}$ let $\chi_S(v)=(-1)^{\sum_{i\in S}v_i}$. The $\chi_S$ form an orthogonal basis of
+$\R^{\Z_2^n}$ and $A\chi_S=x_{|S|}\chi_S$ (Cartesian product of $n$ copies of $K_2$, \cite[\S1.4.6]{bh}; \cite[Prop.~1]{krs}). Hence the orthogonal
+projection onto the $x_k$-eigenspace has entries $E_k(v,w)=2^{-n}\sum_{|S|=k}\chi_S(v\oplus w)=2^{-n}K_k(d(v,w))$, where $K_k$ is the Krawtchouk
+polynomial~\cite[Ch.~5]{ms} and $d$ is the Hamming distance. We only need $K_k(0)=\binom nk$ and $K_k(n)=(-1)^k\binom nk$. Thus, for
+$G(\lambda)=(\lambda-A)^{-1}$ and $\lambda\notin\{x_k\}$,
+\begin{equation}\label{eq:resolvent}
+G_{0^n0^n}(\lambda)=2^{-n}\sum_{k=0}^n\frac{\binom nk}{\lambda-x_k},\qquad G_{0^n1^n}(\lambda)=2^{-n}\sum_{k=0}^n\frac{(-1)^k\binom nk}{\lambda-x_k},
+\end{equation}
+and $G_{1^n1^n}=G_{0^n0^n}$. Define the two \emph{secular functions}
+\[
+f_0(\lambda)=\sum_{j\ \mathrm{even}}\frac{\binom nj}{\lambda-x_j},\qquad f_1(\lambda)=\sum_{j\ \mathrm{odd}}\frac{\binom nj}{\lambda-x_j},\qquad
+\text{so that}\quad G_{0^n0^n}\pm G_{0^n1^n}=2^{1-n}f_{0/1}.
+\]
+For $\pi\in\{0,1\}$ put $P_\pi(\lambda)=\prod_{j\equiv\pi\,(2)}(\lambda-x_j)$, $e_\pi=\#\{0\le j\le n:\ j\equiv\pi\}$ (so $e_0=\lfloor n/2\rfloor+1$,
+$e_1=\lceil n/2\rceil$), and
+\[
+R_+(\lambda)=2^{1-n}P_0(\lambda)f_0(\lambda),\qquad R_-(\lambda)=2^{1-n}P_1(\lambda)f_1(\lambda).
+\]
+$R_\pm$ is a polynomial of degree $e_\pi-1$, monic because $\sum_{j\equiv\pi}\binom nj=2^{n-1}$ ($\pi=0$ for $+$, $\pi=1$ for $-$). Also
+$P_0P_1=K(x)$ by~\cite[Thm.~4(ii)]{krs}.
+
+\begin{lemma}[complementary minors]\label{lem:jacobi}
+Let $X$ be an invertible real or complex $N\times N$ matrix and $S\subseteq\{1,\dots,N\}$ with complement $S^c$. Then
+$\det X_{S^cS^c}=\det X\cdot\det\,(X^{-1})_{SS}$. In particular, if $A$ is real symmetric, $u$ a unit vector, $A_u$ the compression of $A$ to $u^\perp$ and
+$\lambda\notin\spec A$, then $\det(\lambda-A_u)=\det(\lambda-A)\,\langle u,(\lambda-A)^{-1}u\rangle$.
+\end{lemma}
+\begin{proof}
+This is Jacobi's identity; see~\cite{bs}. For completeness: order the indices so that $S$ comes last and write $X=\begin{pmatrix}P&Q\\ R&T\end{pmatrix}$ with
+$P=X_{S^cS^c}$. If $P$ is invertible, then $\det X=\det P\cdot\det(T-RP^{-1}Q)$ \cite[Thm.~2.7.1(ii)]{bh}, and inverting the block factorization \cite[Thm.~2.7.1(i)]{bh} gives $(X^{-1})_{SS}=(T-RP^{-1}Q)^{-1}$; together these give
+the claim. If $P$ is singular, apply this to $X+\varepsilon I$ for small $\varepsilon\ne0$ (both sides are continuous in $\varepsilon$ near $0$).
+For the second statement take an orthonormal basis with $u$ first and $S=\{1\}$.
+\end{proof}
+
+\section{The secular equation for the two sectors}
+Let $V=\R^{\Z_2^n}$, $V^\pm=\{g:\ g\circ J=\pm g\}$, and let $W\subset V$ be the functions vanishing at $0^n$ and $1^n$, so that
+$A_{\QQ}$ is the compression of $A$ to $W$. Since $J$ commutes with $A$ and preserves $\{0^n,1^n\}$, $A_{\QQ}$ commutes with $J$ and
+$W=W^+\oplus W^-$ with $W^\pm=W\cap V^\pm$. Let $B_\pm$ be the restriction of $A_{\QQ}$ to $W^\pm$. In the orthonormal basis
+$(e_v\pm e_{Jv})/\sqrt2$, one vector for each orbit $\{v,Jv\}\neq\{0^n,1^n\}$, the matrix of $B_\pm$ has the integer entries
+$A_{vw}\pm A_{v,Jw}$. For $n\ge3$, $B_+$ is the adjacency matrix of the folded $n$-cube $Q_n/J$ (for $n=5$ see~\cite[\S9.1.7]{bh}) with one vertex
+deleted, and $B_-$ is the adjacency matrix of a signed graph on the same vertex set.
+
+\begin{theorem}[secular equation]\label{thm:secular}
+Let $n\ge2$, $\sigma\in\{+,-\}$ and $\pi=0$ for $\sigma=+$, $\pi=1$ for $\sigma=-$. Then
+\begin{equation}\label{eq:charpoly}
+\det(\lambda-B_\sigma)=\prod_{\substack{1\le j\le n-1\\ j\equiv\pi\ (2)}}(\lambda-x_j)^{\binom nj-1}\cdot R_\sigma(\lambda).
+\end{equation}
+$R_\sigma$ has integer coefficients and $e_\pi-1$ simple real roots, namely the zeros of $f_\pi$, exactly one in each open interval
+$(x_{j+2},x_j)$ with $j\equiv\pi$, $0\le j\le n-2$; no root of $R_\sigma$ equals any $x_j$ with $j\equiv\pi$. (By Corollary~\ref{cor:sign}, an $x_m$ with $m\not\equiv\pi$ is a root of $R_\sigma$ only if $n$ is even and $m=n/2$, i.e.\ $x_m=0$.) Thus the spectrum of $B_\sigma$ consists of the integers
+$x_j$, $j\equiv\pi$, $1\le j\le n-1$, with multiplicity $\binom nj-1$, and of the simple eigenvalues given by the roots of $R_\sigma$.
+\end{theorem}
+
+\begin{proof}
+Let $u_\pm=(e_{0^n}\pm e_{1^n})/\sqrt2\in V^\pm$. For $g\in V^\pm$ we have $g(1^n)=\pm g(0^n)$, hence $\langle g,u_\pm\rangle=\sqrt2\,g(0^n)$, so
+$W^\pm=V^\pm\cap u_\pm^\perp$ and $B_\pm$ is the compression of $A|_{V^\pm}$ to $u_\pm^\perp$. Since $\chi_S\circ J=(-1)^{|S|}\chi_S$, the operator
+$A|_{V^\sigma}$ has the eigenvalues $x_k$, $k\equiv\pi$, with multiplicities $\binom nk$. By Lemma~\ref{lem:jacobi} applied in $V^\sigma$ and
+by~\eqref{eq:resolvent}, for $\lambda\notin\{x_k\}$,
+\[
+\begin{aligned}
+\det(\lambda-B_\sigma)&=\prod_{k\equiv\pi}(\lambda-x_k)^{\binom nk}\,\langle u_\sigma,G(\lambda)u_\sigma\rangle
+=\prod_{k\equiv\pi}(\lambda-x_k)^{\binom nk}\,\bigl(G_{0^n0^n}\pm G_{0^n1^n}\bigr)\\
+&=\prod_{k\equiv\pi}(\lambda-x_k)^{\binom nk-1}\,R_\sigma(\lambda).
+\end{aligned}
+\]
+Both sides are polynomials, so the identity holds for all $\lambda$; the factors with $k\in\{0,n\}$ have exponent $0$. This is~\eqref{eq:charpoly}. As a
+quotient of a monic integer polynomial by a monic integer polynomial, $R_\sigma$ has integer coefficients.
+
+For $j\equiv\pi$, $R_\sigma(x_j)=2^{1-n}\binom nj\prod_{i\equiv\pi,\,i\ne j}(x_j-x_i)\neq0$, so no root of $R_\sigma$ is a pole of $f_\pi$ and the roots of
+$R_\sigma$ are the zeros of $f_\pi$. On each interval $(x_{j+2},x_j)$ the function $f_\pi$ is continuous with
+$f_\pi'(\lambda)=-\sum_{i\equiv\pi}\binom ni(\lambda-x_i)^{-2}<0$, tends to $+\infty$ at $x_{j+2}$ and to $-\infty$ at $x_j$; so it has exactly one zero
+there. These are $e_\pi-1=\deg R_\sigma$ distinct zeros, hence all the roots of $R_\sigma$, and they are simple.
+\end{proof}
+
+\begin{remark}\label{rem:secular}
+(a) Taking $\sigma=+$ and $\sigma=-$ together, Theorem~\ref{thm:secular} gives the spectrum of $\QQ$ described in~\cite[Thm.~4(vi),(vii)]{krs}, and
+says in addition which sector carries each eigenvalue: $x_j$ lies in the sector $(-1)^j$ (in agreement with the eigenvectors $E_u-E_v$, $|u|=|v|=j$, of
+\cite[Prop.~2]{krs}, which have $J$-parity $(-1)^j$), and the radial eigenvalues split into the roots of $R_+$ and of $R_-$.
+(b) The poles with $\binom nj-1\ge1$ are all $x_j$ with $1\le j\le n-1$, including the extreme ones of the given parity (for example $x_1=n-2$ and
+$x_{n-1}=-(n-2)$ when $\sigma=-$ and $n$ is even); only $x_0=n$ and $x_n=-n$ disappear.
+(c) If $n$ is even, then $f_\pi(-\lambda)=-f_\pi(\lambda)$, so $0$ is a root of $R_\sigma$ whenever $0$ is not a pole of $f_\pi$, i.e.\ for
+$\pi\not\equiv n/2\pmod2$. For $n=3$ the radial roots are $2$ ($\sigma=+$) and $-2$ ($\sigma=-$). For $3\le n\le20$ these are the only rational roots of $R_\pm$
+(Section~\ref{sec:checks}), and for $5\le n\le120$ this also follows from Proposition~\ref{prop:irrcert}(b).
+(d) The roots of $R_\sigma$ can be computed to any precision by bisection or a safeguarded Newton method in each interval; one evaluation of $f_\pi$
+costs $O(n)$ operations. Since the top root of $R_+$ lies within about $n2^{1-n}$ of the pole $x_0$ (Theorem~\ref{thm:gap}), the working precision must
+grow linearly in $n$.
+\end{remark}
+
+\begin{remark}[a pair at any distance]\label{rem:distance}
+The same argument applies to any two vertices $y,z$ at distance $d$. The translation $\tau\colon v\mapsto v\oplus y\oplus z$ is an automorphism of $Q_n$
+exchanging $y$ and $z$, and $\chi_S\circ\tau=(-1)^{S\cdot(y\oplus z)}\chi_S$. Hence on the $\tau$-sector $\varepsilon=\pm1$ the eigenvalue $x_k$ has
+multiplicity $m_k^\varepsilon=\frac12\bigl(\binom nk+\varepsilon K_k(d)\bigr)$, and Lemma~\ref{lem:jacobi} with $u=(e_y+\varepsilon e_z)/\sqrt2$ gives
+\[
+\det\bigl(\lambda-B^{(d)}_\varepsilon\bigr)=\prod_k(\lambda-x_k)^{m_k^\varepsilon}\cdot2^{-n}\sum_k\frac{\binom nk+\varepsilon K_k(d)}{\lambda-x_k}.
+\]
+So the integer part consists of the $x_k$ with $m_k^\varepsilon>0$, with multiplicity $m_k^\varepsilon-1$, and the remaining eigenvalues are the zeros
+of the secular sum, one between any two consecutive $x_k$ with $m_k^\varepsilon>0$. For $d=n$ this is Theorem~\ref{thm:secular}.
+\end{remark}
+
+\section{The polynomial $M(x)$}
+\begin{proposition}\label{prop:M}
+For every $n\ge2$,
+\[
+M(x)=4^{1-n}K(x)f_0(x)f_1(x)=R_+(x)\,R_-(x),
+\]
+\[
+L(x)=2^{-n}K(x)\bigl(f_0(x)+f_1(x)\bigr),\qquad 2^{-n}K(x)\bigl(f_0(x)-f_1(x)\bigr)=n!.
+\]
+In particular the roots of $M$ are the zeros of $f_0$ together with the zeros of $f_1$, and $K(x)M(x)=L(x)^2-(n!)^2$.
+\end{proposition}
+
+\begin{proof}
+Let $U\subset V$ be the space of radial functions, with basis $\mathbf e_k$ = indicator of $\{v:|v|=k\}$. It is $A$-invariant and
+$A\mathbf e_k=(k+1)\mathbf e_{k+1}+(n-k+1)\mathbf e_{k-1}$ \cite[\S3]{krs}, so $A|_U$ has matrix $K$ and, for $x\notin\{x_k\}$, $(x-A)^{-1}|_U$ has matrix
+$(x-K)^{-1}$. Since $\mathbf e_0=e_{0^n}$ and $\mathbf e_n=e_{1^n}$, reading off the values of $(x-A)^{-1}\mathbf e_0$ and $(x-A)^{-1}\mathbf e_n$ at the
+vertices $0^n$ and $1^n$ gives
+\[
+[(x-K)^{-1}]_{00}=[(x-K)^{-1}]_{nn}=G_{0^n0^n}(x),\qquad [(x-K)^{-1}]_{0n}=[(x-K)^{-1}]_{n0}=G_{0^n1^n}(x).
+\]
+Lemma~\ref{lem:jacobi} with $X=x-K$ and $S=\{0,n\}$ gives
+$M(x)=K(x)\bigl(G_{0^n0^n}^2-G_{0^n1^n}^2\bigr)=K(x)\,2^{1-n}f_0\cdot2^{1-n}f_1$, and since $K=P_0P_1$ this equals $R_+R_-$. With $S=\{0\}$ it gives
+$L(x)=K(x)G_{0^n0^n}=2^{-n}K(f_0+f_1)$. Finally $D(x):=K(x)G_{0^n1^n}(x)=2^{-n}\sum_k(-1)^k\binom nk\prod_{i\ne k}(x-x_i)$ is a polynomial of degree at
+most $n$, and since $K'(x_m)=\prod_{i\ne m}2(i-m)=(-1)^m2^n\,m!\,(n-m)!$,
+\[
+D(x_m)=2^{-n}(-1)^m\tbinom nm K'(x_m)=n!\qquad(0\le m\le n),
+\]
+so $D\equiv n!$. Then $KM=K^2(G_{0^n0^n}^2-G_{0^n1^n}^2)=L^2-D^2=L^2-(n!)^2$.
+\end{proof}
+
+\begin{remark}[the once punctured cube]\label{rem:once}
+Lemma~\ref{lem:jacobi} with $u=e_{0^n}$ gives $\det(\lambda-A_{\widehat Q_n})=\prod_k(\lambda-x_k)^{\binom nk}G_{0^n0^n}(\lambda)
+=\prod_{1\le k\le n}(\lambda-x_k)^{\binom nk-1}L(\lambda)$, with $L=2^{-n}K(f_0+f_1)=2^{-n}\sum_k\binom nk\prod_{j\neq k}(\lambda-x_j)$. So the radial
+eigenvalues of $\widehat Q_n$ are the zeros of the single secular function $f_0+f_1=\sum_k\binom nk/(\lambda-x_k)$, exactly one in each interval
+$(x_{k+1},x_k)$, $0\le k\le n-1$, by the argument of Theorem~\ref{thm:secular}. This is a direct proof of~\cite[Thm.~4(iii)]{krs} and of the
+description of the spectrum of $\widehat Q_n$ in~\cite[Thm.~4(vi),(vii)]{krs}.
+\end{remark}
+
+\begin{corollary}\label{cor:sign}
+For $0\le m\le n$,
+\[
+L(x_m)=(-1)^m\,n!,\qquad M(x_m)=(-1)^m\,2^{1-n}\,n!\sum_{i\not\equiv m\ (2)}\frac{\binom ni}{i-m}.
+\]
+For $0\le m<n/2$ the last sum is positive, hence $\operatorname{sign}M(x_m)=(-1)^m$; for $n/2<m\le n$ it is negative, and for $m=n/2$ it is $0$.
+Consequently, if $m\not\equiv\pi$, then $x_m$ is a root of $R_\sigma$ if and only if $m=n/2$.
+\end{corollary}
+
+\begin{proof}
+$L(x_m)=2^{-n}\binom nmK'(x_m)=(-1)^mn!$ by Proposition~\ref{prop:M}. For $M$, let $\pi\equiv m$. In $K(x)f_\pi(x)$ only the term
+$\binom nmK(x)/(x-x_m)$ survives at $x=x_m$, with value $\binom nmK'(x_m)$, while $f_{1-\pi}$ is regular at $x_m$ and
+$f_{1-\pi}(x_m)=\sum_{i\not\equiv m}\binom ni/(2(i-m))$. Hence $M(x_m)=4^{1-n}\binom nmK'(x_m)f_{1-\pi}(x_m)$, which is the stated formula.
+For positivity, group the terms $i=m\pm t$ with $t$ odd and positive:
+\[
+\sum_{i\not\equiv m}\frac{\binom ni}{i-m}=\sum_{t\ \mathrm{odd}\ \ge1}\frac{\binom n{m+t}-\binom n{m-t}}{t}
+\]
+(binomial coefficients with lower index outside $[0,n]$ are $0$). If $m<n/2$ and $t>0$, then $|m+t-n/2|<n/2-m+t=|m-t-n/2|$, and $\binom ni$ is strictly
+decreasing in $|i-n/2|$ on $0\le i\le n$; hence every term is $\ge0$, and the term $t=1$ is $>0$ because $m+1\le n$.
+Writing $\Sigma(m)$ for the sum, the substitution $i\mapsto n-i$ (which preserves the condition $i\not\equiv m$ when $m$ is replaced by $n-m$) gives
+$\Sigma(m)=-\Sigma(n-m)$; this gives the sign for $m>n/2$ and $\Sigma(n/2)=0$. Finally, if $m\not\equiv\pi$, then $P_\pi(x_m)\neq0$ and
+$R_\sigma(x_m)=2^{1-n}P_\pi(x_m)f_\pi(x_m)$ with $f_\pi(x_m)=\sum_{i\equiv\pi}\binom ni/(2(i-m))=\Sigma(m)/2$.
+\end{proof}
+
+\begin{remark}
+The sign alternation $\operatorname{sign}M(x_m)=(-1)^m$, $0\le m<n/2$, is~(7) in~\cite{krs}; there it is derived from Lemmas~5 and~6 and the
+Desnanot--Jacobi identity, and it gives Theorem~4(v) of~\cite{krs}. Corollary~\ref{cor:sign} gives a short direct proof. Differentiating
+$KM=L^2-(n!)^2$ at $x_m$ gives $K'(x_m)M(x_m)=2L(x_m)L'(x_m)$; with $L(x_m)=(-1)^mn!$, $K'(x_m)=(-1)^m2^n\,m!\,(n-m)!$ and the formula
+$L'(x_m)=(-1)^m2^{n-1}\sum_{j=m}^{n-m-1}j!\,(n-1-j)!$ of \cite[Lemma~6, (16)]{krs} ($0\le m<n/2$) one obtains a second expression,
+\[
+M(x_m)=(-1)^m\binom nm\sum_{j=m}^{n-m-1}j!\,(n-1-j)!\qquad(0\le m<n/2).
+\]
+Comparing it with Corollary~\ref{cor:sign} proves, for $0\le m<n/2$, the identity
+\[
+\binom nm\sum_{j=m}^{n-m-1}j!\,(n-1-j)!=2^{1-n}\,n!\sum_{i\not\equiv m\ (2)}\frac{\binom ni}{i-m}.
+\]
+\end{remark}
+
+\section{The top eigenvalue}
+\begin{theorem}\label{thm:gap}
+Let $n\ge4$ and let $\lambda_{\max}$ be the largest eigenvalue of $\QQ$. Then $\lambda_{\max}=\lambda_{\max}(B_+)$ is the largest root of $R_+$, and
+the defect $\delta=n-\lambda_{\max}$ satisfies $0<\delta<1$ and the exact equation
+\begin{equation}\label{eq:delta}
+\delta=\frac1{S(\delta)},\qquad S(c)=\sum_{j\ \mathrm{even},\ 2\le j\le n}\frac{\binom nj}{2j-c}.
+\end{equation}
+Consequently $1/S(1)<\delta<1/S(0)$, and
+\[
+\frac{(n+1)(n+2)}{n(n+10)}\ <\ \frac{2^{n-1}}{n}\,\delta\ <\ \frac{2^n(n+1)}{n\,(2^n-n-1)}.
+\]
+In particular $\delta\,2^{n-1}/n=1+O(1/n)$ and $\delta\,2^{n-1}/n\to1$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:secular}, the integer eigenvalues of $B_+$ are at most $x_2=n-4$, the largest root of $R_+$ lies in $(x_2,x_0)=(n-4,n)$, the
+eigenvalues of $B_-$ are at most $x_1=n-2$ (the radial ones lie below $x_1$). Write the largest root of $R_+$ as $n-\delta$ with $0<\delta<4$.
+Then $f_0(n-\delta)=-1/\delta+S(\delta)=0$, which is~\eqref{eq:delta}. On $[0,4)$ every term of $S$ is positive and increasing, so
+$\delta=1/S(\delta)<1/S(0)$, and $S(0)\ge\binom n2/4\ge3/2$ for $n\ge4$; thus $\delta<1$, $n-\delta>n-1>n-2$, and $\lambda_{\max}=n-\delta$. From
+$0<\delta<1$ we get $S(0)<S(\delta)<S(1)$, i.e.\ $1/S(1)<\delta<1/S(0)$.
+
+Upper bound. Using $\binom nj/(j+1)=\binom{n+1}{j+1}/(n+1)$,
+\[
+S(0)=\sum_{j\ \mathrm{even}\ge2}\frac{\binom nj}{2j}>\sum_{j\ \mathrm{even}\ge2}\frac{\binom nj}{2(j+1)}=\frac{1}{2(n+1)}\sum_{i\ \mathrm{odd}\ge3}\binom{n+1}i=\frac{2^n-n-1}{2(n+1)},
+\]
+so $2^{n-1}\delta/n<2^{n-1}/(nS(0))<2^n(n+1)/(n(2^n-n-1))$.
+
+Lower bound. For $j\ge2$, $\frac1{2j-1}=\frac1{2(j+1)}+\frac{3}{2(j+1)(2j-1)}$ and $2j-1\ge\frac34(j+2)$, so
+$\frac1{2j-1}\le\frac1{2(j+1)}+\frac{2}{(j+1)(j+2)}$. With $\binom nj/((j+1)(j+2))=\binom{n+2}{j+2}/((n+1)(n+2))$,
+\[
+S(1)\le\frac{2^n-n-1}{2(n+1)}+\frac{2}{(n+1)(n+2)}\sum_{j\ \mathrm{even}\ge2}\binom{n+2}{j+2}<\frac{2^{n-1}}{n+1}+\frac{2^{n+2}}{(n+1)(n+2)}
+=\frac{2^{n-1}(n+10)}{(n+1)(n+2)},
+\]
+using $\sum_{i\ \mathrm{even}}\binom{n+2}i=2^{n+1}$. Hence $2^{n-1}\delta/n>2^{n-1}/(nS(1))>(n+1)(n+2)/(n(n+10))$. Both bounds are $1+O(1/n)$.
+\end{proof}
+
+\begin{observation}[Numeric]\label{obs:second}
+For $4\le n\le40$ and $n\in\{50,60,80,100,150,200,300,500,1000\}$ we computed $\delta$ from~\eqref{eq:delta} by bisection in high precision (and, for
+$4\le n\le10$, against the dense matrix). The quantity $n\bigl(1-\delta2^{n-1}/n\bigr)$ equals $1.172$, $1.130$, $1.044$, $1.021$, $1.010$, $1.004$, $1.002$
+at $n=10,20,50,100,200,500,1000$, which suggests $\delta\,2^{n-1}/n=1-1/n+O(n^{-2})$; we have not proved the second-order term. Also
+$\delta S(0)-1=O(\delta)$, as~\eqref{eq:delta} implies; for instance $\delta=1.864657\cdot10^{-298}$ and $\delta S(0)-1=-1.87\cdot10^{-301}$ at $n=1000$.
+\end{observation}
+
+\section{Periodicity}
+A Hermitian matrix $H$ is \emph{periodic} if $e^{-itH}$ is a scalar matrix for some real $t\neq0$. For the adjacency matrix of a connected graph this is
+the notion of a periodic graph in Godsil~\cite{godsil}: there a graph is periodic if $e^{itA}$ is diagonal for some $t\ne0$, and a diagonal matrix commuting
+with the adjacency matrix of a connected graph is scalar (see the proof of~\cite[Thm.~3.1]{godsil}). Periodicity at the two vertices is necessary for perfect state
+transfer between them~\cite[Lemma~2.1]{godsil}; perfect state transfer occurs on $Q_n$ between antipodal vertices~\cite{cdel}.
+
+\begin{lemma}[ratio condition]\label{lem:ratio}
+A Hermitian matrix $H$ with at least two distinct eigenvalues is periodic if and only if $(\theta_r-\theta_s)/(\theta_k-\theta_l)\in\Q$ for all eigenvalues
+with $\theta_k\neq\theta_l$. In particular, if $H$ has two distinct rational eigenvalues $a\ne b$ and an irrational eigenvalue $\theta$, then $H$ is not periodic.
+\end{lemma}
+\begin{proof}
+$e^{-itH}=cI$ iff $e^{-it\theta_r}=c$ for all $r$, iff $t(\theta_r-\theta_s)\in2\pi\Z$ for all $r,s$. If this holds with $t\neq0$, then the ratios are
+rational. Conversely, fix $\theta_k\neq\theta_l$, write $\theta_r-\theta_1=q_r(\theta_k-\theta_l)$ with $q_r\in\Q$, let $N$ be a common denominator of the
+$q_r$, and take $t=2\pi N/(\theta_k-\theta_l)$. For the last claim, $(\theta-a)/(a-b)\notin\Q$. (Compare~\cite[Thm.~2.2, Cor.~2.3]{godsil}.)
+\end{proof}
+
+\begin{theorem}\label{thm:period}
+Let $n\ge3$ and $\sigma\in\{+,-\}$. The block $B_\sigma$ is periodic if and only if $n\in\{3,4\}$.
+\end{theorem}
+\begin{proof}
+\emph{$n=3,4$.} By Theorem~\ref{thm:secular} (or directly), $\spec B_+=\{2,-1,-1\}$ and $\spec B_-=\{1,1,-2\}$ for $n=3$, so $e^{-2\pi iB_\pm}=I$.
+For $n=4$, $R_+=x^2-12$ and $\spec B_+=\{\pm2\sqrt3,0^{(5)}\}$, so $e^{-itB_+}=I$ for $t=\pi/\sqrt3$; and $R_-=x$, $\spec B_-=\{2^{(3)},0,(-2)^{(3)}\}$, so
+$e^{-i\pi B_-}=I$.
+
+\emph{$n\ge5$, $\sigma=+$.} The integers $x_2=n-4$ and $x_4=n-8$ are eigenvalues of $B_+$, since $2\le4\le n-1$. By Theorem~\ref{thm:gap},
+$\lambda_{\max}(B_+)=n-\delta$ with $0<\delta<1$, so it is not an integer. It is a root of the monic integer polynomial $\det(\lambda-B_+)$, hence an
+algebraic integer, hence irrational. Lemma~\ref{lem:ratio} applies.
+
+\emph{$n\ge5$, $\sigma=-$.} The integers $x_1=n-2$ and $x_3=n-6$ are eigenvalues of $B_-$, since $1\le3\le n-1$. Let $\mu$ be the largest root of $R_-$;
+it lies in $(x_3,x_1)=(n-6,n-2)$. For $n\ge6$,
+\[
+f_1(n-3)=\sum_{j\ \mathrm{odd}}\frac{\binom nj}{2j-3}=-n+\sum_{j\ \mathrm{odd}\ge3}\frac{\binom nj}{2j-3}>0:
+\]
+for $n\ge7$ already $\binom n3/3>n$, since $(n-1)(n-2)>18$; for $n=6$ the sum is $-6+\frac{20}3+\frac67>0$. As $f_1$ decreases from $+\infty$ to $-\infty$
+on $(n-6,n-2)$, its zero $\mu$ lies in $(n-3,n-2)$ and is not an integer; as above it is irrational. For $n=5$, $R_-=x^2+3x-8$, with the irrational roots
+$(-3\pm\sqrt{41})/2$. Lemma~\ref{lem:ratio} applies.
+\end{proof}
+
+\begin{corollary}\label{cor:graph}
+For $n\ge3$ the graph $\QQ$ is periodic if and only if $n=3$. (For $n=2$ it consists of two isolated vertices.)
+\end{corollary}
+\begin{proof}
+$\QQ$ is connected for $n\ge3$ (it is $Q_n$ minus two vertices, and $Q_n$ is $n$-connected), so periodicity means that $e^{-itA_{\QQ}}$ is scalar, and then
+so is its restriction to $W^\pm$. Hence $\QQ$ is not periodic for $n\ge5$ by Theorem~\ref{thm:period}. For $n=3$, $\QQ$ is the $6$-cycle with spectrum
+$\{\pm2,\pm1,\pm1\}$, integral, so $e^{-2\pi iA}=I$. For $n=4$ the spectrum contains $0$, $2$ and $2\sqrt3$, and Lemma~\ref{lem:ratio} applies.
+\end{proof}
+
+\section{Computations}\label{sec:checks}
+All statements above are proved; the following independent checks, and the computation for Proposition~\ref{prop:irrcert}(b), (Python~3.12 with NumPy, SymPy, mpmath; the program is included among the ancillary files of the arXiv version) were run
+to guard against errors. All of them passed.
+\begin{itemize}
+\item \emph{Exact characteristic polynomials.} For $2\le n\le9$ (blocks of size up to $255$), $\det(\lambda-B_\pm)$ was computed modulo enough primes
+$p<2^{26}$ for the product of the primes to exceed twice a Hadamard-type bound on the coefficients, and compared with~\eqref{eq:charpoly}; equality
+holds, hence holds over $\Z$.
+\item \emph{Spectra.} For $2\le n\le10$ the eigenvalues of the dense blocks agree with Theorem~\ref{thm:secular} to $2\cdot10^{-14}$; for $2\le n\le9$ the
+spectrum of $\QQ$ equals the union of the two block spectra. For $3\le n\le9$, $B_+$ equals the adjacency matrix of the folded cube minus a vertex.
+\item \emph{Proposition~\ref{prop:M} and Corollary~\ref{cor:sign}.} Symbolically for $2\le n\le12$ (this includes $3\le n\le8$): the three
+identities of Proposition~\ref{prop:M}, $KM=L^2-(n!)^2$, both formulas of Corollary~\ref{cor:sign}, the sign alternation, and the identity in the remark
+after it. For example, $M(x)=x(x^2-12)$ for $n=4$, $(x^2-3x-8)(x^2+3x-8)$ for $n=5$, $x(x^2-34)(x^2-10)$ for $n=6$, and
+$x(x^2-32)(x^4-72x^2+560)$ for $n=8$.
+\item \emph{Theorem~\ref{thm:gap}.} The bounds $1/S(1)<\delta<1/S(0)$ and the explicit bounds, for the values of $n$ in Observation~\ref{obs:second}. For
+example $\delta=0.0172425$ and $\delta2^{n-1}/n=0.88282$ at $n=10$; $\delta=2.47663\cdot10^{-58}$ and $\delta2^{n-1}/n=0.994949$ at $n=200$.
+\item \emph{Theorem~\ref{thm:period}.} $f_1(n-3)>0$ in exact rational arithmetic for $6\le n\le60$; $e^{-itB_\pm}$ for the stated $t$ at $n=3,4$ is scalar to
+$10^{-15}$. The factorization of $R_\pm$ over $\Q$ for $3\le n\le20$ shows that the only rational roots are those of Remark~\ref{rem:secular}(c); for $2\le n\le20$ an $x_m$ of the opposite parity is a root of
+$R_\sigma$ only for $m=n/2$ (Corollary~\ref{cor:sign}).
+\item \emph{Remarks~\ref{rem:distance} and~\ref{rem:once}.} For $2\le n\le8$ and every distance $1\le d\le n$ the spectrum agrees with the formula to
+$2\cdot10^{-14}$; for $2\le n\le8$ the spectrum of $\widehat Q_n$ agrees with Remark~\ref{rem:once}. The second expression for $M(x_m)$ in the remark
+after Corollary~\ref{cor:sign} was evaluated for $2\le n\le15$.
+\item \emph{Proposition~\ref{prop:irrcert}(b).} For $5\le n\le120$ and both signs ($232$ polynomials), Python with SymPy: $R_\pm$ from the
+definition (\texttt{rpm.py}), factorisation of $F\bmod p$ for increasing primes $p\nmid\operatorname{disc}F\cdot\mathrm{LC}(F)$, intersection of
+subset-sum sets until $\{0,\deg F\}$ (\texttt{modp\_cert.py}); the primes used for each $n$ are listed in \texttt{modp\_5\_40.log} and
+\texttt{modp\_41\_120.log} (ancillary files \texttt{code-v2/}); all are at most $157$. Direct factorisation over $\Q$ confirms irreducibility
+for $5\le n\le30$.
+\item \emph{Theorem~\ref{thm:pow2}.} In exact integer arithmetic (\texttt{code-v3/check\_pow2.py}): $S_\ast=2^n/(m+1)$ for all
+$n\equiv0\pmod4$, $4\le n\le200$; for $n=8,\dots,256$ ($n=2^\ell$) the leading coefficient of $T$ has valuation $2m-1$, all middle coefficients are
+divisible by $2^{2m}$ and $v_2(T(0))=2m$; for $n=8,16,32$ the polynomial $T$ agrees with $2^{m-1}R_+(2y+2)$ computed from \texttt{rpm.py}.
+\end{itemize}
+
+\begin{conjecture}\label{conj:irr}
+For $n\ge5$, $R_+(x)$ and $R_-(x)$, divided by $x$ when $0$ is a root (Remark~\ref{rem:secular}(c)), are irreducible over $\Q$. This holds for
+$5\le n\le120$ (Proposition~\ref{prop:irrcert}) and, for $R_+$, for all $n=2^\ell$ (Theorem~\ref{thm:pow2}). (For $n=4$, $R_+=x^2-12$ is irreducible and $R_-=x$, with constant quotient.)
+\end{conjecture}
+
+\begin{proposition}\label{prop:irrcert}
+(a) If $n$ is odd, then $R_+(x)=(-1)^{\deg R_+}R_-(-x)$; so for odd $n$ Conjecture~\ref{conj:irr} for $R_+$ and for $R_-$ are equivalent.
+(b) Conjecture~\ref{conj:irr} holds for $5\le n\le120$.
+\end{proposition}
+\begin{proof}
+(a) The map $\lambda\mapsto-\lambda$ sends $x_j=n-2j$ to $-x_j=x_{n-j}$, and for odd $n$ the indices $j$ and $n-j$ have opposite parity. Since
+$\binom nj=\binom n{n-j}$, this gives $f_0(-\lambda)=-f_1(\lambda)$ and $P_0(-\lambda)=(-1)^{e_0}P_1(\lambda)$ (so $\deg R_+=\deg R_-$), hence
+$R_+(-\lambda)=-(-1)^{e_0}R_-(\lambda)=(-1)^{\deg R_+}R_-(\lambda)$, since $\deg R_+=e_0-1$.
+(b) This part is computer-assisted. Let $F=R_\sigma$, divided by $x$ if $R_\sigma(0)=0$. Then $F$ is monic in $\Z[x]$ with simple roots
+(Theorem~\ref{thm:secular}), so $\operatorname{disc}F\ne0$, and by Gauss's lemma a factor of $F$ over $\Q$ may be taken monic in $\Z[x]$.
+For a prime $p\nmid\operatorname{disc}F$ (sufficient, though not necessary if factors are counted with multiplicity), the degrees of the
+irreducible factors of $F\bmod p$ form a partition of $\deg F$, and the degree of any factor of $F$ over $\Q$ is a sum of a subset of these parts. Intersecting the sets of subset sums over several primes until only $\{0,\deg F\}$
+remains proves irreducibility. Such primes were found for every $5\le n\le120$ and both signs, all of them below $160$ (the largest used is $157$); in $191$ of the $232$ cases two to
+four primes suffice (the range is one to seven), and the decisive ones are usually slightly larger than $n$ or $n/2$ (the smaller primes tend to divide the discriminant).
+\end{proof}
+Newton polygons (Dumas' criterion) at a single prime, applied to $F(x+c)$ with $|c|\le2$, $p<4n$, and to $F(n-2(s+c))$ with $-3\le c\le n+2$,
+$p<2n+3$, certify irreducibility for $5\le n\le26$ only for $n=6$ and $n=8$ (both sectors each), $n=10,12$ with $\sigma=-$ and $n=16$ with $\sigma=+$
+(for $n=8,16$ with $\sigma=+$ only after a shift), so this method does not give a uniform proof for all $n$ (numeric: \texttt{code-v2/dumas.py},
+\texttt{code-v2/dumas\_s.py}). Theorem~\ref{thm:pow2} gives one for $\sigma=+$, $n=2^\ell$.
+
+
+
+\begin{theorem}\label{thm:pow2}
+If $n=2^\ell$ with $\ell\ge2$, then $R_+$ is irreducible over $\Q$.
+\end{theorem}
+\begin{proof}
+For $n=4$, $R_+=x^2-12$. Let $\ell\ge3$ and $m=n/2$. Then $x_m=0$ with $m$ even is a pole of $f_0$, so $0$ is not a root of $R_+$
+(Theorem~\ref{thm:secular}), and $\deg R_+=m$.
+Put $x=2y+2$. As $x-x_j=2\bigl(y-(m-1-j)\bigr)$ for even $j$, the definition gives $R_+(2y+2)=2^{1-m}T(y)$ with
+$T(y)=\sum_{j\ \mathrm{even}}\binom nj\prod_{l\ \mathrm{even},\,l\ne j}\bigl(y-(m-1-l)\bigr)$, a polynomial of degree $m$ with leading coefficient
+$\sum_{j\ \mathrm{even}}\binom nj=2^{2m-1}$.
+
+\emph{(a) Middle coefficients.} Put $z=y-(m-1)$ and $\mathcal I=\{0,\dots,m\}$; then $T=\sum_{b\in\mathcal I}\binom n{2b}\prod_{a\in\mathcal I\setminus\{b\}}(z+2a)$, and
+the coefficient of $z^{m-k}$ is $2^k\sum_{i=0}^k(-1)^i\eta_{k-i}(\mathcal I)\nu_i$, where $\eta_r$ are the elementary symmetric functions and
+$\nu_i=\sum_b\binom n{2b}b^i=2^{-i}\beta_i$, $\beta_i=\sum_{j\ \mathrm{even}}\binom nj j^i$. For $1\le i<n$,
+$\beta_i=\frac12\sum_{r=1}^i\genfrac\{\}{0pt}{}{i}{r}\,n(n-1)\cdots(n-r+1)\,2^{n-r}$ with Stirling numbers of the second kind $\genfrac\{\}{0pt}{}{i}{r}$
+(the alternating sum $\sum_j(-1)^j\binom nj j^i$ vanishes for $i<n$), and since $n=2^\ell$,
+$v_2\bigl(n(n-1)\cdots(n-r+1)2^{n-r}\bigr)=n-1+s_2(n-r)$, where $s_2$ is the binary digit sum. Hence $v_2(\beta_i)\ge n-1$ for $1\le i<n$, and
+$v_2(\beta_i)\ge n$ for $1\le i\le m-1$, because then $1\le r\le m-1$, so $n/2<n-r<n$, $n-r$ is not a power of $2$ and $s_2(n-r)\ge2$.
+Consequently, for $1\le k\le m-1$ the terms $i=0$ (valuation $\ge k+2m-1$), $1\le i<k$ (valuation $\ge k+2m-1-i\ge2m$) and $i=k$ (this term
+is $\pm\beta_k$) are all divisible by $2^{2m}$. Returning to $y$ (a shift by $m-1$; the binomial coefficients $\binom mt$, $0<t<m$, are even),
+we obtain $T(y)\equiv2^{2m-1}y^m+T(0)\pmod{2^{2m}}$.
+
+\emph{(b) The constant term.} From the definition, $R_+(2)=2^{1-n}P_0(2)f_0(2)$ with $P_0(2)=\prod_{b=0}^m2(1-m+2b)$ and
+$f_0(2)=\frac12S_\ast$, $S_\ast=\sum_{j\ \mathrm{even}}\binom nj/(j+1-m)$. The function $\Phi(z)=\sum_{j\ \mathrm{even}}\binom nj z^{j+1-m}/(j+1-m)$
+is a Laurent polynomial (all exponents are odd), odd, with $\Phi'(z)=z^{-m}\cdot\frac12\bigl((1+z)^n+(1-z)^n\bigr)$. Integrating $\Phi'$ along the
+upper unit semicircle from $-1$ to $1$, where $z^{-m}(1\pm z)^n$ equals $(2\cos\frac\varphi2)^n$ and $(2\sin\frac\varphi2)^n$ ($z=e^{i\varphi}$,
+$m$ even), and taking real parts gives
+$2S_\ast=\int_0^\pi\frac12\bigl((2\cos\frac\varphi2)^n+(2\sin\frac\varphi2)^n\bigr)\sin\varphi\,d\varphi=\frac{2^{n+2}}{n+2}$
+(substitute $u=\cos\frac\varphi2$, resp.\ $u=\sin\frac\varphi2$), i.e.\ $S_\ast=2^n/(m+1)$. As $m+1$ is odd,
+$v_2(R_+(2))=1-n+(m+1)+(n-1)=m+1$, so $v_2(T(0))=2m$.
+
+By (a) and (b), $2^{1-2m}T(y)$ is a monic integral polynomial whose non-leading coefficients are even and whose constant term is
+$\equiv2\pmod4$: it is Eisenstein at $2$, hence irreducible, and so is $R_+$.
+\end{proof}
+The closed form $S_\ast=2^n/(m+1)$ holds for every $n\equiv0\pmod4$, but step (a) uses $n=2^\ell$; for other $n\equiv0\pmod4$ with $12\le n\le60$
+the smallest $2$-adic valuation of the middle coefficients of $T$ lies between $2m-4$ and $2m-2$ (numeric; \texttt{code-v3/check\_pow2.py}). The method does not extend to $R_-$: for $n=16,32,64$ and
+$\sigma=-$, no single $2$-adic Newton polygon of $F(2^ay+c)$ ($a\le2$, $|c|\le n$) or of $U(2^ay+c)$, where $F(x)=U(x^2)$ ($a\le4$, $|c|\le40$), gives a
+certificate (numeric; \texttt{code-v3/minus\_scan.py}).
+
+\begin{thebibliography}{99}
+\bibitem{bh} A.~E. Brouwer, W.~H. Haemers, \emph{Spectra of Graphs}, Universitext, Springer, New York, 2012, doi:10.1007/978-1-4614-1939-6.
+(Section numbers as in the authors' online version.)
+\bibitem{bs} R.~A. Brualdi, H.~Schneider, Determinantal identities: Gauss, Schur, Cauchy, Sylvester, Kronecker, Jacobi, Binet, Laplace, Muir, and
+Cayley, \emph{Linear Algebra Appl.} 52--53 (1983) 769--791, doi:10.1016/0024-3795(83)80049-4.
+\bibitem{bns} J.~R. Bunch, C.~P. Nielsen, D.~C. Sorensen, Rank-one modification of the symmetric eigenproblem, \emph{Numer. Math.} 31 (1978) 31--48,
+doi:10.1007/BF01396012.
+\bibitem{cdel} M.~Christandl, N.~Datta, A.~Ekert, A.~J. Landahl, Perfect state transfer in quantum spin networks, \emph{Phys. Rev. Lett.} 92 (2004)
+187902, doi:10.1103/PhysRevLett.92.187902.
+\bibitem{godsil} C.~Godsil, Periodic graphs, \emph{Electron. J. Combin.} 18(1) (2011) \#P23, doi:10.37236/510.
+\bibitem{golub} G.~H. Golub, Some modified matrix eigenvalue problems, \emph{SIAM Rev.} 15 (1973) 318--334, doi:10.1137/1015032.
+\bibitem{krs} J.~S. Kim, V.~Reiner, L.~Schoenzeit, Note on adjacency spectra for twice punctured hypercubes, arXiv:2608.27887v1 [math.CO], 2026.
+\bibitem{ms} F.~J. MacWilliams, N.~J.~A. Sloane, \emph{The Theory of Error-Correcting Codes}, North-Holland Mathematical Library 16, North-Holland,
+Amsterdam, 1977.
+\end{thebibliography}
+\end{document}

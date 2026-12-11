@@ -1,0 +1,1148 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newenvironment{namedconj}[1]{\par\medskip\noindent\textbf{Conjecture #1.}\itshape\ }{\par\medskip}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\rd}[2]{\langle #1\rangle_{#2}}
+\DeclareMathOperator{\ord}{ord}
+
+\title{13-adic valuations of the Poincar\'e function of $z^2-6$:\\ a half-resonance bound and the floor law}
+\author{Pavel Hinkulov\\ \small Independent research}
+\date{December 2026 (version 3.6)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $W(t)=3+6\sum_{n\ge1}b_nt^n$ be the Poincar\'e function of $z\mapsto z^2-6$ at its repelling fixed point $3$, so that
+$W(6t)=W(t)^2-6$ and $(6^{n-1}-1)b_n=\sum_{i=1}^{n-1}b_ib_{n-i}$, $b_1=1$. We study the $13$-adic valuations of the
+rational numbers $b_n$. Since $6$ has multiplicative order $12$ modulo $13$, the denominators $6^{12m}-1$ carry $13^{1+v_{13}(m)}$,
+and the elementary estimate is $v_{13}(b_n)\ge-(M+v_{13}(M!))$ with $M=\lfloor(n-1)/12\rfloor$. We prove the sharper bound
+\[
+v_{13}(b_n)\ \ge\ -\Psi(M),\qquad \Psi(M)=v_{13}(M!)+6\Bigl\lfloor\frac M{13}\Bigr\rfloor+\Bigl\lfloor\frac{M\bmod 13}{2}\Bigr\rfloor ,
+\]
+in which only about half of the resonant denominators count. The proof uses an integral Poincar\'e--Dulac normal form over $\Z_{13}$
+and one finite arithmetic fact: the twelfth iterate of $6z+z^2$ reduced modulo $13$ has its first deviation from the identity at $z^{25}$,
+not at $z^{13}$; in the language of Lindahl and Rivera-Letelier, the reduction of $6z+z^2$ is not minimally ramified. Numerically the bound is attained in every block of twelve consecutive coefficients for $n\le54001$.
+For the normalized sequence $V(K)=v_{13}\bigl((6^{24}-1)^KK!\,b_{24K+1}\bigr)$ the theorem gives $V(K)\ge-\sum_{j\ge2}\langle K\rangle_j$,
+where $\langle K\rangle_j$ is the nearest integer to $K/13^j$. We computed $V(K)$ for $K\le2250$ by two independent certified methods.
+Equality holds for all $2077$ values with $K\not\equiv7\pmod{13}$; we state this as a conjecture. Version 3.1 records two more general conjectures: at the first coefficient of every block, $v_{13}(b_{12M+1})=-\Psi(M)$ for all $4153$ values $M\le4500$ with $M\not\equiv1\pmod{13}$,
+and for $M\equiv1$ only at $M=1,14$ (the exceptional class $K\equiv7$ of the even blocks is exactly $M=2K\equiv1$), and the unit parts
+$13^{\Psi(M)}b_{12M+1}\bmod13$ obey a digit-product law in base $13$ with $24$ constants (all $M\le5000$ except $M=14$; $500$ of them predicted blind). At $K\equiv7\pmod{13}$ the valuation jumps;
+we describe the observed pattern there; a law fitted in stages to the data matches all computed values except $K=2139$ and $K=2204$.
+Version 3.2 adds: after an explicit normalisation the digit law becomes a step law $\nu(M)\equiv-3(M-1)\nu(M-13)$, and we prove that the two
+forms are equivalent; in particular the twelve digit constants are $2^d/d!$ modulo $13$. The same self-closing law
+$\nu(M)\equiv-\nu(p)(M-1)\nu(M-p)$ holds, in short ranges and under a non-degeneracy condition, for a family of primes with the same
+ramification type; one formula describes the class $M\equiv1\pmod{13}$ up to three values; and all $1000$ values predicted for
+$5001\le M\le6000$ before the computation are correct. Versions 3.3--3.5 prove the step law for every row of the family in the first period
+and for all $M<p^2$. Version 3.6 proves it for all $M$: the leading terms decouple by the base-$p$ digits of the period index, and the solution is a
+product of truncated exponentials, one per digit. Hence the digit-product law and the step law, the block-start law and the floor law off the slots (Conjectures~C,
+C$'$, A$'$, A) and the family law (Conjecture~F) are theorems; the slot pattern (Conjecture~B) remains open.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Poincar\'e function; Koenigs linearization; $p$-adic valuation; small divisors;\\ non-Archimedean dynamics.\\
+\textbf{MSC 2020:} 37P05, 37F50, 11S82, 11B83.\\
+\textbf{Claim labels.} \emph{Proven}: with a complete proof here. \emph{Known}: with a reference. \emph{Numeric}: a finite computation,
+with its range. \emph{Conjecture}: supported by data only (a conjecture proven in a later version keeps its name and carries a note).
+
+\section{The object}
+
+The quadratic polynomial $f(W)=W^2-6$ has the repelling fixed point $W=3$ with multiplier $f'(3)=6$. By Poincar\'e's theorem
+there is an entire function $W(t)$ with $W(0)=3$, $W'(0)=6$ and
+\begin{equation}\label{eq:poinc}
+W(6t)=W(t)^2-6
+\end{equation}
+(Known: \cite[Cor.~6.5]{milnor-pre}, \cite[\S8]{milnor}). Write $W=3+6B$ with $B(t)=\sum_{n\ge1}b_nt^n$. Then \eqref{eq:poinc} becomes
+$B(6t)=6B(t)(1+B(t))$, and comparing coefficients of $t^n$ gives
+\begin{equation}\label{eq:rec}
+b_1=1,\qquad (6^{n-1}-1)\,b_n=\sum_{i=1}^{n-1}b_ib_{n-i}\quad(n\ge2),
+\end{equation}
+so $b_2=1/5$, $b_3=2/175$, $b_4=11/37625$. The $b_n$ are rational. This note is about their $13$-adic valuations $v_{13}(b_n)$.
+
+It is convenient to pass to the fixed point $0$: with $u=W-3=6B$ the map becomes $P(u)=6u+u^2$ and $u(6t)=P(u(t))$. The series
+$\phi_0(t):=u(t/6)$ satisfies $\phi_0(6t)=P(\phi_0(t))$, $\phi_0'(0)=1$; its coefficients are $6^{1-n}b_n$, so they have the same
+$13$-adic valuations as the $b_n$. Over $\Q_{13}$ the multiplier $6$ is a unit which is not a root of unity, so $0$ is an
+\emph{indifferent} fixed point of $P$ in the $13$-adic sense. By the theorem of Herman and Yoccoz \cite{hy} every such germ is
+analytically linearizable over $\mathbb{C}_{13}$; Lindahl \cite{lindahl} determined the exact size of the linearization disc for
+quadratic maps when the multiplier is close to $1$ (in particular not for the multiplier $6$ at $p=13$ considered here). Those results
+concern the linearizing map $H$ with $H\circ P=\lambda H$; the series $\phi_0$ studied here is its inverse. The coefficient bounds for $H$
+and for $\phi_0$, and the radius of convergence of $\phi_0$ and the linearization disc, are related but different quantities, and
+we do not use the results of \cite{lindahl} below. The mechanism behind our main bound, the normal form and the ramification of
+the reduced twelfth iterate, is the one studied over the residue field by Lindahl and Rivera-Letelier \cite{lrl} (see \S3.1).
+
+\begin{remark}[context; Known and Numeric]
+Since $-6<-2$, the Julia set of $f$ is a Cantor subset of $[-3,3]$ on which $f$ is conjugate to the one-sided shift on two
+symbols (Known: \cite{devaney}). Its Hausdorff dimension $\delta$ is the zero of the pressure of $-s\log|f'|$ (Known: Bowen's formula
+\cite{bowen,ruelle}). From all $2^n$ periodic points of period $n\le12$ and the truncated Fredholm determinant, as in \cite{jp},
+we obtain $\delta=0.45183750018171082103620\ldots$, stable in all digits shown for truncation orders $8,10,12$ (Numeric).
+This number is not used below.
+\end{remark}
+
+\section{The $13$-adic setting}
+
+\begin{lemma}[Known]\label{lem:lte}
+$13\nmid 6^k-1$ if $12\nmid k$, and $v_{13}(6^{12m}-1)=1+v_{13}(m)$ for $m\ge1$.
+\end{lemma}
+\begin{proof}
+$6$ has order $12$ in $\F_{13}^\times$, and $v_{13}(6^{12}-1)=1$ by direct computation ($6^{12}-1=2176782335\equiv13\cdot11\pmod{13^2}$). The second statement is the lifting-the-exponent lemma for the odd prime $13$
+\cite{gouvea}.
+\end{proof}
+
+Thus in \eqref{eq:rec} a power of $13$ is divided out exactly at the \emph{resonant} indices $n=12m+1$, by $13^{1+v_{13}(m)}$.
+For $n\ge1$ put
+\[
+M(n)=\Bigl\lfloor\frac{n-1}{12}\Bigr\rfloor,\qquad L(M)=\sum_{m=1}^{M}\bigl(1+v_{13}(m)\bigr)=M+v_{13}(M!).
+\]
+
+\begin{lemma}[elementary bound; Proven]\label{lem:trivial}
+$v_{13}(b_n)\ge-L(M(n))$ for all $n\ge1$.
+\end{lemma}
+\begin{proof}
+Induction on $n$. For $1\le i\le n-1$ put $a=M(i)$, $b=M(n-i)$. Since $(i-1)+(n-i-1)=n-2$, $a+b\le\lfloor(n-2)/12\rfloor$, which is
+$M(n)$ if $12\nmid n-1$ and $M(n)-1$ if $12\mid n-1$. The function $L$ is non-decreasing and superadditive
+($v_{13}(a!)+v_{13}(b!)\le v_{13}((a+b)!)$). Hence $v_{13}(b_ib_{n-i})\ge-L(a+b)$, and dividing by $6^{n-1}-1$ costs nothing if
+$12\nmid n-1$ and costs $1+v_{13}(M(n))=L(M(n))-L(M(n)-1)$ otherwise (Lemma~\ref{lem:lte}).
+\end{proof}
+This is the analogue, for the inverse of the linearizing map, of the classical estimate $|b_k|\le\prod_{n<k}|1-\lambda^n|^{-1}$
+\cite[Lemma~2.1]{lindahl}. For example $L(338)=366$ and $L(508)=550$. The data of \S\ref{sec:data} show that $L$ overestimates
+$-v_{13}(b_n)$ by a factor close to $2$.
+
+\section{The half-resonance bound}
+
+Define, for $M\ge0$ written as $M=13q+r$ with $0\le r\le12$,
+\begin{equation}\label{eq:psi}
+\Psi(M)=v_{13}(M!)+h(M),\qquad h(M)=6q+\Bigl\lfloor\frac r2\Bigr\rfloor .
+\end{equation}
+Equivalently $h(M)$ is the number of $m\in\{1,\dots,M\}$ whose residue modulo $13$ lies in $\{2,4,6,8,10,12\}$, so
+$\Psi(M)=\sum_{m\le M}\delta(m)$ with
+\begin{equation}\label{eq:delta}
+\delta(m)=v_{13}(m)+\bigl[\,m\bmod13\in\{2,4,6,8,10,12\}\,\bigr].
+\end{equation}
+Compare $L(M)=\sum_{m\le M}(1+v_{13}(m))$: in $\Psi$ the summand $1$ survives only for about half of the resonant indices.
+
+\begin{theorem}[Proven]\label{thm:main}
+For every $n\ge1$,
+\[
+v_{13}(b_n)\ \ge\ -\Psi\bigl(M(n)\bigr),\qquad M(n)=\lfloor(n-1)/12\rfloor .
+\]
+\end{theorem}
+
+The proof occupies the rest of this section. Put $\lambda=6$, $\mu=\lambda^{12}=6^{12}$, $P(z)=\lambda z+z^2$.
+
+\subsection{An integral normal form}
+
+\begin{lemma}[Proven]\label{lem:nf}
+There are $\varphi(z)\in z+z^2\Z_{13}[[z]]$ and $a_1,a_2,\ldots\in\Z_{13}$ such that
+\[
+\varphi\circ P=N\circ\varphi,\qquad N(z)=\lambda z+\sum_{j\ge1}a_jz^{12j+1}=\lambda z\,g(z^{12}),\quad g(w)=1+\sum_{j\ge1}\frac{a_j}{\lambda}w^j .
+\]
+\end{lemma}
+\begin{proof}
+Write $\varphi(z)=\sum_{k\ge1}\varphi_kz^k$ with $\varphi_1=1$ and determine $\varphi_k$ by induction on $k\ge2$. The coefficient
+of $z^k$ in $\varphi(P(z))=\sum_l\varphi_lz^l(\lambda+z)^l$ is $\lambda^k\varphi_k$ plus an integral polynomial in
+$\varphi_2,\dots,\varphi_{k-1}$. The coefficient of $z^k$ in $N(\varphi(z))$ is $\lambda\varphi_k$, plus $a_{(k-1)/12}$ if
+$k\equiv1\pmod{12}$, plus an integral polynomial in $\varphi_2,\dots,\varphi_{k-12}$ and the $a_j$ with $12j+1<k$. If
+$k\not\equiv1\pmod{12}$, then $\lambda^k-\lambda=\lambda(\lambda^{k-1}-1)$ is a $13$-adic unit by Lemma~\ref{lem:lte}, and the
+equation determines $\varphi_k\in\Z_{13}$. If $k=12j+1$ we put $\varphi_k=0$ and the equation determines $a_j\in\Z_{13}$.
+\end{proof}
+
+\begin{lemma}[Proven by a finite computation]\label{lem:a1}
+The reduction $\bar P(\zeta)=6\zeta+\zeta^2\in\F_{13}[\zeta]$ satisfies $\bar P^{12}(\zeta)=\zeta+9\zeta^{25}+O(\zeta^{26})$, that is,
+$i_0(\bar P^{12})=24=2q$ for $q=12$, where $i_0(g)=\mathrm{ord}_\zeta\bigl((g(\zeta)-\zeta)/\zeta\bigr)$. In the terminology of
+\cite{lrl} the reduction of $P$ is therefore not minimally ramified (minimal ramification requires $i_0(\bar P^{12})=q$).
+Consequently $a_1\equiv0\pmod{13}$.
+\end{lemma}
+\begin{proof}
+Reduce modulo $13$. Since $\varphi$, $N$ and $P$ have coefficients in $\Z_{13}$, the identity $\varphi\circ P^{12}=N^{12}\circ\varphi$
+holds in $\F_{13}[[z]]$ for the reductions $\bar\varphi,\bar P,\bar N$. Writing $N(z)=\lambda z+a_1z^{13}+O(z^{25})$, induction
+on $k$ gives $N^k(z)=\lambda^kz+A_kz^{13}+O(z^{25})$ with $A_{k+1}=\lambda A_k+a_1\lambda^{13k}$, hence
+$A_{12}=a_1\lambda^{11}\sum_{k=0}^{11}\lambda^{12k}\equiv12\cdot6^{11}a_1\pmod{13}$, and $\lambda^{12}\equiv1$. If
+$a_1\not\equiv0$, then $\bar N^{12}(z)-z$ has order exactly $13$, and so has its conjugate
+$\bar P^{12}(z)-z=\bar\varphi^{-1}\circ\bar N^{12}\circ\bar\varphi(z)-z$, because $\bar\varphi$ is tangent to the identity. But a
+direct computation of the twelve-fold composite of $z\mapsto6z+z^2$ in $\F_{13}[z]/(z^{26})$ gives
+\[
+\bar P^{12}(z)\equiv z+9z^{25}\pmod{z^{26}} .
+\]
+Hence $a_1\equiv0\pmod{13}$. Over the residue field this is the equivalence ``$\bar a_1\ne0\iff i_0(\bar g^{q})=q$'' of
+\cite[Prop.~4.1]{lrl}, where the same normal form $\gamma\zeta\bigl(1+\sum_ja_j\zeta^{jq}\bigr)$ appears; we included the short argument
+to keep the proof self-contained.
+\end{proof}
+
+\begin{remark}[what is new]
+The normal form and the ramification criterion are those of \cite{lrl} over the residue field, and the substitution $\zeta\mapsto\zeta^q$
+also appears there (proof of Theorem~E). What we add is the lift of the normal form to $\Z_{13}$ with control of $13$-adic valuations,
+the induction for the germ in $w=z^{12}$ with the denominators $\mu^M-1$, and the resulting bound $\Psi$. A coefficient bound of this kind
+was not found in the literature we checked (\cite{lindahl}, \cite{lrl}, \cite{hy}). For comparison, Lindahl's general estimate
+\cite[Theorem~A, Lemma~4.1]{lindahl} gives for $\lambda=6$, $p=13$ the radius $\tilde r(\lambda)=13^{-13/144}$; the exponent $13/144$ is
+the same as that of the elementary bound of Lemma~\ref{lem:trivial} (Remark~\ref{rem:asym}), and it concerns the linearizing map
+$H$, not the inverse series $\phi_0$.
+\end{remark}
+
+\begin{remark}[Numeric]\label{rem:a1}
+Computing $\varphi$ and $a_1$ exactly in rational arithmetic gives $v_{13}(a_1)=1$, $a_1/13\equiv4\pmod{13}$, and $v_{13}(a_2)=0$,
+in agreement with $i_0(\bar P^{12})=24$. This failure of minimal ramification is special: for the primes $7\le p\le47$, $p\ne13$,
+the first resonant coefficient of the analogous normal form of $6z+z^2$ over $\Z_p$ (resonances at $z^{m+1}$, $m=\ord_p6$) is a
+$p$-adic unit, i.e.\ $i_0$ of the reduced $m$-th iterate equals $m$. For those primes the argument below gives only the elementary bound of Lemma~\ref{lem:trivial}.
+\end{remark}
+
+\subsection{Reduction to a germ with multiplier $\mu$}
+
+Put $w=z^{12}$. Since $N(z)^{12}=\mu\,z^{12}g(z^{12})^{12}$, the map $N$ induces
+\[
+H(w)=\mu\,w\,G(w),\qquad G(w)=g(w)^{12}=1+\sum_{j\ge1}c_jw^j,\qquad c_j\in\Z_{13},\quad c_1=\frac{12a_1}{\lambda}.
+\]
+By Lemma~\ref{lem:a1}, $v_{13}(c_1)\ge1$. Since $\mu$ is not a root of unity, $H$ has a unique Poincar\'e series
+$\Omega(\tau)=\sum_{k\ge1}\omega_k\tau^k\in\Q_{13}[[\tau]]$ with $\omega_1=1$ and $\Omega(\mu\tau)=H(\Omega(\tau))$. Comparing
+coefficients of $\tau^k$ ($k\ge2$):
+\begin{equation}\label{eq:omega}
+(\mu^{k-1}-1)\,\omega_k=\sum_{j=1}^{k-1}c_j\,[\tau^k]\,\Omega(\tau)^{j+1}.
+\end{equation}
+By Lemma~\ref{lem:lte}, $v_{13}(\mu^{M}-1)=1+v_{13}(M)$ for every $M\ge1$.
+
+\subsection{Two properties of $\Psi$}
+
+\begin{lemma}[Proven]\label{lem:psi}
+\textup{(a)} $\Psi$ is non-decreasing, $\Psi(0)=0$, and $\Psi(M)-\Psi(M-1)=\delta(M)$ is given by \eqref{eq:delta}.\\
+\textup{(b)} $\delta(M)\ge v_{13}(M)$ for $M\ge1$, and $\delta(M)+\delta(M-1)\ge1+v_{13}(M)$ for $M\ge2$.\\
+\textup{(c)} $\Psi$ is superadditive: $\Psi(a)+\Psi(b)\le\Psi(a+b)$ for $a,b\ge0$.
+\end{lemma}
+\begin{proof}
+(a) $v_{13}(M!)-v_{13}((M-1)!)=v_{13}(M)$. If $M=13q+r$ with $r\ge1$, then $h(M)-h(M-1)=\lfloor r/2\rfloor-\lfloor(r-1)/2\rfloor=[r\text{ even}]$;
+if $r=0$, then $h(13q)-h(13q-1)=6q-(6(q-1)+6)=0$.
+
+(b) The first inequality is clear. For the second it suffices that $v_{13}(M-1)+[M\in E]+[M-1\in E]\ge1$, where $E$ is the set
+of integers with residue in $\{2,4,\dots,12\}$ modulo $13$. Let $r=M\bmod13$. If $r$ is even and non-zero, $M\in E$. If $r=0$,
+then $M-1\equiv12$, so $M-1\in E$. If $r\ge3$ is odd, $M-1\equiv r-1\in\{2,\dots,10\}$, so $M-1\in E$. If $r=1$, then $13\mid M-1\ge1$,
+so $v_{13}(M-1)\ge1$.
+
+(c) Write $a=13q_a+r_a$, $b=13q_b+r_b$ and $s=r_a+r_b$. By Legendre's formula
+$v_{13}((a+b)!)-v_{13}(a!)-v_{13}(b!)=\sum_{j\ge1}\bigl(\lfloor\frac{a+b}{13^j}\rfloor-\lfloor\frac a{13^j}\rfloor-\lfloor\frac b{13^j}\rfloor\bigr)$,
+a sum of non-negative terms whose $j=1$ term equals $[s\ge13]$. If $s<13$, then $h(a+b)-h(a)-h(b)=\lfloor s/2\rfloor-\lfloor r_a/2\rfloor-\lfloor r_b/2\rfloor\ge0$.
+If $s\ge13$, then $h(a+b)-h(a)-h(b)=6+\lfloor(s-13)/2\rfloor-\lfloor r_a/2\rfloor-\lfloor r_b/2\rfloor
+=\lfloor(s-1)/2\rfloor-\lfloor r_a/2\rfloor-\lfloor r_b/2\rfloor\ge\lfloor(s-1)/2\rfloor-\lfloor s/2\rfloor\ge-1$, which is compensated by
+the $j=1$ term of the factorial part.
+\end{proof}
+
+The function $\Psi$ is not an ad hoc choice: given only $v_{13}(c_1)\ge1$ and $v_{13}(c_j)\ge0$, the inequalities (b) are exactly
+what the induction below needs, and $\delta$ in \eqref{eq:delta} is the sequence obtained from them greedily: $\delta(1)=0$
+and each $\delta(M)$ is the least value that (b) allows given $\delta(M-1)$.
+
+\subsection{Proof of Theorem~\ref{thm:main}}
+
+\emph{Step 1: $v_{13}(\omega_k)\ge-\Psi(k-1)$ for all $k\ge1$.} Induction on $k$; $k=1$ is clear. Let $k\ge2$, $M=k-1$. In
+\eqref{eq:omega}, $[\tau^k]\Omega^{j+1}$ is a sum of products $\omega_{k_0}\cdots\omega_{k_j}$ with $k_i\ge1$, $\sum k_i=k$, so
+every $k_i<k$ and $\sum(k_i-1)=M-j$. By induction and Lemma~\ref{lem:psi}(c), each product has valuation at least
+$-\Psi(M-j)$. Hence
+\[
+v_{13}(\omega_k)\ \ge\ \min_{1\le j\le M}\bigl(v_{13}(c_j)-\Psi(M-j)\bigr)-1-v_{13}(M).
+\]
+For $j=1$, $v_{13}(c_1)\ge1$ and $\Psi(M)-\Psi(M-1)=\delta(M)\ge v_{13}(M)$ give $v_{13}(c_1)-\Psi(M-1)-1-v_{13}(M)\ge-\Psi(M)$. For
+$j\ge2$, $v_{13}(c_j)\ge0$, monotonicity and $\Psi(M)-\Psi(M-2)=\delta(M)+\delta(M-1)\ge1+v_{13}(M)$ give
+$-\Psi(M-j)-1-v_{13}(M)\ge-\Psi(M-2)-1-v_{13}(M)\ge-\Psi(M)$.
+
+\emph{Step 2: back to $N$.} Let $X(\tau)=\Omega(\tau)/\tau-1=\sum_{M\ge1}\omega_{M+1}\tau^M$ and
+$Z(\tau)=(1+X(\tau))^{1/12}=\sum_{r\ge0}\binom{1/12}{r}X(\tau)^r$. Since $12\in\Z_{13}^\times$, the binomial coefficients
+$\binom{1/12}{r}$ lie in $\Z_{13}$, so by Step~1 and superadditivity the coefficient $z_M$ of $\tau^M$ in $Z$ satisfies
+$v_{13}(z_M)\ge-\Psi(M)$. Put $\zeta(t)=t\,Z(t^{12})$. Then $\zeta(t)^{12}=\Omega(t^{12})$, and
+\[
+\Bigl(\frac{\zeta(\lambda t)}{\lambda t}\Bigr)^{12}=\frac{\Omega(\mu t^{12})}{\mu t^{12}}=\frac{\Omega(t^{12})\,G(\Omega(t^{12}))}{t^{12}}
+=\Bigl(\frac{\zeta(t)\,g(\zeta(t)^{12})}{t}\Bigr)^{12}.
+\]
+Both series inside the twelfth powers have constant term $1$, so they are equal; that is, $\zeta(\lambda t)=N(\zeta(t))$ with
+$\zeta'(0)=1$.
+
+\emph{Step 3: back to $P$.} Let $\psi=\varphi^{-1}\in z+z^2\Z_{13}[[z]]$. Then $\psi\circ N=P\circ\psi$, so $\psi\circ\zeta$ satisfies
+$(\psi\circ\zeta)(\lambda t)=P((\psi\circ\zeta)(t))$ with derivative $1$ at $0$. Such a series is unique (its coefficients are
+determined recursively with the non-zero factors $\lambda^n-\lambda$), so $\psi\circ\zeta=\phi_0$, whose coefficients have the
+valuations $v_{13}(b_n)$ (\S1). The coefficient of $t^n$ in $\psi(\zeta(t))=\sum_l\psi_l\zeta(t)^l$ is a $\Z_{13}$-combination of
+products $z_{M_1}\cdots z_{M_l}$ with $\sum_i(12M_i+1)=n$, so $\sum_iM_i\le(n-1)/12$ and, by superadditivity and monotonicity, each
+such product has valuation at least $-\Psi(M(n))$. \qed
+
+\begin{corollary}[Proven]\label{cor:V}
+Let $\langle K\rangle_j=\lfloor K/13^j+\tfrac12\rfloor$ be the nearest integer to $K/13^j$ (no ties occur), and
+\begin{equation}\label{eq:V}
+V(K)=v_{13}\bigl((6^{24}-1)^K\,K!\,b_{24K+1}\bigr)=K+v_{13}(K!)+v_{13}(b_{24K+1}).
+\end{equation}
+Then $\Psi(2K)=K+v_{13}(K!)+\sum_{j\ge2}\langle K\rangle_j$, and therefore
+\[
+V(K)\ \ge\ -\sum_{j\ge2}\langle K\rangle_j\qquad\text{for all }K\ge1 .
+\]
+In particular $V(K)\ge0$ for $K\le84$.
+\end{corollary}
+\begin{proof}
+By Hermite's identity $\lfloor2x\rfloor=\lfloor x\rfloor+\lfloor x+\tfrac12\rfloor$ and Legendre's formula,
+$v_{13}((2K)!)=v_{13}(K!)+\sum_{j\ge1}\langle K\rangle_j$. Write $2K=13q+r$. If $q$ is even, $r$ is even and
+$\langle K\rangle_1=\lfloor(13q+13+r)/26\rfloor=q/2$, so $h(2K)=6q+r/2=K-\langle K\rangle_1$. If $q$ is odd, $r$ is odd and
+$\langle K\rangle_1=(q+1)/2$, so again $h(2K)=6q+(r-1)/2=K-\langle K\rangle_1$. Adding gives $\Psi(2K)$. The bound follows from
+Theorem~\ref{thm:main} with $n=24K+1$, $M(n)=2K$, and $v_{13}(6^{24}-1)=1$.
+\end{proof}
+
+This explains the normalization \eqref{eq:V}: the index $24K+1$ is the first coefficient of the even block $M=2K$, and the factor
+$(6^{24}-1)^KK!$ removes the part $K+v_{13}(K!)$ of the proven bound. What remains is the slowly growing ``floor'' sum
+$\sum_{j\ge2}\langle K\rangle_j\approx K/156$.
+
+\section{Computation of $v_{13}(b_n)$ and $V(K)$}\label{sec:data}
+
+\paragraph{Method A (exact residues).} By Lemma~\ref{lem:trivial}, $\beta_n=13^{L(M(n))}b_n\in\Z_{13}$. Substituting into
+\eqref{eq:rec} gives
+\[
+\beta_n=u_n^{-1}\sum_{i=1}^{n-1}13^{\,g(n,i)}\beta_i\beta_{n-i},\qquad g(n,i)=L(M(n))-d_n-L(M(i))-L(M(n-i))\ge0,
+\]
+where $d_n=v_{13}(6^{n-1}-1)$ and $u_n=(6^{n-1}-1)/13^{d_n}$ is a unit. This identity holds in $\Z_{13}$, hence modulo $13^P$
+for every $P$; computing modulo $13^P$ involves no division by $13$ and no rounding. If $\beta_n\not\equiv0\pmod{13^P}$, the
+valuation $v_{13}(\beta_n)$, and hence $v_{13}(b_n)$, is exact. A C/GMP program with $P=2700$ computed all $n\le54001$
+($K\le2250$); no residue vanished. The values for $n\le241$ were also checked against exact rational arithmetic.
+
+\paragraph{Method B (13-adic floating point).} An earlier computation stored each $b_n$ as $13^vu$ with $u$ known modulo
+$13^r$, tracked the relative precision through every sum and division, and stopped on any cancellation to working precision
+(at least $181$ digits of relative precision remained throughout, for $K\le2250$).
+
+\paragraph{Agreement.} Methods A and B agree on all $2250$ values $V(K)$, $1\le K\le2250$ (Numeric).
+
+\paragraph{Sharpness of Theorem~\ref{thm:main} (Numeric).} For every block $0\le M\le4499$,
+
+\[\max\{-v_{13}(b_n):\ 12M\le n-1\le12M+11\}=\Psi(M);\]
+that is, the bound is attained in every block for $n\le54001$.
+It is not attained at every $n$.
+
+\begin{table}[h]
+\centering
+\caption{Selected values (Numeric). ``Bound'' is $-\sum_{j\ge2}\langle K\rangle_j$ from Corollary~\ref{cor:V}; a slot is
+$K\equiv7\pmod{13}$, of level $\ell=v_{13}(K-7)$.}
+\smallskip
+\begin{tabular}{rrrl@{\qquad}rrrl}
+\toprule
+$K$ & $V(K)$ & bound & & $K$ & $V(K)$ & bound & \\
+\midrule
+19 & 0 & 0 & & 345 & 28 & $-2$ & slot, $\ell=2$\\
+20 & 2 & 0 & slot, $\ell=1$ & 1098 & $-6$ & $-6$ & \\
+85 & 6 & $-1$ & slot, $\ell=1$ & 1099 & 83 & $-8$ & slot, $\ell=1$\\
+86 & $-1$ & $-1$ & & 1100 & $-8$ & $-8$ & \\
+169 & $-1$ & $-1$ & & 2139 & 165 & $-14$ & slot, $\ell=1$\\
+176 & 14 & $-1$ & slot, $\ell=2$ & 2197 & $-14$ & $-14$ & \\
+255 & $-2$ & $-2$ & & 2204 & 182 & $-14$ & slot, $\ell=3$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Conjectures and the observed slot pattern}\label{sec:slots}
+
+\begin{namedconj}{A$'$ (block-start law; version 3.1; proven in version 3.6, Corollary~\ref{cor:CA})}
+For every $M\ge1$ with $M\not\equiv1\pmod{13}$,
+\[
+v_{13}(b_{12M+1})=-\Psi(M).
+\]
+\end{namedconj}
+\noindent The inequality ``$\ge$'' is Theorem~\ref{thm:main}. Equality holds for all $4153$ such $M\le4500$ (and for the $462$ such $M$ in $4501\le M\le5000$ of the blind test below), in every residue class
+$M\bmod13\ne1$ ($346$ or $347$ values in each class) (Numeric). The data were produced by the $13$-adic floating-point program of
+\S\ref{sec:data} (Method~B, C/GMP port, run with relative precision $P=2800$ for $M\le4500$ and $P=3100$ for $M\le5000$; at least $181$ and $186$ base-$13$ digits remained), modified only to print the
+unit part of $b_{12M+1}$ (\texttt{code-v3.1}); the even values $M=2K$ are the data of Conjecture~A, and the conjecture was
+stated after the data for all $M\le4500$ were seen. In the class $M\equiv1\pmod{13}$ equality holds only at $M=1$ and $M=14$; there
+the excess $v_{13}(b_{12M+1})+\Psi(M)$ is positive, not monotone, and grows roughly like $7M/169$ (e.g.\ $1,2,3$ at $M=27,40,53$ and $25$ at $M=599$).
+Conjecture~A is the even case $M=2K$ of Conjecture~A$'$, since $2K\equiv1\pmod{13}$ exactly when
+$K\equiv7\pmod{13}$: the slots of the even blocks are the class $M\equiv1$, equivalently the block starts $n=12M+1$ with $13\mid n$.
+More generally, $v_{13}(b_n)>-\Psi(M(n))$ for every $n$ divisible by $13$ with $325\le n\le2400$ (Numeric).
+
+The unit parts follow a digit-product law. Write $u(M)=13^{\Psi(M)}b_{12M+1}\bmod13\in\F_{13}$ (so $u(M)=0$ exactly when the bound
+of Theorem~\ref{thm:main} is not attained at the block start), and $M=\sum_{j\ge0}d_j13^j$ in base $13$.
+
+\begin{namedconj}{C (digit-product law; version 3.1; proven in version 3.6, Corollary~\ref{cor:CA})}
+For every $M\ge1$, $M\ne14$ (with $0^0=1$),
+\[
+u(M)\equiv U(d_0)\,(1-d_0)^{\lfloor M/13\rfloor}\prod_{j\ge1,\ d_j\neq0}(-1)^{d_j(j-1)}\,W(d_j)\pmod{13},
+\]
+with $U(0)=1$, $U(r)=u(r)$ and $W(d)=u(13d)$ for $1\le r,d\le12$, that is
+$U=(5,12,6,6,7,6,12,1,4,4,12,6)$ and $W=(2,2,10,5,2,5,7,5,4,6,7,12)$ for $r,d=1,\dots,12$.
+\end{namedconj}
+\noindent The $24$ constants are read from $M\le156$; the law then reproduces all $4499$ values $1\le M\le4500$ except $M=14$
+(Numeric; the law was found post hoc, after the data were seen, during an internal review of a draft of this version). \emph{Blind test.} Before the computation was extended, the law's predictions of $u(M)$ for $4501\le M\le5000$ were committed to the
+version-controlled archive (commit 489ee1e, 23:24 on 9 December 2026; the run to $M=5000$ was started afterwards and finished at 23:40). All
+$500$ predictions agree with the computed values, among them the $38$ predicted non-attainments ($u=0$); in the same range
+Conjecture~A$'$ holds for all $M\not\equiv1$ and equality fails for every $M\equiv1\pmod{13}$ (Numeric). Unlike the staged record of
+\S\ref{sec:data}, here the prediction precedes the start of the computation; the timing rests on local commit and file times, without
+an external time stamp. Limits of the test: every $M$ in this range has the base-$13$ digit $d_3=2$, and the sign $(-1)^{d_j(j-1)}$ is non-trivial only for even $j$: it is tested at $j=2$ for all digits,
+and for $j\ge4$ it is an extrapolation.
+Since none of the $24$ constants vanishes and $(1-d_0)^{\lfloor M/13\rfloor}=0$ exactly when $d_0=1$ and $M\ge13$, Conjecture~C
+implies Conjecture~A$'$ and, for $M\ge27$, the failure of equality in the whole class $M\equiv1\pmod{13}$. A proof would have to
+control the leading terms of the recursion~\eqref{eq:omega} modulo $13$; a digit-product law of this kind may reflect a functional equation
+of the reduced series under $\tau\mapsto\tau^{13}$, which we have not found. (Version~3.6: Conjecture~C is proven, Corollary~\ref{cor:CA}; the
+leading terms decouple by the base-$13$ digits of the period index, Section~\ref{sec:alllevels}.)
+
+
+\begin{namedconj}{A (floor law off the slots; proven in version 3.6, Corollary~\ref{cor:CA})}
+For every $K\ge1$ with $K\not\equiv7\pmod{13}$,
+\[
+V(K)=-\sum_{j\ge2}\langle K\rangle_j,\qquad\text{equivalently}\qquad v_{13}(b_{24K+1})=-\Psi(2K).
+\]
+\end{namedconj}
+\noindent The inequality ``$\ge$'' is Corollary~\ref{cor:V}. Equality holds for all $2077$ such $K\le2250$ (Numeric). A proof of
+the reverse inequality would require showing that a leading term in the recursion of Step~1 survives modulo $13$; this is done in
+version~3.6 (Corollary~\ref{cor:CA}).
+
+\begin{namedconj}{B (slots of level at least two)}
+If $K>7$ and $\ell=v_{13}(K-7)\ge2$, then
+\[
+V(K)=\Bigl\lfloor\frac K{13}\Bigr\rfloor+\Bigl\lfloor\frac K{169}\Bigr\rfloor-\sum_{j\ge\ell+2}\langle K\rangle_j .
+\]
+\end{namedconj}
+\noindent For $K=169m+7$ with $m\le12$ this reads $V(K)=14m-\sum_{j\ge4}\langle K\rangle_j=14m$. It holds at all $13$ slots of level
+$\ge2$ with $K\le2250$ (Numeric). On all these data the term $-\sum_{j\ge\ell+2}\langle K\rangle_j$ vanishes
+($\langle K\rangle_4=0$ for $K\le2250$), so that part of the conjecture is pure extrapolation; only one slot, $K=2204$, has level $3$.
+The slot $K=7$ is covered neither by Conjecture~B nor by the level-one description; $V(7)=0$.
+
+\paragraph{Slots of level one (observation, not a conjecture).} For the $159$ slots $K=13r+7$ with $v_{13}(r)=0$ and
+$20\le K\le2250$, the value has the form
+\[
+V(K)=r+\kappa_K-\sum_{j\ge3}\langle K\rangle_j,\qquad\kappa_K\in\{0,1,2\}.
+\]
+The rule ``$\kappa_K=1$ if $r\bmod13\in\{1,2,3,4,5,8\}$ and $\kappa_K=0$ otherwise'' fits $158$ of them. It fails at $K=2139$,
+$r=164=12\cdot13+8$, where $\kappa_K=2$. So $\kappa_K$ depends on at least the next base-$13$ digit of $r$, and we do not propose a
+formula for it. (Earlier versions of this rule included the residue $0$ in the set; residue $0$ belongs to slots of level $\ge2$,
+which are covered by Conjecture~B, so the two forms agree on the data.) The next test case of the same digit type
+is $K=4336$.
+
+\paragraph{Record of staged predictions.} The laws above were found by fitting, in stages. At each stage the predictions for the
+next range were written to a file. For stages 2 and 3 the prediction files were committed to a version-controlled archive before
+the corresponding result tables; the stage-1 file was committed together with its result table, and its timing rests only on the
+time stamp recorded in the file. We report the record together with its limits.
+\begin{enumerate}
+\item A two-scale law fitted on $K\le614$ (slot term $r+\kappa(r\bmod13)+[13\mid r](r/13-1)$, floor term $-\lfloor(K+84)/169\rfloor$)
+was written to file while the running computation had reached $K=652$ (as recorded in the file); its $68$ predictions for
+$653\le K\le720$ agree with the computed values. It
+fails from $K=1099$ on, where the floor $13^3$ first contributes.
+\item The multi-scale law (floor terms as in Conjecture~A, slot terms as in Conjecture~B and the
+level-one rule) was fitted on $K\le1500$. Its $300$ predictions for $1501\le K\le1800$ agree with the computed values.
+\item The same law, with the guess $P_3=\lfloor K/13\rfloor+\lfloor K/169\rfloor+\lfloor K/2197\rfloor$ for the first level-$3$
+slot, gave $450$ predictions for $1801\le K\le2250$. Of these $448$ agree with the computed values. The misses are $K=2204$ (predicted $183$; the
+alternative $182$ was recorded in the same file and is the computed value, which leads to Conjecture~B) and $K=2139$
+(predicted $164$, computed $165$; see above).
+\end{enumerate}
+In total, $748$ of the $750$ predictions of stages 2--3 agree. The time gaps are short: the stage-2 prediction file was committed
+$7$ minutes before the table for $K\le1800$, and the stage-3 file $12$ minutes before the table for $K\le2250$, while the run to
+$K=1800$ is documented as taking about one hour on ten cores; the parallel program that produced these tables was itself committed
+only together with the first of the two result tables. The archive therefore shows that the prediction files precede the result
+tables, but not that no output of an already running computation existed when the predictions were written. We do not count this
+record as confirmation of the law. The decisive statements of this note, the
+theorem and the exact data, do not depend on that record. In the first stage the constraints on the $14$ Boolean parameters of
+the slot family (each value of $\kappa(0),\dots,\kappa(12)$ and of the coefficient of $[13\mid r](r/13-1)$) are unit constraints
+read directly from the computed values; no search is needed.
+
+\section{A normalisation, the step law and a family of primes (version 3.2)}\label{sec:step}
+
+\paragraph{Normalisation.} Put $\varepsilon=(6^{12}-1)/13\bmod13=11$ and, for $M\ge0$,
+\[
+\nu(M)=u(M)\cdot M!'\cdot\Pi(M)\bmod13,\qquad \Pi(M)=\prod_{\substack{1\le m\le M\\ m\bmod13\in\{2,4,\dots,12\}}}\varepsilon\,(m\bmod13),
+\]
+where $M!'$ is the unit part of $M!$ (all factors $13$ removed) and $u(0)=1$. This is an empirical normalisation, suggested by the two
+terms $v_{13}(M!)$ and $\lfloor(M\bmod13)/2\rfloor$ of $\Psi$: the factor $\varepsilon\,(m\bmod 13)$ is attached exactly to the half-resonant
+blocks counted by $\Psi$. We write $\eta(r)=\Pi(r)$ for $0\le r\le12$.
+
+\begin{namedconj}{C$'$ (step law; proven in version 3.6, Corollary~\ref{cor:CA})}
+For every $M\ge13$, $M\ne14$,
+\[
+\nu(M)\equiv-3\,(M-1)\,\nu(M-13)\pmod{13}.
+\]
+\end{namedconj}
+\noindent Equivalently, $\nu(13q+r)\equiv\nu(r)\,\bigl(3(1-r)\bigr)^q$ for $0\le r\le12$, $13q+r\ne14$, with
+$\nu(0),\dots,\nu(12)=(1,5,8,12,6,9,11,11,4,1,8,4,9)$; note $\nu(13)=3$, so the constant is $-\nu(13)$. For the series
+$S(x)=\sum_M\nu(M)x^M$ this reads $\bigl(1+3x^{13}(\vartheta-1)\bigr)S\equiv S_{<13}+3x^{14}$ with $\vartheta=x\,d/dx$; the term $3x^{14}$ is the
+exceptional value $\nu(14)=3$, which never propagates because $M-1\equiv0$ for $M=14+13k$. Numerically, Conjecture~C$'$ holds for all
+$13\le M\le6000$, $M\ne14$ (Numeric).
+
+\begin{proposition}[Proven, with a finite check of the computed values $u(13d)$]\label{prop:CC}
+Conjectures~C and~C$'$ are equivalent. More precisely, for every $M\ne14$ the right-hand side of Conjecture~C, multiplied by $M!'\,\Pi(M)$, equals
+$\nu(r)\,(3(1-r))^{\lfloor M/13\rfloor}$ ($r=M\bmod13$) modulo $13$, because the constants of Conjecture~C satisfy
+\[
+W(d)\equiv\frac{2^d}{d!}\pmod{13}\quad(1\le d\le12),\qquad U(r)\equiv\frac{\nu(r)}{r!\,\eta(r)}\pmod{13}\quad(0\le r\le12).
+\]
+In particular the twelve constants $W$ are the coefficients of $e^{2x}$ modulo $13$ and are not free parameters.
+\end{proposition}
+\begin{proof}
+Write $M=\sum_{j\ge0}d_j13^j$ and $q=\lfloor M/13\rfloor=\sum_{j\ge1}d_j13^{j-1}$. (i) By Wilson's theorem each complete block of twelve
+units contributes $-1$, so $M!'\equiv(-1)^{q}\,d_0!\,(q!)'$, and by induction $M!'\equiv(-1)^{v_{13}(M!)}\prod_jd_j!$. Since $13$ is odd,
+$\lfloor M/13^i\rfloor\equiv\sum_{j\ge i}d_j\pmod2$, hence $v_{13}(M!)=\sum_{i\ge1}\lfloor M/13^i\rfloor\equiv\sum_{j\ge1}j\,d_j\pmod2$.
+(ii) A complete period contributes $\varepsilon^6\cdot2\cdot4\cdots12\equiv5$ to $\Pi$, so $\Pi(M)\equiv5^q\,\eta(d_0)$. (iii) For $c\not\equiv0$ Fermat's
+theorem gives $c^{13^k}\equiv c$, hence $c^q\equiv\prod_{j\ge1}c^{d_j}$; for $c\equiv0$ both sides vanish exactly when $q\ge1$. Therefore the
+right-hand side of Conjecture~C times $M!'\,\Pi(M)$ is (products over $j\ge1$ with $d_j\ne0$; factors with $d_j=0$ equal $1$ on both sides)
+\[
+\begin{aligned}
+&U(d_0)\,d_0!\,\eta(d_0)\prod_{j\ge1}\Bigl[(1-d_0)^{d_j}\,(-1)^{d_j(j-1)}W(d_j)\,(-1)^{j d_j}\,d_j!\,5^{d_j}\Bigr]\\
+&\qquad=U(d_0)\,d_0!\,\eta(d_0)\prod_{j\ge1}\bigl[-5(1-d_0)\bigr]^{d_j}\,W(d_j)\,d_j!,
+\end{aligned}
+\]
+using $(-1)^{d_j(j-1)+jd_j}=(-1)^{d_j}$, while $\nu(r)(3(1-r))^q\equiv\nu(d_0)\prod_{j\ge1}(3(1-d_0))^{d_j}$. The two agree for all digit
+strings if and only if $U(r)\,r!\,\eta(r)\equiv\nu(r)$ and $(-5)^dW(d)\,d!\equiv3^d$, i.e.\ $W(d)\equiv(-3/5)^d/d!=2^d/d!$. The first congruence holds by
+definition ($U(r)=u(r)$ and $r!'=r!$ for $r<13$); the second is a check of the twelve computed values $W(d)=u(13d)$. Conversely, if Conjecture~C$'$ holds then $\nu$, hence $u$, is given by this formula,
+which is Conjecture~C. (Independently of any data, the two closed forms agree for all $M\le2\cdot13^5$, $M\ne14$.)
+\end{proof}
+
+\paragraph{The family.} The same computation applies to $(\lambda^{n-1}-1)b_n=\sum_{i<n}b_ib_{n-i}$, $b_1=1$, for an integer $\lambda$ and a
+prime $p\nmid\lambda$ with $q=\ord_p(\lambda)$; the twelfth iterate of $6z+z^2$ is replaced by the $q$-th iterate of $\lambda z+z^2$. We
+consider the primitive roots $\lambda$ modulo $p$ for which this iterate is not minimally ramified, with first deviation at $z^{2q+1}$ (as
+for $\lambda=6$, $p=13$). Among $p<200$ these are $(\lambda\bmod p,p)=(6,13)$, $(14,59)$, $(34,67)$, $(67,71)$, $(45,73)$, $(59,73)$, $(35,103)$,
+$(72,107)$, $(65,109)$, $(31,131)$, $(89,137)$, $(11,149)$, $(111,167)$, $(151,167)$, $(24,179)$, $(171,193)$; for $(29,127)$ the first deviation is at
+$z^{3q+1}$ (Numeric, exact computation modulo $p$ over all primitive roots). Put
+$\Psi_p(M)=v_p(M!)+\frac{p-1}2\lfloor M/p\rfloor+\lfloor (M\bmod p)/2\rfloor$, $\varepsilon_p=(\lambda^q-1)/p\bmod p$, and define $\nu$ as above with $13,\varepsilon$
+replaced by $p,\varepsilon_p$.
+
+\begin{namedconj}{F (self-closure in the family; proven in version 3.6, Corollary~\ref{cor:CA})}
+For these $(\lambda,p)$ with first deviation at $z^{2q+1}$, $\varepsilon_p\not\equiv0$ and $\nu(p)\not\equiv0\pmod p$: $v_p(b_{qM+1})=-\Psi_p(M)$ for
+$M\not\equiv1\pmod p$, and $\nu(M)\equiv-\nu(p)\,(M-1)\,\nu(M-p)\pmod p$ for $M>p$, $M\not\equiv1\pmod p$.
+\end{namedconj}
+\noindent Data (Numeric; the integer $\lambda$ matters modulo $p^2$): $p=13$, $\lambda=6$ up to $M=6000$, and twelve further lifts $\lambda=6+13k$ ($1\le k\le12$) up
+to $M=60$, of which $\lambda=19$ and $\lambda=45$ violate the hypotheses of Conjecture~F; $(14,59)$ up to $M=300$, $(34,67)$ to $210$, $(67,71)$ to $215$, $(45,73)$ to $220$; nine lifts each of $(14,59)$ (eleven), $(34,67)$,
+$(67,71)$, $(45,73)$, $(59,73)$ up to $M=75$--$92$ (about $17$ step values each); four lifts each of $(35,103)$, $(72,107)$, $(65,109)$ up to
+$M=119$--$125$ ($15$ step values each); $(31,131)$, $(89,137)$, $(11,149)$ up to $M=152,156,168$. The pairs with $p=167,179,193$ were not computed for version~3.2; afterwards the rows $(111,167)$, $(24,179)$, $(171,193)$ were computed for $M\le p$ (Remark~\ref{rem:Iprime}); the row $(151,167)$ was computed afterwards as a blind test of Theorem~\ref{thm:first}: $\sigma_p=44$, $\nu(166)=83$ and $\nu(167)=78$ were committed before the computation and agree (timing by local commit times).
+Observations: $\nu(p-1)\equiv\pm\frac12\bigl(\frac{p-1}2\bigr)!$, equivalently $4\nu(p-1)^2\equiv(-1)^{(p+1)/2}$ by Wilson's theorem, with the sign
+$-$ for $(59,73)$ and $(31,131)$ and $+$ in the other computed cases; and the constant depends on the lift only through $\alpha/\varepsilon_p$, where
+$\alpha=p^{-1}[z^{q+1}]P^{\circ q}(z)$, the coefficient of $z^{q+1}$ in the $q$-th iterate of $P(z)=\lambda z+z^2$ divided by $p$: $-\nu(p)=\rho_p(\alpha/\varepsilon_p+\sigma_p)$ with $\rho_p=\nu(p-1)$ and $\sigma_p$
+depending on $\lambda\bmod p$ only ($\sigma_{13}=0$; in version 3.2 no closed form for $\sigma_p$ or for the sign was known; both, and $\rho_p=\nu(p-1)$, are now proven in Theorem~\ref{thm:first}). The two hypotheses are needed: for
+$\lambda=19$, $p=13$ ($\lambda$ congruent to the Teichm\"uller representative modulo $p^2$, so $\varepsilon_p\equiv0$) the valuation law fails, and for
+$\lambda=45$, $p=13$ one has $\nu(13)\equiv0$ (here $\alpha\equiv0$ and $\sigma_{13}=0$): the valuation law fails (first at $M=3$), and the step law holds only trivially
+($\nu(M)=0$ for $15\le M\le60$); for $\lambda=1738$, $p=73$, $\alpha\equiv0$ but
+$\nu(73)\not\equiv0$, and the conjecture holds.
+
+\emph{Prediction records.} Three sets of predictions were committed to the version-controlled archive before the corresponding computations
+were started: (1) the constant $-\nu(p)$ for $18$ new lifts of six pairs, from $\rho_p,\sigma_p$ fitted on other lifts ($18$ of $18$ correct; one of
+these lifts is $\lambda=1738$, $p=73$); (2) the valuation law and the step law for $p=127$ and $p=131$: correct for $131$ ($M\le152$, $20$ step
+values, the constant read off the data), incorrect for $127$, which turned out to have first deviation at $z^{3q+1}$; (3) after that failure the
+depth condition was added and the primes $137$, $149$ were chosen with it; the valuation law, the step law and the sign-free form of the
+$\nu(p-1)$ observation were committed for them and hold ($M\le156$ and $168$, $18$ step values each, the constant again read off the data).
+For $p=127$ the analogue $v_p(M!)+\frac{p-1}3\lfloor M/p\rfloor+\lfloor(M\bmod p)/3\rfloor$ of $\Psi_p$ holds for $M\le390$, $M\not\equiv1\pmod p$,
+except $M=32$; with $\nu$ normalised by the factors $\varepsilon_p\,(m\bmod p)$ at $m\bmod p\in\{3,6,\dots,p-1\}$, the step law holds exactly when
+$(M\bmod p)\not\equiv2\pmod3$ ($173$ values), and fails at all $87$ values with $(M\bmod p)\equiv2\pmod3$ (one of them, $M=159$, has $\nu(32)\equiv0$). As in the blind test of Conjecture~C, the
+timing rests on local commit and file times without an external time stamp.
+
+\paragraph{The class $M\equiv1\pmod{13}$.} Write $M=13m+1$ and $v_{13}(b_{12M+1})=-\Psi(M)+D(M)$. Fitted post hoc on $M\le5000$ ($385$ values), the formula
+\[
+D(13m+1)=\Bigl\lfloor\frac{7m+6}{13}\Bigr\rfloor+[\,m\equiv4\,(13)\,]+[\,m\equiv1\,(13)\,]\Bigl\lfloor\frac{m'-1+\lfloor(m'-1)/13\rfloor}2\Bigr\rfloor,
+\qquad m'=\frac{m-1}{13},
+\]
+(all floors are true floors, also for negative arguments) holds for all $M\le6000$ in this class except $m=160=(12,4)_{13}$, $m=329=(1,12,4)_{13}$
+and $m=352$ ($m'=27\equiv1\pmod{13}$) (Numeric). For $m=1$ it gives $D(14)=0$, so $M=14$ is not exceptional for the valuation. On the even blocks
+$M=2K$ this refines the slot description of Section~\ref{sec:slots}: the failure of the level-one rule at $K=2139$ is the residual $m=329$.
+\emph{Blind test.} The formula, together with the valuations $-\Psi(M)$ and the unit parts given by Conjecture~C$'$, was committed for
+$5001\le M\le6000$ before the computation was started (the program of Conjecture~A$'$, relative precision $P=4000$, at least $503$ base-$13$ digits
+left). All $1000$ predicted values agree: $923$ pairs (valuation, unit part) with $M\not\equiv1$ and $77$ valuations with $M\equiv1\pmod{13}$; the new
+computation also reproduces every value with $M\le5000$. The timing rests on local commit and file times only.
+
+\section{The first period of the family is proven (version 3.3)}\label{sec:first}
+Throughout this section (whose symbols $\mathsf h,\theta_n,\Theta_n,\hat P,E,\mathcal W,\mathcal O,\Gamma_p,\chi_n,\Xi,\Delta$ are local to it) $(\lambda,p)$ is a row of the family of Section~\ref{sec:step}: $p\ge5$, $\lambda$ an integer primitive root modulo $p$,
+$q=p-1$, $\mathsf h=(p-1)/2$, and $P^{\circ q}(z)=\lambda^qz+\sum_{n\ge2}\theta_nz^n$ with $\theta_n\equiv0\pmod p$ for $2\le n\le2q$ and
+$\beta:=\theta_{2q+1}\bmod p\ne0$. We assume $\varepsilon_p=(\lambda^q-1)/p\not\equiv0$ and write $\alpha=\theta_{q+1}/p$. The series
+$B(t)=\sum b_nt^n$ of \eqref{eq:rec} (with $6$ replaced by $\lambda$) satisfies $B(\lambda t)=\hat P(B(t))$, $\hat P(w)=\lambda w+\lambda w^2=\lambda^{-1}P(\lambda w)$;
+hence $B(\lambda^qt)=\hat P^{\circ q}(B(t))$ and $[w^n]\hat P^{\circ q}=\Theta_n:=\lambda^{n-1}\theta_n$. All congruences are modulo $p$ unless said
+otherwise; $\nu$ is the normalisation of Section~\ref{sec:step}, so $\nu(M)=p^{\Psi_p(M)}b_{qM+1}\cdot M!'\cdot\Pi(M)$ with
+$\Pi(2j)=\Pi(2j+1)=\varepsilon_p^j2^jj!$ for $0\le j\le\mathsf h$ (with $\Pi(p)=\Pi(p-1)$). We use $(-1)!!=1$.
+
+\begin{lemma}[Proven]\label{lem:cyc}
+For $2\le n\le q$, $\theta_n(\lambda)/(\lambda^q-1)\in\Z_p$; hence $\Theta_n/p\equiv\varepsilon_p\,g_n$ with $g_n$ depending only on $\lambda\bmod p$.
+\end{lemma}
+\begin{proof}
+Regard $\theta_n=\theta_n(x)\in\Z[x]$. If $\zeta$ is a primitive $q$-th root of unity, there is no resonance $\zeta^n=\zeta$ for $2\le n\le q$, so
+$\zeta z+z^2$ is conjugate, by a polynomial change of variable tangent to the identity, to $\zeta z+O(z^{q+1})$; the $q$-th iterate of the latter is
+$z+O(z^{q+1})$, and conjugating back keeps this form. Thus $\theta_n(\zeta)=0$ and the cyclotomic polynomial $\Phi_q$ divides $\theta_n$ in $\Z[x]$.
+Finally $\lambda^q-1=\Phi_q(\lambda)\prod_{d\mid q,\,d<q}\Phi_d(\lambda)$, and $\Phi_d(\lambda)\not\equiv0\pmod p$ for $d<q$ because $\lambda$ has order $q$.
+\end{proof}
+
+\begin{theorem}[Proven]\label{thm:first}
+Let $1\le M\le p-1$. Then $v_p(b_{qM+1})\ge-\lfloor M/2\rfloor$, $v_p(b_{pq+1})\ge-(\mathsf h+1)$, and
+\begin{enumerate}
+\item[(a)] $\nu(1)\equiv-\alpha/\varepsilon_p+Y_0$ with $Y_0\equiv-\varepsilon_p^{-1}\sum_{n=2}^{q}p^{-1}\Theta_n\,[t^{q+1}]B(t)^n$ (independent of the lift);
+\item[(b)] (even law) $\nu(2j)\equiv-\beta^j\,(2j)!\,(2j-3)!!\equiv\beta\,(2j)(2j-1)(2j-3)\,\nu(2j-2)$ for $1\le j\le\mathsf h$; in particular $\nu(2)\equiv-2\beta$
+and $v_p(b_{2jq+1})=-j$;
+\item[(c)] $\nu(3)\equiv-4\beta\,(\alpha/\varepsilon_p+\sigma'_p)$ with $\sigma'_p:=\Gamma_p/\beta-Y_0$, where
+$\Gamma_p=\sum_{n=2q+1}^{3q+1}\Theta_n\,\chi_n$ and $\chi_n=[w^{3q+1}]\bigl(\sum_{k\le q}b_kw^k\bigr)^n$;
+\item[(d)] (odd law) $\nu(2j+1)\equiv\beta\,(2j)^3\,\nu(2j-1)$ for $2\le j\le\mathsf h-1$;
+\item[(e)] $\nu(p)\equiv-\beta\,\nu(p-2)$, and $-\nu(p)\equiv\nu(p-1)\,(\alpha/\varepsilon_p+\sigma'_p)$. Since $\sigma'_p$ does not depend on the lift ($Y_0$ by Lemma~\ref{lem:cyc}; $\Gamma_p$ and $\beta$ are polynomials in $\lambda\bmod p$),
+$\sigma_p=\sigma'_p$ and $\rho_p=\nu(p-1)$ in the notation of Section~\ref{sec:step}.
+\end{enumerate}
+Consequently $\nu(p-1)\equiv(-1)^{(p+1)/2}\bigl(\tfrac2p\bigr)\bigl(\tfrac\beta p\bigr)\,\mathsf h!/2$; this gives the sign observed in Section~\ref{sec:step}.
+\end{theorem}
+\begin{proof}
+Compare coefficients of $t^N$ in $B(\lambda^qt)=\hat P^{\circ q}(B(t))$:
+\begin{equation}\label{eq:cmp}
+\lambda^q\bigl((1+p\varepsilon_p)^{N-1}-1\bigr)\,b_N=\sum_{n\ge2}\Theta_n\,[t^N]B(t)^n .
+\end{equation}
+For $N=Mq+1$ with $p\nmid M$ the left factor is $\equiv Mq\,p\,\varepsilon_p\equiv-Mp\varepsilon_p\pmod{p^2}$; for $M=p$ it is $\equiv-p^2\varepsilon_p\pmod{p^3}$.
+
+\emph{Valuations.} For $q\nmid k-1$ the denominator $\lambda^{k-1}-1$ in \eqref{eq:rec} is a unit, and $M_i+M_{k-i}\le M_k$ with $M_k=\lfloor(k-1)/q\rfloor$ gives
+$v(b_k)\ge-\lfloor M_k/2\rfloor$ by induction. For $k=Mq+1$ use \eqref{eq:cmp}: a product in $[t^N]B^n$ has $\sum M_i\le M-1$ if $2\le n\le2q$ (and then
+$p\mid\Theta_n$), $\sum M_i\le M-2$ if $n=2q+1$, and $\sum M_i\le M-3$ if $n\ge2q+2$; every term has valuation $\ge1-\lfloor M/2\rfloor$, and the left factor
+has valuation exactly $1$.
+
+\emph{(a).} At $N=q+1$ the products in $[t^{q+1}]B^n$ ($n\ge2$) involve only $b_k$ with $k\le q$, which are $p$-integral; $\Theta_{q+1}=\lambda^qp\alpha=p\alpha+p^2\varepsilon_p\alpha$,
+and $p\mid\Theta_n$ for $2\le n\le q$. Dividing \eqref{eq:cmp} by $-p\varepsilon_p$ gives (a); $Y_0$ is lift-independent by Lemma~\ref{lem:cyc}.
+
+\emph{(b).} Let $e_m=p^mb_{2mq+1}\bmod p$ and $E(s)=\sum_me_ms^m$, $e_0=1$. At $N=2jq+1$ multiply \eqref{eq:cmp} by $p^{j-1}$. The left side is
+$-2j\varepsilon_p e_j$. On the right only $n=2q+1$ reaches valuation $1-j$: for $2\le n\le2q$ and $n\ge2q+2$ the bound above gives valuation $\ge2-j$; for
+$n=2q+1$ a product of indices $i_1,\dots,i_{2q+1}$ has $\sum(i_t-1)=(2j-2)q\ge q\sum M_{i_t}$, and $\sum\lfloor M_{i_t}/2\rfloor=j-1$ only if all $i_t-1$ are
+multiples of $2q$ (``even blocks''). Hence $-2j\varepsilon_pe_j\equiv\beta\,[s^{j-1}]E^{2q+1}$. As $E^{2p}\equiv E(s^p)^2\equiv1\pmod{(p,s^p)}$, this is
+$\beta[s^{j-1}]E^{-1}$. With $E(s)=\mathcal W(-\beta s/(2\varepsilon_p))$ the recursion reads $j\varpi_j=[x^{j-1}]\mathcal W^{-1}$ ($j<p$, so the solution is unique), i.e.\
+$\mathcal W\mathcal W'=1$, $\mathcal W=(1+2x)^{1/2}$, whose coefficients lie in $\Z_{(p)}$. Since $\nu(2j)=e_j\,(2j)!\,\Pi(2j)$, we obtain
+$\nu(2j)=(-\beta)^j(2j)!\,j!\,2^j\binom{1/2}{j}=-\beta^j(2j)!(2j-3)!!$, which is nonzero.
+
+\emph{Windows.} For $0<a<q$ the leading parts $\tilde e_{m,a}=p^mb_{2mq+1+a}$ satisfy $\tilde e_{m,a}\equiv[s^m]E^{a+1}\,b_{a+1}$: in the recursion for
+$k-1=2mq+a$ the denominator is $\equiv\lambda^a-1$; a pair of factors has either $a_1+a_2+1=a$ and $M_1+M_2=2m$ (leading only if both $M_i$ are even) or
+$a_1+a_2+1=a+q$ and $M_1+M_2=2m-1$ (which loses a power of $p$); and the series $F_a(s)=E(s)^{a+1}b_{a+1}$ satisfy $(\lambda^a-1)F_a=\sum_{a_1+a_2=a-1}F_{a_1}F_{a_2}$
+with $F_0=E$, by the recursion for $b_{a+1}$; so $\tilde e_{m,a}=[s^m]F_a$.
+
+\emph{(c), (d).} Let $o_m=p^mb_{(2m+1)q+1}$, $\mathcal O(s)=\sum o_ms^m$. At $N=(2j+1)q+1$, $1\le j\le\mathsf h-1$, multiplied by $p^{j-1}$, the left side is
+$-(2j+1)\varepsilon_po_j$, and the terms of valuation $1-j$ on the right are: one odd block with even blocks in $n=2q+1$, giving
+$\beta(2q+1)[s^{j-1}](\mathcal OE^{2q})\equiv-\beta[s^{j-1}](\mathcal OE^{-2})$; even-sector factors in $\Theta_nB^n$, $2q+1\le n\le3q+1$, whose window offsets add up to
+$3q+1-n$, giving by the window formula $\Gamma_p[s^{j-1}]E^{3q+1}=\Gamma_p[s^{j-1}]E^{-2}$; and the terms $p^{-1}\Theta_n$, $n\le q+1$, with even factors whose
+offsets add up to $q+1-n$, giving $[s^j]E^{q+1}(\alpha-\varepsilon_pY_0)=[s^j]E^{p}(\cdots)\equiv0$. All other products lose a power of $p$: two odd factors;
+an odd factor with $n\ge2q+2$ or with $n\le2q$; $n\ge3q+2$ (then $\sum M_t\le2j-3$). Thus
+\begin{equation}\label{eq:odd}
+-(2j+1)\varepsilon_p\,o_j\equiv[s^{j-1}]\bigl((\Gamma_p-\beta\mathcal O)E^{-2}\bigr),\qquad E^{-2}=1/(1+2x).
+\end{equation}
+For $j=1$ this is $-3\varepsilon_po_1\equiv\Gamma_p-\beta o_0$ with $o_0=b_{q+1}=\nu(1)$, and $\nu(3)=12\varepsilon_po_1$ gives (c). For
+$\hat o_j=o_j(-2\varepsilon_p/\beta)^j$, \eqref{eq:odd} reads $(2j+1)\hat o_j=2\bigl((-2)^{j-1}\Gamma_p/\beta-\sum_{i<j}(-2)^{j-1-i}\hat o_i\bigr)$; adding twice the
+equation for $j-1$ cancels $\Gamma_p$ and all $\hat o_i$ with $i<j-1$: $(2j+1)\hat o_j=-4j\,\hat o_{j-1}$ for $j\ge2$. Since
+$\nu(2j+1)=\hat o_j(-\beta)^j(2j+1)!\,j!$, (d) follows.
+
+\emph{(e).} At $N=pq+1$ we have $\Psi_p(p)=\mathsf h+1$; the right side has valuation $\ge1-\mathsf h$ as in the valuation argument and the left factor has valuation $2$, so $v(b_{pq+1})\ge-(\mathsf h+1)$; and after multiplication by $p^{\mathsf h-1}$ the left side is $-\varepsilon_pu$, $u=p^{\mathsf h+1}b_N$; the right side is
+the right side of \eqref{eq:odd} with $j=\mathsf h$ (the analysis of the leading terms is the same, since $\mathsf h<p$). The elimination gives
+$-\varepsilon_pu\equiv-2\mathsf h\beta\,o_{\mathsf h-1}\equiv\beta o_{\mathsf h-1}$, and with $p!'=(p-1)!\equiv-1$, $\Pi(p)=\varepsilon_p^\mathsf h2^\mathsf h\mathsf h!$ and $(p-2)!\equiv1$ this is
+$\nu(p)\equiv-\beta\,\nu(p-2)$. By (c) and (d), $\nu(p-2)=\Xi(\alpha/\varepsilon_p+\sigma'_p)$ with $\Xi=-4\beta^{\mathsf h-1}\prod_{i=2}^{\mathsf h-1}(2i)^3$, and by (b)
+$\nu(p-1)=\beta^\mathsf h(2\mathsf h-3)!!$; the identity $-4\bigl(2^{\mathsf h-2}(\mathsf h-1)!\bigr)^3\equiv(2\mathsf h-3)!!$ follows from $(2\mathsf h-3)!!\equiv1/(2^{\mathsf h+1}\mathsf h!)$,
+$(\mathsf h-1)!\equiv-2\,\mathsf h!$, $2^{4\mathsf h}\equiv1$ and $(\mathsf h!)^4\equiv1$. Hence $-\nu(p)=\beta\nu(p-2)\equiv\nu(p-1)(\alpha/\varepsilon_p+\sigma'_p)$.
+
+The sign formula follows from (b) with $j=\mathsf h$, Wilson's theorem, $(p-2)!!\equiv-1/(2^\mathsf h\mathsf h!)$ and $(\mathsf h!)^2\equiv(-1)^{\mathsf h+1}$.
+\end{proof}
+
+\begin{remark}[the constants $Y_0$ and $\Gamma_p$]\label{rem:Iprime}
+Both are finite sums over $b_k$, $k\le q$, and the coefficients of $P^{\circ q}$ up to degree $3q+1$. For the nine rows with $p\le109$ the formula
+$\sigma_p=\Gamma_p/\beta-Y_0$ reproduces the values $0,11,60,26,41,12,35,55,100$ obtained from four lifts each; (e) holds for all $92$ distinct pairs $(p,\lambda)$ with $p\le109$, $\varepsilon_p\ne0$ for which $M=p$ was computed (including $\lambda=6$, all lifts of $p=13$ and the blind lifts of Section~\ref{sec:step}); (b), (d), both parts of (e) and the sign formula hold for the rows
+$(111,167)$, $(24,179)$, $(171,193)$ computed after version~3.2 ($M\le p$; $\sigma_p=144,151,55$). (A direct evaluation of $\nu(3)$ from \eqref{eq:cmp} at $N=3q+1$ also contains the terms $p^{-1}\Theta_n\,n\,(p\,b_j)[t^{3q+1-j}]B^{n-1}$, $2\le n\le q+1$, $2q+1\le j\le3q$; by the window formula $p\,b_{2q+1+a}\equiv(a+1)e_1b_{a+1}$ they add up to $e_1\sum_np^{-1}\Theta_n(q+1)[t^{q+1}]B^n\equiv0$, since $q+1=p$ --- this is the $p^{-1}\Theta_n$ term of the proof at $j=1$.)
+\end{remark}
+
+\paragraph{Beyond the first period (Numeric).} For $p=13$ and the lifts $\lambda=6+13k$, $0\le k\le12$, $k\ne1,3$ (where $\varepsilon_p\alpha\not\equiv0$),
+and $\lambda=175,201,344$, the step law lifts to $p^2$. Let $\nu_{169}$ be the normalisation of Section~\ref{sec:step} taken modulo $169$ with
+$\varepsilon_{13}=(\lambda^{12}-1)/13\bmod169$, the residues $m\bmod13$ as integers in $\{2,\dots,12\}$ and $M!'\bmod169$. On all $15\,429$ generic steps
+$\nu_{169}(M)\equiv c\,(M-1)\,(1+13\,\Delta(M))\,\nu_{169}(M-13)\pmod{169}$ with $c=-\nu_{169}(13)$, where $\Delta(M)$ depends only on $M\bmod169$, and
+$\Delta(M)\,(c\varepsilon_{13})^2\equiv2\varepsilon_{13}w^2-8(\varepsilon_{13}-1)(\varepsilon_{13}+2)w+Q_{d_0}(\varepsilon_{13})\pmod{13}$, $w=(d_1-\tfrac32+[d_0\text{ odd}])/(d_0-1)$,
+$d_0=M\bmod13\ne1$, $d_1=\lfloor M/13\rfloor\bmod13$, with a table of twelve quadratics $Q_{d_0}$. History of this observation: for $\lambda=6$ the
+table $\Delta(M\bmod169)$ was frozen from $M\le6000$ and agreed with the already computed values for $M=6001,\dots,7000$ ($923$ of $923$; a hold-out
+check, not a prediction made before the computation); the closed formula was fitted afterwards on $\lambda=6$, $M\le1500$, and the lifts with $k\ne1,3$;
+$\lambda=6$ with $M>1500$ and $\lambda=175,201,344$ were not used in the fit. A shape rule frozen before computing $\lambda=58$ (leading coefficient of $\Delta$ in $d_1$ equal to $L/(d_0-1)^2$ with $L=c$) failed on that lift: in the fitted law $L=2/(\varepsilon_{13}c^2)$. The timing rests on local commit times only. An
+induction over periods would have to control this second-order term.
+
+\section{The second and third periods (version 3.4)}\label{sec:periods}
+We keep the setting and the local notation of Section~\ref{sec:first} ($\mathsf h=(p-1)/2$, $\Theta_n$, $E$, $\mathcal O$, $\Gamma_p$, $\chi_n$, the window
+formula), and add the following symbols, local to this section: $\varepsilon=\varepsilon_p$, $\xi=-\beta/(2\varepsilon)$, the scaled variable $x=\xi s$,
+$\mathrm{ex}(M)=\Psi_p(M)-M/2$ (the excess), the leading parts
+\[
+\begin{gathered}e_m=p^mb_{2mq+1}\ (m<p),\quad o_j=p^jb_{(2j+1)q+1},\quad o'_k=p^{\mathsf h+1+k}b_{(p+2k)q+1},\\ t_e(k)=p^{p+1+k}b_{(2p+2k)q+1},\quad t_o(k)=p^{p+1+k}b_{(2p+2k+1)q+1},\end{gathered}
+\]
+$u_p=o'_0$, the series $E(s)=\sum_{m<p}e_ms^m$, $\mathcal O'=\sum_{k\le\mathsf h}o'_ks^k$, $T_e=\sum_{k\le\mathsf h}t_e(k)s^k$, $T_o=\sum_{k\le\mathsf h-1}t_o(k)s^k$, and the formal
+variable $\mu$ (one step of $p$ in $M$). Scaling: a coefficient of weight $w$ (its block has $\Psi_p=w$) is multiplied by $\xi^{-w}$; thus
+$\hat e_m=e_m\xi^{-m}$, $\hat o_j=o_j\xi^{-j}$, $\hat o'_k=o'_k\xi^{-(\mathsf h+1+k)}$, $\hat t_\ast(k)=t_\ast(k)\xi^{-(p+1+k)}$, $\hat u=u_p\xi^{-(\mathsf h+1)}$, and
+$\hat F$ denotes the series of the hatted coefficients. By Theorem~\ref{thm:first}(b) and the first equation of (S2) below, $\hat E=\Omega:=(1+2x)^{1/2}$ in
+degrees $\le\mathsf h+1$, and by \eqref{eq:odd}
+\begin{equation}\label{eq:oddx}
+(2\theta+1)\hat{\mathcal O}=\hat o_0+2x\,\frac{\hat\Gamma-\hat{\mathcal O}}{1+2x},\qquad\theta=x\frac{d}{dx},\quad\hat\Gamma=\Gamma_p/\beta,
+\end{equation}
+in degrees $\le\mathsf h-1$. All identities below are identities of power series modulo $p$ in degrees $<p$; the only divisions are by $j$,
+$2j+1$ and $k+\frac12$ with $1\le j,k<p$ and $2k+1\not\equiv0$.
+
+\paragraph{Excess.} For $M<3p$ one has $\Psi_p(M)=M/2+\mathrm{ex}(M)$ with $\mathrm{ex}=0,-\frac12$ for even, odd $M<p$; $\frac12,0$ for odd, even $p\le M<2p$;
+$1,\frac12$ for even, odd $2p\le M<3p$ (since $\Psi_p(p+\rho)=\mathsf h+1+\lfloor\rho/2\rfloor$ and $\Psi_p(2p+\rho)=p+1+\lfloor\rho/2\rfloor$ for $0\le\rho<p$). Three facts are
+used: (E1) $\Psi_p$ is non-decreasing and superadditive on $[0,3p)$; (E2) for factors with $\sum M_t=S$ one has $2\sum\mathrm{ex}(M_t)\equiv S\pmod2$;
+(E3) the largest attainable $\sum\mathrm{ex}(M_t)$ is $0$ if $S<p$, $\frac12$ if $S<2p$, $1$ if $S<3p$ (one factor of the third period, or two odd
+factors of the second).
+
+\begin{lemma}[Proven]\label{lem:excess}
+For every index $k\le(3p-1)q+1$, $v_p(b_k)\ge-\Psi_p(\lfloor(k-1)/q\rfloor)$. In \eqref{eq:cmp} at $N=Mq+1$, $M<3p$, $p\nmid M$, a product of factors
+with block numbers $M_t$ contributes to the leading valuation $1-\Psi_p(M)$ only if
+(i) $n=2q+1$, $\sum M_t=M-2$ (then all window shifts are zero) and $\sum\mathrm{ex}(M_t)=\mathrm{ex}(M)$; or
+(ii) $2q+1\le n\le3q+1$, $\sum M_t=M-3$, the shifts add up to $3q+1-n$ and $\sum\mathrm{ex}(M_t)=\mathrm{ex}(M)+\frac12$; or
+(iii) $n\le q+1$, $\sum M_t=M-1$, the shifts add up to $q+1-n$ and $\sum\mathrm{ex}(M_t)=\mathrm{ex}(M)+\frac12$.
+For $M=p$ and $M=2p$ the left factor has valuation $2$, and the same holds with $\mathrm{ex}(M)$ replaced by $\mathrm{ex}(M)-1$.
+\end{lemma}
+\begin{proof}
+The bound follows by induction on $k$: for $q\nmid k-1$ the denominator in \eqref{eq:rec} is a unit and (E1) gives
+$\Psi_p(M_1)+\Psi_p(M_2)\le\Psi_p(M_k)$; at block starts \eqref{eq:cmp} is used, whose left factor has valuation $1$ ($p\nmid M$) or $2$ ($M=p,2p$). A
+product of $n$ factors has $\sum(i_t-1)=Mq+1-n$, so $\sum M_t\le M-2$ for $n=2q+1$ (equality iff no shifts), $\le M-3$ for $2q+2\le n\le3q+1$, $\le M-4$
+for $n\ge3q+2$, $\le M-1$ for $n\le q+1$ and $\le M-2$ for $q+2\le n\le2q$. Its valuation is at least $v(\Theta_n)-\sum M_t/2-\sum\mathrm{ex}(M_t)$, with $v(\Theta_n)\ge0$ for $n\ge2q+1$ ($=0$ at $n=2q+1$) and
+$\ge1$ for $n\le2q$; reaching $1-\Psi_p(M)$ requires $\sum\mathrm{ex}(M_t)\ge\mathrm{ex}(M)+(M-2-\sum M_t)/2$ (resp.\ $+1$ for $n\le2q$). By (E2) and (E3) this
+is possible only in the cases listed: whenever $\sum M_t\le M-4$ (in particular $n\ge3q+2$), for $q+2\le n\le2q$, or for $n\le q+1$ with $\sum M_t\le M-2$, the required excess exceeds the bound (E3)
+for the corresponding $S$; and for $n\le q+1$ the case $\sum M_t=M$ would need negative shifts.
+\end{proof}
+
+\begin{lemma}[Proven; windows]\label{lem:win2}
+For $0<a<q$: $p^{\mathsf h+1+k}b_{(p+2k)q+1+a}\equiv[s^k]\,\mathcal O'(s)\,(a+1)b_{a+1}E(s)^a$ for $0\le k\le\mathsf h$, and
+\[
+p^{p+1+k}b_{(2p+2k)q+1+a}\equiv[s^k]\Bigl(T_e(s)(a+1)b_{a+1}E^a+\tfrac12\mathcal O'(s)^2(a+1)a\,b_{a+1}E^{a-1}\Bigr)\quad(0\le k\le\mathsf h-1).
+\]
+\end{lemma}
+\begin{proof}
+Induction on $a$. The denominator in \eqref{eq:rec} is $\equiv\lambda^a-1$, a unit. By the excess table, the leading pairs $(b_{i_1},b_{i_2})$ with
+$i_1+i_2=k$ are, respectively, (odd factor of the second period, even window of the first period) and \{(window of $T_e$, even window), (window of
+$\mathcal O'$, window of $\mathcal O'$)\}, with shifts $a_1+a_2+1=a$ and $k$-indices adding without carry; a carry over a level, or a pair containing an
+odd first-period factor, loses a power of $p$. Grade by $\mu$ (sector $Q$ above the first $\leftrightarrow\mu^Q$) and put $\mathcal A=E+\mu\mathcal O'+\mu^2T_e$.
+The series $W_a=\mathcal A^{a+1}b_{a+1}$ satisfy $(\lambda^a-1)W_a=\sum_{a_1+a_2=a-1}W_{a_1}W_{a_2}$ identically in $\mathcal A$, since the recursion for
+$b_{a+1}$ is homogeneous; their $\mu^1$- and $\mu^2$-parts satisfy the recursions of the two windows, with the same initial values ($\mathcal O'$, $T_e$).
+\end{proof}
+(The windows of the even blocks of the second period are not of this form; they are not used.)
+
+\begin{proposition}[Proven; leading-order equations]\label{prop:eqs}
+With $X=\beta\mathcal O-\Gamma_p$:
+\begin{enumerate}
+\item[(S1)] $-2k\varepsilon\,o'_k\equiv-\beta[s^{k-1}](\mathcal O'E^{-2})$ for $1\le k\le\mathsf h$;
+\item[(S2)] $-2(\mathsf h+1)\varepsilon\,e_{\mathsf h+1}\equiv\beta[s^{\mathsf h}]E^{-1}$, and $-(2k+1)\varepsilon\,e_{\mathsf h+1+k}\equiv\beta[s^{\mathsf h+k}]E^{-1}+2[s^{k-1}](\mathcal O'E^{-3}X)$ for $1\le k\le\mathsf h-1$;
+\item[(T0)] $-2\varepsilon\,t_e(0)\equiv\beta[s^{p-1}]E^{-1}+2[s^{\mathsf h-1}](\mathcal O'E^{-3}X)$;
+\item[(T1)] $-2k\varepsilon\,t_e(k)\equiv-\beta[s^{k-1}](T_eE^{-2})+\beta[s^{k-1}](\mathcal O'^2E^{-3})$ for $1\le k\le\mathsf h$;
+\item[(T2)] for $0\le k\le\mathsf h-1$, with the series indexed by weight ($\mathbb O'=s^{\mathsf h+1}\mathcal O'$, $\mathbb T_\ast=s^{p+1}T_\ast$, $\mathbb E=E$, $\mathbb O=\mathcal O$):
+\begin{multline*}
+-(2k+1)\varepsilon\,t_o(k)\equiv[s^{p+k}]\Bigl(\beta\bigl(-\mathbb T_o\mathbb E^{-2}-\mathbb O'\mathbb E^{-2}+2\,\mathbb T_e\mathbb O\,\mathbb E^{-3}-3\,\mathbb O'^2\mathbb O\,\mathbb E^{-4}\bigr)\\
++\Gamma_p\bigl(-2\,\mathbb T_e\mathbb E^{-3}+3\,\mathbb O'^2\mathbb E^{-4}\bigr)\Bigr).
+\end{multline*}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Apply Lemma~\ref{lem:excess} at $N=Mq+1$. Case (i): $\Theta_{2q+1}\equiv\beta$, and the products of the allowed types are counted by ordered
+multinomial coefficients: $(2q+1)\equiv-1$ for one distinguished factor, $(2q+1)(2q)\equiv2$ for two distinct ones, $\binom{2q+1}2\equiv1$ for two equal
+ones, $(2q+1)(2q)(2q-1)/2\equiv-3$ for $\{\mathcal O',\mathcal O',\mathcal O\}$; the other factors are even blocks, and $E^{2q+1-l}\equiv E^{-1-l}$ because
+every $E$-weight involved is $<p$ (so $E^{2p}\equiv E(s^p)^2$ does not enter). The allowed types follow from the excess table: target excess $\frac12$
+(odd $M\in(p,2p)$): one odd factor of the second period; $0$ ($M=p+1$, even $M\in(p,2p)$, and $M=2p$ after the shift by $1$): only even blocks, or
+one odd factor from each of the first two periods; $1$ (even $M\in(2p,3p)$): $T_e$, or $\{\mathcal O',\mathcal O'\}$; $\frac12$ (odd $M\in(2p,3p)$): $T_o$,
+$\mathcal O'$, $\{T_e,\mathcal O\}$, $\{\mathcal O',\mathcal O',\mathcal O\}$. Case (ii): by Lemma~\ref{lem:win2} and the window formula of
+Section~\ref{sec:first}, the windows of the sectors $Q=0,1,2$ are the coefficients of $\mathcal A^{a+1}b_{a+1}$, so by homogeneity the sum over all
+distributions of the shifts is $\sum_n\Theta_n[w^{3q+1}](\sum_{k\le q}b_kw^k)^n\cdot[\mu^Q]\mathcal A^{3q+1}=\Gamma_p[\mu^Q]\mathcal A^{-2}$ ($3q+1\equiv-2$);
+it is absent when the required excess $\mathrm{ex}(M)+\frac12$ is not attainable (odd $M\in(p,2p)$, even $M\in(2p,3p)$, $M=p+1$). Case (iii): by the
+same homogeneity the sum is $\sum_np^{-1}\Theta_n[w^{q+1}](\sum_{k\le q}b_kw^k)^n\cdot[\mu^Q]\mathcal A^{q+1}=(\alpha-\varepsilon Y_0)[\mu^Q]\mathcal A^p$, and
+$\mathcal A^p\equiv\mathcal A^\sigma(s^p,\mu^p)$ vanishes in $\mu$-degrees $1,2$ and $s$-degrees $<p$. The left factors are $-M\varepsilon\equiv-(M\bmod p)\varepsilon$,
+and $-2\varepsilon$ after the extra factor $p$ at $M=2p$.
+\end{proof}
+
+\begin{theorem}[Proven]\label{thm:periods}
+For every row of the family (with $\varepsilon_p\not\equiv0$) and every $M$ with $p<M<3p$, $M\not\equiv1\pmod p$,
+\[
+\nu(M)\equiv-\nu(p)\,(M-1)\,\nu(M-p)\pmod p .
+\]
+More precisely: $\hat{\mathcal O}'=\hat u\,\Omega^{-1}$; the even blocks of the second period are $\hat E-\Omega=-2\hat u\,x^{\mathsf h+1}\theta\hat{\mathcal O}$; $\hat t_e(0)=\hat u^2/2$;
+$\hat T_e=2\hat u^2(\theta-\frac12)^2\Omega$; $\hat T_o=2\hat u^2\theta^2\hat{\mathcal O}$. In particular $\nu(2p)\equiv\nu(p)^2$ and $\nu(2p+1)\equiv0$; and
+$v_p(b_{qM+1})=-\Psi_p(M)$ for these $M$ whenever $\nu(p)\nu(M-p)\not\equiv0$.
+\end{theorem}
+\begin{proof}
+(S1) reads $k\hat o'_k=-[x^{k-1}](\hat{\mathcal O}'/(1+2x))$, so $\hat{\mathcal O}'=\hat u(1+2x)^{-1/2}$. For (S2) write $\hat E=\Omega+x^{\mathsf h+1}F$; the
+coefficients of $\Omega$ vanish modulo $p$ in degrees $\mathsf h+2\le m\le2\mathsf h$ ($(2m-3)!!$ contains $p$), $m\omega_m=[x^{m-1}]\Omega^{-1}$ in $\Z_{(p)}$, and
+$\hat E^{-1}=\Omega^{-1}-x^{\mathsf h+1}F/(1+2x)$ in the relevant degrees ($F^2$ terms are of degree $\ge2\mathsf h+2$); with $m\equiv k+\frac12$, (S2) becomes
+$(\theta+\frac12)F+xF/(1+2x)=2\hat u\,x(\hat{\mathcal O}-\hat\Gamma)/(1+2x)^2$, $F(0)=0$. Applying $\theta$ to \eqref{eq:oddx} shows that $G=\theta\hat{\mathcal O}$ satisfies
+$(\theta+\frac12)G+xG/(1+2x)=x(\hat\Gamma-\hat{\mathcal O})/(1+2x)^2$, so $F=-2\hat u\,\theta\hat{\mathcal O}$ (unique, as $k+\frac12\not\equiv0$ for $k\le\mathsf h-1$).
+For (T0) the same linearisation gives $\hat t_e(0)=2\hat u\,\xi^{-1}[x^{\mathsf h-1}]\bigl(G/(1+2x)+(\hat{\mathcal O}-\hat\Gamma)/(1+2x)^2\bigr)$. With
+$f=2x(\hat\Gamma-\hat{\mathcal O})/(1+2x)$ and $S_{\mathsf h}=[x^{\mathsf h}]f$, the identity $\theta f=2x(\hat\Gamma-\hat{\mathcal O})/(1+2x)^2-2xG/(1+2x)$ shows that the bracket equals $-\frac12[x^{\mathsf h}]\theta f=-(\mathsf h/2)S_{\mathsf h}$, and the equation of the block $M=p$ (from the proof of Theorem~\ref{thm:first}(e):
+$-\varepsilon u_p\equiv[s^{\mathsf h-1}]((\Gamma_p-\beta\mathcal O)E^{-2})$) gives $S_{\mathsf h}=\xi\hat u$; hence $\hat t_e(0)=-\mathsf h\hat u^2\equiv\hat u^2/2$. (T1) becomes
+$\theta\hat T_e+x\hat T_e/(1+2x)=\hat u^2x(1+2x)^{-5/2}$; with $\hat T_e=(1+2x)^{-1/2}g$ one gets $\theta g=\hat u^2x(1+2x)^{-2}$, $g=\hat u^2/2+\hat u^2x/(1+2x)$, i.e.\
+$\hat T_e=\frac{\hat u^2}2(1+4x)(1+2x)^{-3/2}=2\hat u^2(\theta-\frac12)^2\Omega$, since $(\theta-\frac12)\Omega=-1/(2\Omega)$. In (T2) write $\hat{\mathbb T}_o=x^{p+1}U$; the
+coefficients of $\hat u\Omega^{-1}$ vanish modulo $p$ in degrees $\mathsf h+1,\dots,2\mathsf h-1$, so the term with $\hat{\mathbb O}'\hat{\mathbb E}^{-2}$ reduces to the
+correction $-8\hat u^2[x^{k-1}](\theta\hat{\mathcal O}/(1+2x)^2)$ coming from $F$ (the part with $\Omega^{-2}$ vanishes, as $(2n+1)!!$ contains $p$ for
+$\mathsf h\le n\le2\mathsf h-1$), and $2\hat T_e\Omega^{-3}-3\hat{\mathcal O}'^2\Omega^{-4}=\hat u^2(4x-2)(1+2x)^{-3}$; thus
+$(2\theta+1)U+2xU/(1+2x)=-4\hat u^2x(1-2x)(\hat{\mathcal O}-\hat\Gamma)/(1+2x)^3-8\hat u^2x\,\theta\hat{\mathcal O}/(1+2x)^2$, $U(0)=0$ (the right side is divisible by $x$,
+which gives $\nu(2p+1)\equiv0$). Applying $\theta$ to twice the identity for $G$ (with $\theta(x/(1+2x))=x/(1+2x)^2$ and $\theta(x/(1+2x)^2)=x(1-2x)/(1+2x)^3$)
+shows that $2\hat u^2\theta^2\hat{\mathcal O}$ solves it; the solution is unique since $2k+1\not\equiv0$. Finally, with $(p+\rho)!'\equiv-\rho!$, $(2p+\rho)!'\equiv2\,\rho!$
+($0\le\rho<p$), $\Pi(p+\rho)=\Pi(p-1)\Pi(\rho)$, $\Pi(2p+\rho)=\Pi(p-1)^2\Pi(\rho)$ and $\nu(p)=-u_p\Pi(p-1)$, the closed forms read
+$o'_k=-(2k-1)u_pe_k$, $e_{\mathsf h+1+k}=-2k\,u_po_k$, $t_e(0)=u_p^2/2$, $t_e(k)=2u_p^2(k-\frac12)^2e_k$, $t_o(k)=2u_p^2k^2o_k$ (in the unscaled leading
+parts), which are the step law for $M=p+2k$, $p+2k+1$, $2p$, $2p+2k$, $2p+2k+1$ respectively.
+\end{proof}
+
+\begin{remark}[a conjecture for all periods below $p$]\label{rem:scale}
+Let $\mathcal E(x,\mu)$ and $\mathcal Q(x,\mu)$ be the two-variable series whose coefficient of $\mu^Qx^k$ is the hatted leading part of the block $Qp+2k$, $0\le k\le\mathsf h$
+(even chain), and of the block $Qp+2k+1$, $0\le k\le\mathsf h-1$, $(Q,k)\ne(Q,0)$ for $Q\ge1$ (odd chain; the blocks $M=Qp+1$ are excluded, and at $Q=1$ only $\hat E-\Omega$ enters), respectively. The closed forms say that, for $Q\le2$, they are the $\mu^Q$-coefficients of
+$e^{\hat u\mu}\,\Omega(xe^{-2\hat u\mu})$ and $\hat{\mathcal O}(xe^{-2\hat u\mu})$, which solve $\theta\mathcal E=x/\mathcal E$, $\mathcal E(0,\mu)=e^{\hat u\mu}$, and $(2\theta+1)\mathcal Q=\hat o_0+2x(\hat\Gamma-\mathcal Q)/\mathcal E^2$: the block $M=p$ acts as an infinitesimal change
+of scale of the Fatou coordinate $\Omega$ (on the even chain together with $E\mapsto e^{\hat u\mu}E$). After the reductions in the proof of Theorem~\ref{thm:periods}, (S1), (S2), (T1), (T2) are the $\mu^1$- and $\mu^2$-parts
+of these two equations, and $u_p$, (T0) are the $\mu^1$-, $\mu^2$-parts of the initial condition $\mathcal E(0,\mu)=e^{\hat u\mu}$. Since for $M<p^2$ the excess $\mathrm{ex}(M)=\lfloor M/p\rfloor/2-[\,M\bmod p\text{ odd}\,]/2$ is linear
+in the period, we conjecture that the leading-order equations of every period $Q<p$ are the $\mu^Q$-parts of the same two equations; this would
+give the step law for all $M<p^2$ (proven in Section~\ref{sec:allperiods}). At $Q=p$ the factor $1/Q!$ and the Frobenius twist $\mathcal A^p\equiv\mathcal A^\sigma(s^p,\mu^p)$ interact, which is
+where the second-order structure of the last paragraph of Section~\ref{sec:first} should enter. (At leading order this is superseded by
+Sections~\ref{sec:allperiods} and~\ref{sec:alllevels}.)
+\end{remark}
+
+\paragraph{Checks (Numeric; \texttt{code-v3.4}, \texttt{run\_all.sh}).} On exact $p$-adic data: (S1) for $1\le k\le\mathsf h$, (S2), (T0), (T1) for
+$1\le k\le\mathsf h$, (T2) for $0\le k\le\mathsf h-1$, the first window formula for $0\le k\le\mathsf h$ and the second for $0\le k\le\mathsf h-1$, for $p=13$
+($\lambda=32,58$); (S1), (S2), (T0) and the first window formula also for $p=59$ ($\lambda=73$). The closed forms of Theorem~\ref{thm:periods} (with
+$\hat{\mathcal O}'$ for $k\le\mathsf h$, the even second-period blocks for $k\le\mathsf h-1$, $\hat T_e$ for $k\le\mathsf h$, $\hat T_o$ for $k\le\mathsf h-1$) hold for $4$ random
+choices of $(\xi,\hat\Gamma,\hat o_0)$ for each of $p=13,17,19,23,29,31,37,59$ when $u_p$ is given by Theorem~\ref{thm:first}(e); for every other nonzero value of $u_p$,
+$\nu(2p)$ and $\hat T_e$ fail (indeed $\hat t_e(0)=\hat u^2/2$ holds only for $\hat u=\xi^{-1}S_{\mathsf h}$ or $\hat u=0$). Also checked (\texttt{run\_all.sh}): the step law for $M=p+2k$, $k\le\mathsf h-1$, on nine data files ($p=13,\dots,73$; \texttt{second\_period\_odd\_check.py}); that the
+second-period closed forms imply the step law for random parameters with $u_p$ free ($7$ primes; \texttt{second\_period\_algebra\_free\_u.py}); and a negative
+control (changing the coefficient $-3$ in (T2) to $-2$ breaks $\hat T_o$ whenever $\hat u\ne0$).
+
+\section{All periods below $p$ (version 3.5)}\label{sec:allperiods}
+We keep the notation of Sections~\ref{sec:first} and~\ref{sec:periods}. For $0\le M<p^2$ write $Q(M)=\lfloor M/p\rfloor$ and $\rho(M)=M\bmod p$, so
+$M=Qp+\rho$; the block $M$ belongs to the \emph{even chain} if $\rho$ is even and to the \emph{odd chain} if $\rho$ is odd, at position
+$k=\lfloor\rho/2\rfloor$. Put $\delta(m)=\Psi_p(m)-\Psi_p(m-1)$; for $m<p^2$, $\delta(m)=[\rho(m)\text{ even}\ge2]+[\rho(m)=0]$, so $\delta\ge0$ and
+$\delta(M)+\delta(M-1)=1+v_p(M)$ for every $2\le M<p^2$.
+Let $\mathcal A(s,\mu)$ be the series whose coefficient of $\mu^Qs^k$ ($0\le Q<p$, $0\le k\le\mathsf h$) is the leading part $p^{\Psi_p(M)}b_{qM+1}$ of
+the block $M=Qp+2k$, and $\mathcal R(s,\mu)$ the series whose coefficient of $\mu^Qs^k$ ($0\le k\le\mathsf h-1$) is the leading part of $M=Qp+2k+1$,
+except that the coefficients with $Q\ge1$, $k=0$ (the blocks $Qp+1$) are set to $0$. Thus $\mathcal A=E_1+\mu\mathcal O'+\mu^2T_e+\cdots$ and
+$\mathcal R=\mathcal O+\mu\,s^{-(\mathsf h+1)}(E-E_1-o_{p+1}s^{\mathsf h+1})+\mu^2T_o+\cdots$, with $E_1=\sum_{m\le\mathsf h}e_ms^m$ the even series of the first period and
+$o_{p+1}=e_{\mathsf h+1}$ the leading part of the block $p+1$. The scaling of
+Section~\ref{sec:periods} is the substitution $s=x/\xi$, $\mu\mapsto\mu\,\xi^{-(\mathsf h+1)}$ applied to the leading parts divided by $\xi^{w}$; since
+weights add in products it is a ring homomorphism, and it turns $\mathcal A,\mathcal R$ into $\mathcal E(x,\mu)$, $\mathcal Q(x,\mu)$. The symbols of
+this section are local to it.
+
+\begin{lemma}[Proven]\label{lem:defect}
+For $M<p^2$: $v_p(M!)=Q$ and $\mathrm{ex}(M)=\Psi_p(M)-M/2=Q/2-[\rho\text{ odd}]/2$. For blocks $M_1,\dots,M_r$ with $S=\sum M_t<p^2$, let $c$ be the
+number of carries in $\sum\rho(M_t)=\rho(S)+cp$ and $\#\mathrm{odd}$ the number of odd-chain factors. Then
+\[
+\Psi_p(S)-\sum_t\Psi_p(M_t)=\tfrac12\bigl(c+\#\mathrm{odd}-[\rho(S)\text{ odd}]\bigr)\ \ge0 ,
+\]
+with equality exactly when $(c,\#\mathrm{odd})=(0,0)$, or $\rho(S)$ is odd and $(c,\#\mathrm{odd})\in\{(0,1),(1,0)\}$. Moreover $v_p(b_n)\ge-\Psi_p(\lfloor(n-1)/q\rfloor)$
+for every index $n\le p^2q$.
+\end{lemma}
+\begin{proof}
+$v_p(M!)=Q$ for $M<p^2$ and $\Psi_p(Qp+\rho)=Q+\mathsf hQ+\lfloor\rho/2\rfloor$ give $\mathrm{ex}$ and $\delta$. The defect formula follows by summing
+$\mathrm{ex}+M/2$: $\sum Q(M_t)=Q(S)-c$ and $\sum\lfloor\rho(M_t)/2\rfloor=\lfloor\rho(S)/2\rfloor+cp/2-\#\mathrm{odd}/2+[\rho(S)\text{ odd}]/2$ (with $p/2=\mathsf h+\frac12$). The
+valuation bound is proved by induction on $n$. For $q\nmid n-1$ the denominator in \eqref{eq:rec} is a unit, and the defect is $\ge0$ for two
+factors. At $n=Mq+1$, \eqref{eq:cmp} has a left factor of valuation $1+v_p(M)$; a product of $j$ factors has $\sum M_t\le M-1$ if $j\le2q$ (then
+$p\mid\Theta_j$) and $\sum M_t\le M-2$ if $j\ge2q+1$; since $\Psi_p$ is non-decreasing, the defect is $\ge0$, and $\Psi_p(M)-\Psi_p(M-1)\ge v_p(M)$,
+$\Psi_p(M)-\Psi_p(M-2)\ge1+v_p(M)$, every term on the right has valuation $\ge1+v_p(M)-\Psi_p(M)$.
+\end{proof}
+
+\begin{lemma}[Proven]\label{lem:leadall}
+In \eqref{eq:cmp} at $N=Mq+1$, $p<M<p^2$, the leading valuation is $1+v_p(M)-\Psi_p(M)$, and a product can reach it only if:
+(i) $j=2q+1$, all shifts zero, $\sum M_t=M-2$, and either no carry and $\#\mathrm{odd}=[\rho(M-2)\text{ odd}]$, or (only when $\rho(M-2)$ is odd, i.e.\
+$\rho(M)$ odd $\ge3$ or $\rho(M)=0$) one carry and only even-chain factors;
+(ii) $2q+1\le j\le3q+1$, $\sum M_t=M-3$, only when $\rho(M)$ is odd $\ge3$ or $\rho(M)=0$: only even-chain factors, no carry, shifts adding up to $3q+1-j$;
+(iii) $j\le q+1$, $\sum M_t=M-1$, only when $\rho(M)$ is odd or $\rho(M)=0$: only even-chain factors, no carry, shifts adding up to $q+1-j$.
+The windows of the even chain are the coefficients of $\mathcal A^{a+1}b_{a+1}$: $p^{\Psi_p(M)}b_{qM+1+a}\equiv[\mu^Qs^k]\mathcal A(s,\mu)^{a+1}b_{a+1}$ for
+even-chain $M=Qp+2k$ and $0<a<q$.
+\end{lemma}
+\begin{proof}
+With $d=M-\sum M_t$, a product reaches the leading valuation iff $\sum_{S<m\le M}\delta(m)+\mathrm{defect}(S)=1+v_p(M)-v(\Theta_j)$, $S=M-d$, and
+$d\ge\lceil(j-1)/q\rceil$ (shifts are nonnegative). For $p\nmid M$: $d=1$ gives $\sum\delta=0$ only for $\rho(M)$ odd (case (iii), where $p\mid\Theta_j$, $j\le q+1$);
+$d=2$ gives $\sum\delta=1$ always (case (i), $j=2q+1$); $d=3$ gives $\sum\delta=1$ only for $\rho(M)$ odd $\ge3$ (case (ii)); $d\ge4$ gives $\sum\delta\ge2$. For
+$M=Qp$: $d=1,2,3,4$ give $\sum\delta=1,2,2,3$, and the extra $v_p(M)=1$ allows (iii), (i), (ii). In each case the remaining condition
+$\mathrm{defect}(S)\in\{0,\dots\}$ is decided by Lemma~\ref{lem:defect} with $\rho(S)=\rho(M-d)$; for (ii), (iii) $\rho(S)$ is even, so only
+$(c,\#\mathrm{odd})=(0,0)$ survives. For the windows, the leading pairs in \eqref{eq:rec} for an even-chain index are pairs of even-chain windows with
+shifts $a_1+a_2+1=a$ and no carry: an odd-chain factor or a carry loses a power of $p$ since $\rho$ is even, and a pair with $M_1+M_2=M-1$ (shift sum
+$a+q$) loses one since $\delta(M)=1$ for even-chain $M$ with $\rho(M)\ge2$ (for $\rho(M)=0$, $\delta(M)=1$ as well). The series $W_a=\mathcal A^{a+1}b_{a+1}$
+satisfy the same recursion identically in $\mathcal A$ (homogeneity), with $W_0=\mathcal A$.
+\end{proof}
+
+\begin{lemma}[Proven; carry and the block $p+1$]\label{lem:carry}
+Let $o_{p+1}=p^{\Psi_p(p+1)}b_{(p+1)q+1}$ be the leading part of the block $p+1$ (it equals the coefficient $e_{\mathsf h+1}$ of
+Section~\ref{sec:periods}), and $\mathcal A^+=\mathcal A+o_{p+1}s^{\mathsf h+1}$. For an odd-chain target $M=Qp+2k+1$ with $1\le k\le\mathsf h-1$, and for
+$M=Qp$ (treated as $(Q-1,\mathsf h)$), the one-carry products of case (i) together with the no-carry products of case (i) that contain the factor
+$o_{p+1}$ sum to
+\[
+\beta\,[\mu^{Q-1}s^{\mathsf h+k}]\,(\mathcal A^+)^{2q+1},
+\]
+and this is $\equiv0$. For the targets $M=Qp+1$ the products of case (i) (even factors, no carry) sum to $\beta[\mu^{Q-1}s^{\mathsf h}](\mathcal A^+)^{2q+1}$,
+which is the block $p+1$ itself for $Q=1$ and $\equiv0$ for $Q\ge2$.
+\end{lemma}
+\begin{proof}
+A carry lowers the period count by one and raises the $s$-weight by $\mathsf h+1$; the products of $(\mathcal A+o_{p+1}s^{\mathsf h+1})^{2q+1}$ at $s^{\mathsf h+k}$ with
+exactly one factor $o_{p+1}s^{\mathsf h+1}$ are in bijection with the remaining products, and terms with two or more such factors have $s$-degree
+$\ge2\mathsf h+2>\mathsf h+k$; this is an exact identity. By the strong induction of Proposition~\ref{prop:master} (the statement for smaller blocks),
+$\hat{\mathcal A}^+\equiv e^{\hat u\mu}\Omega(xe^{-2\hat u\mu})$ in $s$-degrees $\le2\mathsf h$ and $\mu$-degrees $\le Q-1$ ($\le Q-2$ for the target $Qp$): the coefficients $\omega_m$ of $\Omega$ vanish modulo $p$
+for $\mathsf h+2\le m\le2\mathsf h$, the $x^{\mathsf h+1}$-coefficient of the right side is $\omega_{\mathsf h+1}e^{-p\hat u\mu}\equiv\omega_{\mathsf h+1}$, and $o_{p+1}$ is that
+coefficient (Proposition~\ref{prop:eqs}(S2)). Hence, by $\theta\mathcal E=x/\mathcal E$ and Frobenius ($\mathcal A^{2q+1}\equiv\mathcal A^{-1}$), the sum equals, up to
+the scaling, $\beta(\mathsf h+k+1)\omega_{\mathsf h+k+1}[\mu^{Q-1}]e^{-\hat u\mu(1+2\mathsf h+2k)}$, which vanishes for $1\le k\le\mathsf h$ ($\omega_{\mathsf h+k+1}\equiv0$ for
+$k\le\mathsf h-1$, and $(\mathsf h+k+1)\omega_{\mathsf h+k+1}=p\,\omega_p\equiv0$ for $k=\mathsf h$, as $v_p(\omega_p)=0$), and for $k=0$ equals
+$\beta(\mathsf h+1)\omega_{\mathsf h+1}[\mu^{Q-1}]e^{-p\hat u\mu}$, i.e.\ the block $p+1$ for $Q=1$ and $0$ for $Q\ge2$.
+\end{proof}
+
+\begin{proposition}[Proven; master equations]\label{prop:master}
+For $0\le Q<p$, the coefficients of $\mu^Qx^k$ with $0\le k\le\mathsf h$ (first equation) and $0\le k\le\mathsf h-1$ (second equation) satisfy
+\[
+\theta\mathcal E=x/\mathcal E,\qquad(2\theta+1)\mathcal Q=\hat o_0+2x\,\frac{\hat\Gamma-\mathcal Q}{\mathcal E^2},\qquad\mathcal E(0,\mu)=e^{\hat u\mu}.
+\]
+Proposition~\ref{prop:master} and Theorem~\ref{thm:allperiods} are proved together by strong induction on the block $M$; the base $Q=0$ is
+Theorem~\ref{thm:first}.
+\end{proposition}
+\begin{proof}
+By Lemmas~\ref{lem:leadall} and~\ref{lem:carry} (whose contributions from carries and from $o_{p+1}$ cancel, and which is the reason for setting the
+coefficients of the blocks $Qp+1$ in $\mathcal R$ to $0$), the right side of \eqref{eq:cmp} at the leading valuation is: for an even-chain target,
+$\beta[\mu^Qs^{k-1}]\mathcal A^{2q+1}$; for an odd-chain target with $k\ge1$,
+$\beta(2q+1)[\mu^Qs^{k-1}](\mathcal R\mathcal A^{2q})+\Gamma_p[\mu^Qs^{k-1}]\mathcal A^{3q+1}+(\alpha-\varepsilon Y_0)[\mu^Qs^k]\mathcal A^{q+1}$ (windows summed by homogeneity
+as in Proposition~\ref{prop:eqs}). By Frobenius, $\mathcal A^p\equiv\mathcal A^\sigma(s^p,\mu^p)$, so in $\mu$-degrees $<p$ and $s$-degrees $<p$:
+$\mathcal A^{2q+1}\equiv\mathcal A^{-1}$, $\mathcal A^{2q}\equiv\mathcal A^{3q+1}\equiv\mathcal A^{-2}$, and $[\mu^Qs^j]\mathcal A^{q+1}=0$ for $(Q,j)\ne(0,0)$. The left factor is
+$-M\varepsilon\equiv-\rho\varepsilon$; after scaling this gives the two equations at the stated coefficients (the coefficients of $\mathcal Q$ at $(Q\ge1,0)$ read
+$0=0$ by definition; that these blocks may be omitted from $\mathcal R$ is Lemma~\ref{lem:carry} for $Q'=1$ and the induction hypothesis $\nu(Q'p+1)\equiv0$ for
+$2\le Q'\le Q$ ($Q'<Q$ for the target $Qp$), the block $Qp+1$ being smaller than every odd-chain target $Qp+2k+1$, $k\ge1$). At $M=Qp$ ($2\le Q<p$; for $Q=1$ this is the definition of $\hat u$, Theorem~\ref{thm:first}(e)) the left factor is $-Qp^2\varepsilon$ and the right side is the $x^{\mathsf h}$-part of the odd equation at
+level $Q-1$ (the carry term vanishes by Lemma~\ref{lem:carry}); by the induction hypothesis that part is $[\mu^{Q-1}]e^{-2\mathsf h\hat u\mu}S_{\mathsf h}=S_{\mathsf h}\hat u^{Q-1}/(Q-1)!$
+($-2\mathsf h\equiv1$), and with $S_{\mathsf h}=\xi\hat u$ (proof of Theorem~\ref{thm:periods}, step (T0)) this gives the $\mu^Q$-coefficient $\hat u^Q/Q!$ of
+$\mathcal E(0,\mu)$. The block $Qp$ uses the level $Q-1$ up to $k=\mathsf h-1$ and, through Lemma~\ref{lem:carry}, the level $Q-2$.
+\end{proof}
+
+\begin{theorem}[Proven]\label{thm:allperiods}
+For every row of the family (with $\varepsilon_p\not\equiv0$) and every $M$ with $p<M<p^2$, $M\not\equiv1\pmod p$,
+\[
+\nu(M)\equiv-\nu(p)\,(M-1)\,\nu(M-p)\pmod p ,
+\]
+equivalently $\nu(Qp+\rho)\equiv\nu(\rho)\,\nu(p)^Q(1-\rho)^Q$ ($\rho\ne1$);
+moreover $\nu(Qp)\equiv\nu(p)^Q$, $\nu(Qp+1)\equiv0$ for $2\le Q<p$, and $v_p(b_{qM+1})=-\Psi_p(M)$ whenever $\nu(p)\nu(M-p)\not\equiv0$.
+\end{theorem}
+\begin{proof}
+$\mathcal E=e^{\hat u\mu}\Omega(xe^{-2\hat u\mu})$ and $\mathcal Q=\hat{\mathcal O}(xe^{-2\hat u\mu})$ solve the equations of Proposition~\ref{prop:master}: $\theta$ commutes with
+$x\mapsto cx$, $\mathcal E^2=e^{2\hat u\mu}+2x$, and $2x/\mathcal E^2=2y/(1+2y)$ with $y=xe^{-2\hat u\mu}$, so the odd equation becomes \eqref{eq:oddx} in $y$; the
+$\mu^Qx^0$-coefficient of $\mathcal Q$ is $0$ for $Q\ge1$, as required. The solution is unique: the recursions divide only by $k$, $2k+1$ ($<p$) and, at
+the resonant blocks, by $Q$, and $\xi\ne0$ because $\beta\not\equiv0$. Hence $\hat e(Q,k)=\hat e(0,k)\hat u^Q(1-2k)^Q/Q!$ and $\hat o(Q,k)=\hat o(0,k)\hat u^Q(-2k)^Q/Q!$
+($k\ge1$). With $(Qp+\rho)!'\equiv(-1)^QQ!\,\rho!$ (the factors $p,2p,\dots,Qp$ contribute $Q!$), $\Pi(Qp+\rho)=\Pi(p-1)^Q\Pi(\rho)$ and $\nu(p)=-u_p\Pi(p-1)$, this
+is $\nu(Qp+\rho)\equiv\nu(\rho)\nu(p)^Q(1-\rho)^Q$ for $\rho\ne1$, which is the step law iterated. For $M=Qp+1$, $Q\ge2$, the right side of \eqref{eq:cmp} at the
+leading valuation is $0$ by Lemma~\ref{lem:carry} and the term (iii) vanishes, so $\nu(Qp+1)\equiv0$. The valuation statement follows from
+Lemma~\ref{lem:defect}.
+\end{proof}
+
+\begin{remark}
+For $(\lambda,p)=(6,13)$, Theorem~\ref{thm:allperiods} proves Conjecture~C$'$ for all $13<M<169$ ($M=13$ holds trivially) (for $M\equiv1\pmod{13}$, $M\ge27$, both sides vanish,
+since $\nu(M)\equiv0$ and $M-1\equiv0$), hence Conjecture~C for $M<169$; and, for every row of the family, the step law of Conjecture~F for
+$p<M<p^2$ together with the valuation law $v_p(b_{qM+1})=-\Psi_p(M)$ wherever $\nu(M)\not\equiv0$. In particular the finite check $W(d)=u(13d)$ used
+in Proposition~\ref{prop:CC} is now a consequence of $\nu(13d)\equiv\nu(13)^d$. At $Q=p$ the factor $1/Q!$ and the Frobenius terms $\mu^p$ no longer
+disappear; the digit-product form of Conjecture~C (with $W(d)=2^d/d!$ at every digit) suggests that the same mechanism repeats digit by digit (this is
+proven in Section~\ref{sec:alllevels}), with
+$\mu^p$ playing the role of a new variable.
+\end{remark}
+
+\paragraph{Checks (Numeric; \texttt{code-v3.5}, \texttt{run\_all.sh}).} For $p=13$ and $\lambda=6,32,58$, on exact $p$-adic data (relative precision
+$13^{200}$, stable against $13^{320}$) for all indices $n\le q(p^2-1)+1+q=2029$: the valuation bound of Lemma~\ref{lem:defect}; the Frobenius identities;
+the window formula of Lemma~\ref{lem:leadall} ($1001$ cells); all leading-order equations in the form of the proof ($78$ even, $77$ odd, $12$
+resonant, $Q=0,\dots,12$), and the same equations with the carry and $o_{p+1}$ terms both omitted (which checks their exact cancellation; that some
+individual carry terms are nonzero is also asserted); the master equations and $\mathcal E(0,\mu)=e^{\hat u\mu}$; the closed forms; and the step law for all $13<M<169$,
+$M\not\equiv1$ ($143$ values). Negative controls (dropping only the carry terms; replacing $2q+1$ by $2q$) fail and are asserted to fail.
+
+\section{All levels (version 3.6)}\label{sec:alllevels}
+We remove the restriction $M<p^2$ of Section~\ref{sec:allperiods}. For $Q\ge0$ write $Q=\sum_{j\ge1}d_j(Q)\,p^{j-1}$ in base $p$; a block
+$M=Qp+\rho$ then has the base-$p$ digits $\rho,d_1(Q),d_2(Q),\dots$. Let
+\[
+\mathcal D=\F_p[\mu_1,\mu_2,\dots]/(\mu_1^p,\mu_2^p,\dots),\qquad \mu^{[Q]}=\prod_{j\ge1}\mu_j^{d_j(Q)} ,
+\]
+so that $\mu^{[Q_1]}\cdots\mu^{[Q_r]}=\mu^{[Q_1+\dots+Q_r]}$ if the base-$p$ addition $Q_1+\dots+Q_r$ has no carry, and $=0$ otherwise (a sum
+has no carry iff $\sum_td_j(Q_t)<p$ for every $j$). In this section $\mathcal A,\mathcal R\in \mathcal D[s]$ are the series of Section~\ref{sec:allperiods}
+with $\mu^Q$ replaced by $\mu^{[Q]}$ and $Q$ unrestricted, \emph{without} any scaling: $[\mu^{[Q]}s^k]\mathcal A=A(Q,k)$ is the leading part
+$p^{\Psi_p(M)}b_{qM+1}\bmod p$ of $M=Qp+2k$ ($0\le k\le\mathsf h$), and $[\mu^{[Q]}s^k]\mathcal R=O(Q,k)$ that of $M=Qp+2k+1$ ($0\le k\le\mathsf h-1$),
+with $O(Q,0)=0$ for $Q\ge1$. We write $e_k=A(0,k)$, $o_k=O(0,k)$ (the first period), $u_1=A(1,0)$ (the block $p$; $A(0,0)=1$), and
+$\exp_{<p}(t)=\sum_{n<p}t^n/n!$ for the truncated exponential; for $t\in\mu_j\F_p[\mu_j]$ it satisfies $\exp_{<p}(t)\exp_{<p}(t')=\exp_{<p}(t+t')$ and $\exp_{<p}(pt)=1$.
+
+\emph{Structure of the proof.} Lemma~\ref{lem:ringR}(b), Proposition~\ref{prop:masterR} and Theorem~\ref{thm:alllevels} are proved together by strong
+induction on the block $M$ (the base is the first period and $M=p$, Theorem~\ref{thm:first}). For a target $M$ the induction hypothesis is: the closed
+form \eqref{eq:closedR} holds for all coefficients of blocks smaller than $M$, and $\nu(Q'p+1)\equiv0$ for all $Q'\ge2$ with $Q'p+1<M$. Every block
+entering the leading-order equation at $M$ (as a factor, or through \eqref{eq:closedR} in Lemma~\ref{lem:ringR}(b)) is smaller than $M$.
+
+\begin{lemma}[Proven; defect and valuations at all levels]\label{lem:defectall}
+(a) For blocks $M_1,\dots,M_r$ with $S=\sum M_t$, let $\mathfrak c_i\ge0$ be the carry into position $i$ of the base-$p$ addition and $\#\mathrm{odd}$ the number
+of odd-chain blocks. Then
+\[
+\Psi_p(S)-\sum_t\Psi_p(M_t)=\tfrac12\mathfrak c_1+\sum_{i\ge2}\mathfrak c_i+\tfrac12\bigl(\#\mathrm{odd}-[\rho(S)\text{ odd}]\bigr)\ \ge0,
+\]
+with equality exactly when $\sum_{i\ge2}\mathfrak c_i=0$ and either $(\mathfrak c_1,\#\mathrm{odd})=(0,0)$, or
+$\rho(S)$ is odd and $(\mathfrak c_1,\#\mathrm{odd})\in\{(0,1),(1,0)\}$.
+(b) $\delta(m)=\Psi_p(m)-\Psi_p(m-1)=v_p(m)[\rho(m)=0]+[\rho(m)\text{ even}\ge2]$.
+Hence $\delta(M)+\delta(M-1)=1+v_p(M)$ if $\rho(M)\ne1$, and $=v_p(M-1)$ if $\rho(M)=1$.
+(c) $v_p(b_n)\ge-\Psi_p(\lfloor(n-1)/q\rfloor)$ for every $n\ge1$.
+\end{lemma}
+\begin{proof}
+(a) By Legendre's formula, $v_p(S!)-\sum_tv_p(M_t!)=\sum_{i\ge1}\bigl(\lfloor S/p^i\rfloor-\sum_t\lfloor M_t/p^i\rfloor\bigr)=\sum_{i\ge1}\mathfrak c_i$. The term
+$\mathsf h\lfloor M/p\rfloor$ contributes $\mathsf h\mathfrak c_1$, and since $\sum_t\rho(M_t)=\rho(S)+\mathfrak c_1p$, the term $\lfloor\rho/2\rfloor$ contributes
+$-\mathfrak c_1p/2+(\#\mathrm{odd}-[\rho(S)\text{ odd}])/2$; with $1+\mathsf h-p/2=\frac12$ this is the formula. Modulo $2$, $\#\mathrm{odd}\equiv\sum_t\rho(M_t)\equiv
+\rho(S)+\mathfrak c_1$, so $\mathfrak c_1+\#\mathrm{odd}-[\rho(S)\text{ odd}]$ is even and $\ge0$, which gives the equality cases. (b) $\Psi_p(m)-\Psi_p(m-1)=v_p(m)+
+\mathsf h(\lfloor m/p\rfloor-\lfloor(m-1)/p\rfloor)+\lfloor\rho(m)/2\rfloor-\lfloor\rho(m-1)/2\rfloor$, which is $v_p(m)+\mathsf h-\mathsf h$ for $\rho(m)=0$ and
+$[\rho(m)\text{ even}]$ otherwise. (c) The induction of Lemma~\ref{lem:defect} uses only $\delta(M)\ge v_p(M)$, $\delta(M)+\delta(M-1)\ge1+v_p(M)$
+(for $\rho(M)=1$ this reads $v_p(M-1)\ge1$) and the nonnegativity in (a).
+\end{proof}
+
+\begin{lemma}[Proven; leading terms at all levels]\label{lem:leadallR}
+Let $M>p$. In \eqref{eq:cmp} at $N=Mq+1$ the left factor $\lambda^q((1+p\varepsilon_p)^{Mq}-1)$ has valuation $1+v_p(M)$ and unit part $-(M/p^{v_p(M)})\,\varepsilon_p$,
+the leading valuation is $1+v_p(M)-\Psi_p(M)$, and a product can reach it only if it is one of the cases (i)--(iii) of Lemma~\ref{lem:leadall} and
+its period indices do not carry: $\prod_t\mu^{[Q(M_t)]}\ne0$ in $\mathcal D$ (no carry in the residues) or $\mu_1\prod_t\mu^{[Q(M_t)]}\ne0$ (one carry). Moreover
+case~(i) does not occur when $\rho(M)=1$ and $p\mid Q(M)$. The window formula holds in $\mathcal D$:
+$p^{\Psi_p(M)}b_{qM+1+a}\equiv[\mu^{[Q]}s^k]\,\mathcal A^{a+1}b_{a+1}$ for even-chain $M=Qp+2k$, $0<a<q$.
+\end{lemma}
+\begin{proof}
+The valuation and unit part of the left factor follow from the binomial expansion, since $\lambda^q\equiv1$, $q\equiv-1$, and the terms
+$\binom{Mq}kp^k\varepsilon_p^k$ ($k\ge2$, with $\varepsilon_p$ as in \eqref{eq:cmp}) have valuation $\ge v_p(M)-v_p(k)+k\ge2+v_p(M)$. As in Lemma~\ref{lem:leadall}, with $d=M-\sum M_t$, a product reaches the leading valuation
+iff $\sum_{S<m\le M}\delta(m)+\mathrm{defect}=1+v_p(M)-v_p(\Theta_j)$ and $d\ge\lceil(j-1)/q\rceil$. If $d\le\rho(M)$ the interval $(S,M]$ contains no
+multiple of $p$ and the sums $\sum\delta$ are those of Lemma~\ref{lem:leadall}. If $d>\rho(M)$, Lemma~\ref{lem:defectall}(b) gives: for $\rho(M)=0$ and
+$d=1,2,3,4$ the sums $v_p(M),v_p(M)+1,v_p(M)+1,v_p(M)+2$, i.e.\ cases (iii), (i), (ii) as for $v_p(M)=1$; for $\rho(M)=1$ and $d=2$ the sum
+$v_p(M-1)$, equal to the required $1$ iff $p\nmid Q(M)$, and for $d=3$ at least $2$; for $\rho(M)=2,3$ and $d=\rho(M)+1$ at least $2$; and $d\ge4$
+always costs at least $2+v_p(M)$ when $\rho(M)=0$ and at least $2$ otherwise. In every admissible case the slack is $0$, so by Lemma~\ref{lem:defectall}(a) any carry into a period digit
+($\sum_{i\ge2}\mathfrak c_i\ge1$) excludes the product. The windows follow as in Lemma~\ref{lem:leadall}.
+\end{proof}
+
+\begin{lemma}[Proven; Frobenius and the carry in $\mathcal D$]\label{lem:ringR}
+(a) $\mathcal A^p\equiv1\pmod{s^p}$; hence, modulo $s^p$, $\mathcal A^{2q+1}=\mathcal A^{-1}$, $\mathcal A^{2q}=\mathcal A^{3q+1}=\mathcal A^{-2}$ and
+$[\mu^{[Q]}s^m]\mathcal A^{q+1}=0$ for $(Q,m)\ne(0,0)$.
+(b) Let $o_{p+1}=p^{\Psi_p(p+1)}b_{(p+1)q+1}\bmod p$ be the leading part of the block $p+1$ (not part of $\mathcal R$, where $O(1,0)=0$) and $\mathcal A^+=\mathcal A+o_{p+1}s^{\mathsf h+1}$. For an odd-chain target $Qp+2k+1$
+with $1\le k\le\mathsf h-1$, and for the target $Qp$ (as $(Q-1,\mathsf h)$), the one-carry products of case~(i) and the no-carry products containing
+$o_{p+1}$ together contribute $\beta\,[\mu^{[Q]}]\bigl(\mu_1\,[s^{\mathsf h+k}](\mathcal A^+)^{2q+1}\bigr)$, which is $0$. For a target $Qp+1$ the products of
+case~(i) contribute $\beta[\mu^{[Q]}](\mu_1[s^{\mathsf h}](\mathcal A^+)^{2q+1})$: the block $p+1$ for $Q=1$, and $0$ for $Q\ge2$.
+\end{lemma}
+\begin{proof}
+(a) In characteristic $p$, $\mathcal A^p$ is the sum of the $p$-th powers of the terms of $\mathcal A$; $(\mu^{[Q]})^p=0$ for $Q\ne0$, $s^{kp}\equiv0$ for $k\ge1$, and
+$A(0,0)=1$. Then $q=p-1$ gives the reductions. (b) The regrouping is the exact identity of Lemma~\ref{lem:carry}: a residue carry adds $1$ to the period
+index, which in $\mathcal D$ is multiplication by $\mu_1$ (and is $0$ when it causes a period-digit carry, in agreement with Lemma~\ref{lem:leadallR}).
+By (a), $(\mathcal A^+)^{2q+1}\equiv(\mathcal A^+)^{-1}$. By the induction of Theorem~\ref{thm:alllevels} (all smaller blocks), $\mathcal A$ is given by
+\eqref{eq:closedR} in all coefficients that enter; with $x=\xi s$ as in Section~\ref{sec:periods}, the coefficient of $x^{\mathsf h+k}$ in
+$(\mathcal A^+)^{-1}$ is $(\mathsf h+k+1)\omega_{\mathsf h+k+1}$ times $\prod_j\exp_{<p}(-(1+2\mathsf h+2k)u_j\mu_j)$ up to a nonzero constant, exactly as in the
+proof of Lemma~\ref{lem:carry}; it vanishes for $1\le k\le\mathsf h$, and for $k=0$ it is a constant, since $1+2\mathsf h=p$ and $\exp_{<p}(pt)=1$. Hence the
+contribution is $\beta[\mu^{[Q]}](\mu_1\cdot\mathrm{const})$, which is the block $p+1$ for $Q=1$ and $0$ otherwise.
+\end{proof}
+
+\begin{proposition}[Proven; the equations at all levels]\label{prop:masterR}
+For every $Q\ge0$: for $1\le k\le\mathsf h$,
+\[
+-2k\varepsilon\,A(Q,k)=\beta\,[\mu^{[Q]}s^{k-1}]\mathcal A^{-1};
+\]
+for $1\le k\le\mathsf h-1$ (and $k=0$, $Q=0$),
+\[
+-(2k+1)\varepsilon\,O(Q,k)=\beta(2q+1)\,[\mu^{[Q]}s^{k-1}](\mathcal R\mathcal A^{-2})+\Gamma_p\,[\mu^{[Q]}s^{k-1}]\mathcal A^{-2}+(\alpha-\varepsilon Y_0)[Q=k=0];
+\]
+and for $Q\ge1$, with $d_*$ the lowest nonzero digit of $Q$ (the resonance at $M=Qp$),
+\[
+-d_*\,\varepsilon\,A(Q,0)=\beta(2q+1)\,[\mu^{[Q-1]}s^{\mathsf h-1}](\mathcal R\mathcal A^{-2})+\Gamma_p\,[\mu^{[Q-1]}s^{\mathsf h-1}]\mathcal A^{-2}.
+\]
+\end{proposition}
+\begin{proof}
+For $Q=0$ and $M=p$ these are the equations of Theorem~\ref{thm:first} (and of Section~\ref{sec:periods}). For $M>p$, by Lemmas~\ref{lem:leadallR}
+and~\ref{lem:ringR}, the right side of \eqref{eq:cmp} at the leading valuation is the expression of
+Proposition~\ref{prop:master} with $\mu^Q$ replaced by $\mu^{[Q]}$ (the carry and $o_{p+1}$ contributions vanish, the term with $\mathcal A^{q+1}$
+vanishes for $(Q,k)\ne(0,0)$, and the blocks $Q'p+1$, $Q'\ge2$, which are omitted from $\mathcal R$, have leading part $0$ by the induction hypothesis). The left unit is $-(M/p^{v_p(M)})\varepsilon\equiv-\rho\varepsilon$ for $p\nmid M$ and $-d_*\varepsilon$ for $M=Qp$, since
+$M/p^{v_p(M)}=Q/p^{v_p(Q)}\equiv d_*$. For $M=Qp$ the products have total period index $Q-1$ (cases (i)--(iii) with $\rho(S)\in\{p-1,p-2,p-3\}$), which is
+the coefficient of $\mu^{[Q-1]}$ in the $x^{\mathsf h}$-part of the odd equation.
+\end{proof}
+
+\begin{theorem}[Proven]\label{thm:alllevels}
+For every row of the family with $\varepsilon_p\not\equiv0$, put $u_j=(-1)^{j-1}u_1$ and $c=\prod_{j\ge1}\exp_{<p}(u_j\mu_j)\in \mathcal D$. Then
+\begin{equation}\label{eq:closedR}
+\mathcal A=c\cdot E_1\!\bigl(s/c^2\bigr),\qquad \mathcal R=O_1\!\bigl(s/c^2\bigr),
+\end{equation}
+where $E_1(s)=\sum_{k\le\mathsf h}e_ks^k$ and $O_1(s)=\sum_{k<\mathsf h}o_ks^k$ are the first-period series; that is,
+$A(Q,k)=e_k\prod_j(u_j(1-2k))^{d_j(Q)}/d_j(Q)!$ and $O(Q,k)=o_k\prod_j(u_j(-2k))^{d_j(Q)}/d_j(Q)!$ ($k\ge1$). Consequently, for every $Q\ge0$ and
+$0\le\rho<p$, $\rho\ne1$,
+\[
+\nu(Qp+\rho)\equiv\nu(\rho)\,\nu(p)^Q(1-\rho)^Q\pmod p ;
+\]
+$\nu(Qp+1)\equiv0$ for $Q\ge2$; the step law $\nu(M)\equiv-\nu(p)(M-1)\nu(M-p)$ holds for every $M>p+1$; and $v_p(b_{qM+1})=-\Psi_p(M)$ exactly
+when $\nu(M)\not\equiv0$, in particular for every $M\not\equiv1\pmod p$ when $\nu(p)\not\equiv0$.
+\end{theorem}
+\begin{proof}
+\emph{Uniqueness.} Order the blocks by $M$. The equations of Proposition~\ref{prop:masterR} determine $A(Q,0)$ (division by $d_*$), then $A(Q,k)$ and
+$O(Q,k)$ for increasing $k$ (division by $2k$, $2k+1$), from coefficients of smaller blocks: a coefficient $[\mu^{[Q']}s^{k'}]$ with $\mu^{[Q']}\mid\mu^{[Q]}$
+has $Q'\le Q$, and $Q-1<Q$; $\beta\not\equiv0$ by the hypothesis on the first deviation. Hence it suffices to show that \eqref{eq:closedR} satisfies
+the equations; this also gives the induction hypothesis used in Lemma~\ref{lem:ringR}(b).
+
+\emph{Even and odd equations.} $c$ is a unit of $\mathcal D$. From \eqref{eq:closedR},
+\[
+\begin{aligned}
+&[s^k]\mathcal A=c^{1-2k}e_k,\qquad [s^{k-1}]\mathcal A^{-1}=c^{-1-2(k-1)}[s^{k-1}]E_1^{-1}=c^{1-2k}[s^{k-1}]E_1^{-1},\qquad [s^k]\mathcal R=c^{-2k}o_k,\\
+&[s^{k-1}](\mathcal R\mathcal A^{-2})=c^{-2k}[s^{k-1}](O_1E_1^{-2}),\qquad [s^{k-1}]\mathcal A^{-2}=c^{-2k}[s^{k-1}]E_1^{-2}.
+\end{aligned}
+\]
+Thus both sides of the even
+(odd) equation at $s^k$ are $c^{1-2k}$ ($c^{-2k}$) times the two sides of the corresponding first-period equation, which hold by
+Theorem~\ref{thm:first}; taking the coefficient of $\mu^{[Q]}$ gives the equations for every $Q$. For $k=0$, $Q\ge1$, $\mathcal R$ has no $\mu$-dependent
+constant term, as required.
+
+\emph{Resonances.} By the same computation the right side of the resonance is $[\mu^{[Q-1]}]c^{-2\mathsf h}\cdot S_0$ with the constant $S_0$ of the
+first period; the case $Q=1$ is the definition of $u_1$ and gives $S_0=-\varepsilon u_1$. Since $-2\mathsf h\equiv1$, $c^{-2\mathsf h}=c$, and the
+resonance reads $d_*\,[\mu^{[Q]}]c=u_1[\mu^{[Q-1]}]c$. Let $w=v_p(Q)$; the digits of $Q-1$ are $p-1$ at positions $1,\dots,w$, $d_*-1$ at position
+$w+1$, and those of $Q$ above. Hence
+\[
+[\mu^{[Q]}]c\Big/[\mu^{[Q-1]}]c=\frac{u_{w+1}}{d_*}\prod_{i\le w}\frac{(p-1)!}{u_i^{p-1}}=\frac{(-1)^wu_{w+1}}{d_*}
+\]
+by Wilson's and Fermat's theorems ($u_i=\pm u_1\ne0$; if $u_1\equiv0$ both sides vanish for $Q\ge1$), and $(-1)^wu_{w+1}=u_1$. For
+$Q=p^{j-1}$ this is how $u_j$ is forced: $A(p^{j-1},0)=u_j$.
+
+\emph{Normalisation.} By the proof of Proposition~\ref{prop:CC} (with $13$ replaced by $p$),
+\[
+M!'\equiv(-1)^{v_p(M!)}\rho!\prod_jd_j(Q)!,\qquad v_p(M!)\equiv\sum_jj\,d_j(Q)\pmod2,\qquad\Pi(M)\equiv\Pi(p-1)^Q\eta(\rho).
+\]
+With $\rho=2k$ or $2k+1$ (so $1-2k$ or $-2k$ equals $1-\rho$),
+\[
+\begin{aligned}
+\nu(Qp+\rho)&\equiv\nu(\rho)\prod_j\bigl[(-1)^ju_j(1-\rho)\Pi(p-1)\bigr]^{d_j(Q)}\\
+&=\nu(\rho)\prod_j\bigl[\nu(p)(1-\rho)\bigr]^{d_j(Q)}\equiv\nu(\rho)\bigl(\nu(p)(1-\rho)\bigr)^Q,
+\end{aligned}
+\]
+using $(-1)^ju_j=-u_1$, $\nu(p)=u_1\,p!'\,\Pi(p)\equiv-u_1\Pi(p-1)$, and Fermat ($y^{p^{j-1}}=y$ for $y=\nu(p)(1-\rho)\in\F_p$, also in $\Pi(p-1)^{\sum_jd_j(Q)}=\Pi(p-1)^Q$; for $y\equiv0$ both sides
+vanish when $Q\ge1$). For $M=Qp+1$, $Q\ge2$, the leading-order equation has the right side $0$ (Lemma~\ref{lem:ringR}(b) for case~(i), Lemma~\ref{lem:ringR}(a)
+for case~(iii); case~(ii) does not occur), so $\nu(M)\equiv0$. The step law follows: for $\rho\ne1$ the formula at $Q$ equals $\nu(p)(1-\rho)$ times the formula at $Q-1$,
+and for $\rho=1$, $M\ge2p+1$, both sides vanish. The valuation statement is the definition of $\nu$ together with Lemma~\ref{lem:defectall}(c); if $\nu(p)\not\equiv0$ then, by
+Theorem~\ref{thm:first}, $\beta\not\equiv0$ makes every $\nu(2j)$ nonzero and $\nu(p)\equiv-\beta\nu(p-2)$ with the odd law makes $\nu(3),\dots,\nu(p-2)$
+nonzero, so $\nu(\rho)(1-\rho)\not\equiv0$ for every $\rho\ne1$.
+\end{proof}
+
+\begin{corollary}[Proven, with the finite computation of $\nu(0),\dots,\nu(14)$]\label{cor:CA}
+For $(\lambda,p)=(6,13)$, Conjecture~C$'$ holds for every $M\ge13$, $M\ne14$, and Conjecture~C for every $M\ge1$, $M\ne14$; Conjecture~A$'$ holds (for all $M\not\equiv1\pmod{13}$), hence
+Conjecture~A; and $v_{13}(b_{12M+1})>-\Psi(M)$ for every $M\equiv1\pmod{13}$, $M\ge27$. For every row of the family satisfying the hypotheses of
+Conjecture~F, the statements of Conjecture~F hold.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:alllevels} with $\nu(0),\dots,\nu(12)=(1,5,8,12,6,9,11,11,4,1,8,4,9)$ and $\nu(13)=3$, $\nu(14)=3$ (Section~\ref{sec:step}), all nonzero, and $1-\rho\not\equiv0$ for $\rho\ne1$;
+Conjecture~C by Proposition~\ref{prop:CC}; A$'$ because $\nu(M)\not\equiv0$ exactly when $M\not\equiv1$ or $M\in\{1,14\}$; A is the even case of A$'$.
+Conjecture~F asks, under $\varepsilon_p\not\equiv0$, $\nu(p)\not\equiv0$ and first deviation at $z^{2q+1}$ (so $\beta\not\equiv0$), for the step law for
+$M>p$, $M\not\equiv1$, and the valuation law for $M\not\equiv1$: both are the last sentence of Theorem~\ref{thm:alllevels}.
+\end{proof}
+
+\paragraph{Checks (Numeric; \texttt{code-v3.6}, \texttt{run\_all.sh}, a \texttt{zsh} script).} For $p=13$, $\lambda=6,32,58$, on exact $p$-adic data
+(relative precision $13^{120}$; for $\lambda=6$ compared with a run at $13^{180}$) for all indices $n\le q\cdot3p^2+1=6085$, i.e.\ all blocks $M<3p^2$:
+the valuation bound; all leading-order equations in $\mathcal D$ in the full form (the real leading part of each block $Qp+1$ and the carry terms
+kept; $234$ even, $233$ odd including the $38$ targets $Qp+1$, $36$ resonances with $p\nmid Q$, $2$ resonances $M=dp^2$); the same equations in the
+exact form of Proposition~\ref{prop:masterR} ($O(Q,0)=0$ for $Q\ge1$, carry and $o_{p+1}$ terms omitted; $234$ even, $195$ odd, $38$ resonances),
+together with the assertion that some carry terms at levels $Q\ge p$ are nonzero, so that their cancellation is not trivial; the closed forms of both
+$\mathcal A$ and $\mathcal R$ in \eqref{eq:closedR} ($u_2/u_1\equiv-1$ for all three lifts); and the step law for $p+1<M<3p^2$ ($312$ values with
+$M\ge p^2$); all with no failure. Negative control: the full-form equations with ordinary multiplication in $\F_p[\mu]/(\mu^{3p})$ (no digit ring) fail
+($305$--$309$ equations, all at $Q\ge p$) and are asserted to fail. Independently of any data (\texttt{algebra\_digits.py}), the resonance identity
+and the sign identity of the proof are checked for $p=5,7$ and $Q<p^4$, $p=11,13$ and $Q<p^3$, and the Wilson identities for $p=5,7$ and $M<p^4$,
+$p=11,13$ and $M<p^3$; with $u_j=+u_1$ the resonance and sign identities fail. The blocks $M\ge3p^2$ (second period digit $\ge3$, or a third digit) are covered by the proof only.
+
+\section{What is proved and what is open}
+
+\textbf{Proven:} Proposition~\ref{prop:CC} (C $\Leftrightarrow$ C$'$); Lemma~\ref{lem:trivial}; the integral normal form (Lemma~\ref{lem:nf}); $13\mid a_1$ (Lemma~\ref{lem:a1}, by a
+finite computation); Theorem~\ref{thm:main}; Corollary~\ref{cor:V}, i.e.\ the floor terms of the empirical law as a lower bound
+for all $K$; for every row of the family, the whole first period $M\le p-1$ and the value $\nu(p)$ (Lemma~\ref{lem:cyc}, Theorem~\ref{thm:first}: valuation bound, $\nu(1)$, even and odd laws, $\nu(p)$, the step constant $-\nu(p)=\nu(p-1)(\alpha/\varepsilon_p+\sigma_p)$ with explicit $\sigma_p$, and the sign of $\nu(p-1)$); for every row of the family, the step law for $p<M<p^2$, $M\not\equiv1\pmod p$ (Theorem~\ref{thm:periods} for $M<3p$, Theorem~\ref{thm:allperiods} in general), hence Conjecture~C$'$ and Conjecture~C for $M<169$; version~3.6: for every row
+of the family, the step law for all $M>p+1$, $\nu(Qp+1)\equiv0$ for $Q\ge2$ and the valuation law (Theorem~\ref{thm:alllevels}), hence Conjectures~C$'$, C, A$'$, A and F
+(Corollary~\ref{cor:CA}).
+\textbf{Known:} existence of the Poincar\'e function; Cantor Julia set; Bowen's formula; lifting the exponent; the normal form and the ramification criterion over the residue field \cite{lrl}.
+\textbf{Numeric:} $V(K)$ for $K\le2250$ by two methods; sharpness of Theorem~\ref{thm:main} in every block $M\le4499$; Conjecture C on all $M\le6000$ except $M=14$, including two blind tests ($500$ and $1000$ values); A$'$ for all $M\le6000$; the family
+data, the ramification list and the formula for $M\equiv1\pmod{13}$ ($M\le6000$ except three values) of Section~\ref{sec:step};
+$v_{13}(a_1)=1$; the comparison primes in Remark~\ref{rem:a1}; the Hausdorff dimension; the lift of the step law to $13^2$ (Section~\ref{sec:first}, last paragraph).
+\textbf{Conjecture:} B; the formula for $M\equiv1\pmod{13}$ (Section~\ref{sec:step}). (C, C$'$, A$'$, A and F, conjectures up to version~3.5, are proven in
+version~3.6, Corollary~\ref{cor:CA}.) \textbf{Open:} the slot values, in particular
+$\kappa_K$ and the levels $\ell\ge3$; the exact $13$-adic radius of convergence of the Poincar\'e series, which
+Theorem~\ref{thm:main} bounds from below by $13^{-85/1872}$ (Remark below) and which the data suggest is equal to it.
+
+\begin{remark}\label{rem:asym}
+Since $v_{13}(M!)=M/12+O(\log M)$ and $h(M)=6M/13+O(1)=M/2-M/26+O(1)$, we have $\Psi(M)=M/2+M/12-M/26+O(\log M)$, Theorem~\ref{thm:main} gives $-v_{13}(b_n)\le\frac{85}{1872}\,n+O(\log n)$, where
+$\frac{85}{1872}=\frac1{12}\bigl(\frac12+\frac1{12}-\frac1{26}\bigr)$. By Lemma~\ref{lem:trivial} alone the constant would be
+$\frac1{12}\cdot\frac{13}{12}=\frac{13}{144}$. Hence the $13$-adic radius of convergence of $\sum b_nt^n$ is at least $13^{-85/1872}$.
+The data of \S\ref{sec:data} (the bound is attained in every block) are consistent with $\frac{85}{1872}$ being optimal.
+\end{remark}
+
+\section*{Data and code}
+The table of $V(K)$ for $K\le2250$, the table of $v_{13}(b_n)$ for $n\le54001$, the prediction files of the three stages, and the
+programs (C with GMP for Method A, Python for the checks of Lemma~\ref{lem:a1}, Theorem~\ref{thm:main}, the conjectures and the
+Hausdorff dimension) are available from the author as ancillary files. For version~3.2: \texttt{code-v3.2} (normalisation, step law, Proposition~\ref{prop:CC}, family, class $M\equiv1$, prediction records, with the data tables). For version~3.3: \texttt{code-v3.3} (checks of Theorem~\ref{thm:first} and of the paragraph on the lift to $13^2$; see its README). For version~3.4: \texttt{code-v3.4} (equations and closed forms of Section~\ref{sec:periods}; \texttt{run\_all.sh}). For version~3.5: \texttt{code-v3.5} (Section~\ref{sec:allperiods}; \texttt{run\_all.sh}). For version~3.6: \texttt{code-v3.6} (Sections~\ref{sec:allperiods}
+and~\ref{sec:alllevels}; \texttt{run\_all.sh}).
+
+\begin{thebibliography}{99}
+\bibitem{bowen} R.~Bowen, Hausdorff dimension of quasi-circles, \emph{Publ. Math. IH\'ES} \textbf{50} (1979), 11--25.
+\bibitem{devaney} R.~L.~Devaney, \emph{An Introduction to Chaotic Dynamical Systems}, 2nd ed., Addison--Wesley, 1989 (the
+quadratic family $x^2+c$ for $c<-2$).
+\bibitem{gouvea} F.~Q.~Gouv\^ea, \emph{$p$-adic Numbers: An Introduction}, 2nd ed., Springer, 1997.
+\bibitem{hy} M.~Herman and J.-C.~Yoccoz, Generalizations of some theorems of small divisors to non-Archimedean fields, in
+\emph{Geometric Dynamics (Rio de Janeiro, 1981)}, Lecture Notes in Math.\ 1007, Springer, 1983, 408--447.
+\bibitem{jp} O.~Jenkinson and M.~Pollicott, Calculating Hausdorff dimension of Julia sets and Kleinian limit sets,
+\emph{Amer. J. Math.} \textbf{124} (2002), 495--545.
+\bibitem{lindahl} K.-O.~Lindahl, The size of quadratic $p$-adic linearization disks, \emph{Adv. Math.} \textbf{248} (2013),
+872--894.
+\bibitem{lrl} K.-O.~Lindahl and J.~Rivera-Letelier, Optimal cycles in ultrametric dynamics and minimally ramified power series,
+\emph{Compositio Math.} \textbf{152} (2016), 187--222; arXiv:1311.4478.
+\bibitem{milnor} J.~Milnor, \emph{Dynamics in One Complex Variable}, 3rd ed., Princeton University Press, 2006.
+\bibitem{milnor-pre} J.~Milnor, Dynamics in one complex variable: introductory lectures, Stony Brook IMS preprint 1990/5,
+arXiv:math/9201272.
+\bibitem{ruelle} D.~Ruelle, Repellers for real analytic maps, \emph{Ergodic Theory Dynam. Systems} \textbf{2} (1982), 99--107.
+\end{thebibliography}
+\end{document}

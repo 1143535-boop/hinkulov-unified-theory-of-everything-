@@ -1,0 +1,328 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Finite-Jet Injectivity for a Parity-Weighted Divisor Transform}
+\author{Pavel Hinkulov\\ \small Independent research}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For $n\ge2$ let $\Phi_n(x,t)=\sum_{d\mid n^2}x^{K(d)}(d/n)^{it}$, where $K(d)$ is the number of primes dividing $d$ to an odd power.
+At $x=1$ this is, up to normalization, the characteristic function of $\log(d/n)$ for a random divisor $d$ of $n^2$, and it trivially
+determines $n$. We study what finitely many low-order data determine $n$. The even cumulants $C_{2j,n}(x)$ in $t$ are rational functions
+of $x$. We show that for every exponent $a$ occurring in $n$, the point $x_a=-1-1/a$ is a pole of exact order $j$ of $C_{2j,n}$, with
+leading coefficient an explicit nonzero constant times $\sum_{p^a\parallel n}(\log p)^{2j}$. With the Newton--Girard identities this proves,
+unconditionally, that $n$ is determined by $\Phi_n(x,0)$ and $\omega(n)$ of these coefficients, hence by its cumulants of order at most
+$2M(n)$, where $M(n)$ is the largest number of primes of $n$ sharing an exponent. This order is optimal in the real-frequency model, in which
+$\log p$ is replaced by arbitrary positive reals. If the numbers $(\log p)^2$ are linearly independent over $\mathbb{Q}$, which follows from
+Schanuel's conjecture, then the variance alone determines $n$. Unconditionally, $\Phi_n(x,0)$ and $C_{2,n}$ determine $n$ for all
+$n\le10^7$ (finite computation).
+\end{abstract}
+
+\section{Introduction}
+
+The prime signature of $n$ records the exponent pattern of $n$ and forgets which primes carry it. We ask how much low-order information
+about a natural logarithmic divisor statistic is needed to recover the primes as well.
+
+\paragraph{Setting.} Write $n=\prod_{p^a\parallel n}p^a$ and, for $d\mid n^2$, $K(d)=\#\{p: v_p(d)\text{ odd}\}$ (the square-free
+rank of $d$ in the terminology of~\cite{ekm}). Put
+\[
+\Phi_n(x,t)=\sum_{d\mid n^2}x^{K(d)}e^{it\log(d/n)},\qquad F_n(x)=\Phi_n(x,0),\qquad
+C_{2j,n}(x)=(-1)^j\,\partial_t^{2j}\log\Phi_n(x,t)\big|_{t=0}.
+\]
+For $x>0$, $\Phi_n(x,t)/F_n(x)$ is the characteristic function of the random variable $\log(d/n)$, where $d\mid n^2$ is chosen with
+probability proportional to $x^{K(d)}$; then the $C_{2j,n}(x)$ are its even cumulants (the odd ones vanish by the symmetry $d\mapsto n^2/d$).
+At $x=1$ this is the logarithmic distribution of divisors, a classical object~\cite{ddt,bt}. Section~3 shows that each $C_{2j,n}$ is a
+rational function of $x$, so it can be evaluated and expanded at complex points.
+
+\paragraph{Why finite jets.} Injectivity of the full transform is trivial. The function $t\mapsto\Phi_n(1,t)$ is a finite trigonometric
+sum with frequencies $\log(d/n)$, and its largest frequency is $\log n$. Equivalently, the whole cumulant sequence at $x=1$ determines $n$,
+because $\log\Phi_n(1,t)$ is analytic near $t=0$. The nontrivial question is local at $t=0$: which cumulants of \emph{bounded} order (the
+variance, the fourth cumulant, \dots) identify $n$, and can this be proved without transcendence hypotheses? At $x=1$ alone, every
+cumulant is a linear combination $\sum_p\kappa_{2j}(a_p)(\log p)^{2j}$ over all primes of $n$, mixing primes with different exponents.
+Deciding whether finitely many such numbers single out $n$ is a question about polynomial relations among logarithms of primes
+(Section~6). The parity variable $x$ turns this into algebra. Its poles $x_a$ separate the primes by exponent. Within one exponent class
+the leading coefficients are power sums of the real numbers $(\log p)^2$, and the Newton--Girard identities recover those numbers without
+any arithmetic input. The data are finite in a precise sense. Each $C_{2j,n}$ is determined by the finitely many numbers
+$\sum_{p^a\parallel n}(\log p)^{2j}$ (Proposition~3.1), and the reconstruction uses exactly $\omega(n)$ real numbers besides $F_n$
+(Theorem~5.1).
+
+\paragraph{Results.} Theorem~4.2 locates the poles and computes their leading coefficients. Theorem~5.1 and Corollary~5.2 give the
+unconditional reconstruction from the cumulants of order at most $2M(n)$, $M(n)=\max_a m_a$, where $m_a$ is the number of primes with
+exponent $a$. Proposition~5.3 shows that the order $2M(n)$ cannot be lowered for the same transform with $\log p$ replaced by arbitrary
+positive reals. So any improvement must use the arithmetic of the numbers $\log p$. Section~6 does this. Under the hypothesis that the
+numbers $(\log p)^2$ are linearly independent over $\mathbb{Q}$ (a consequence of Schanuel's conjecture), the single number
+$C_{2,n}(1)$, the variance of $\log(d/n)$, determines $n$ (Proposition~6.1). Unconditionally, $F_n$ and $C_{2,n}$ determine $n$ for every
+$n\le10^7$ (Proposition~6.3, a finite computation). Our unconditional theorem should therefore be read as an algebraic substitute for a
+transcendence argument. It gives an explicit, provably sufficient order with no hypothesis, while the conjecturally minimal order is $2$.
+
+The paper gives no algorithm that computes the Laurent data from an unfactored integer. It concerns the injectivity of a representation,
+not the complexity of factoring.
+
+\section{The transform and its local factorization}
+
+\begin{proposition}[signature polynomial]
+$F_n(x)=\prod_{p^a\parallel n}\bigl((a+1)+ax\bigr)$. Its roots are $x_a=-1-1/a$, with multiplicity $m_a=\#\{p:p^a\parallel n\}$. In
+particular $F_n$ determines the prime signature of $n$.
+\end{proposition}
+\begin{proof}
+A divisor $d\mid n^2$ is given by exponents $0\le v_p(d)\le2a$ for $p^a\parallel n$, chosen independently. Among $0,\dots,2a$ there are
+$a+1$ even and $a$ odd values, and $x^{K(d)}$ is the product of $x^{v_p(d)\bmod2}$ over $p$. The values $x_a$ are pairwise distinct.
+\end{proof}
+
+\begin{proposition}[local factor]
+Let $L_a(x,\theta)=\sum_{c=0}^{2a}x^{c\bmod2}e^{i(c-a)\theta}=\dfrac{\sin((a+1)\theta)}{\sin\theta}+x\,\dfrac{\sin(a\theta)}{\sin\theta}$
+(extended continuously to $\sin\theta=0$). Then $\Phi_n(x,t)=\prod_{p^a\parallel n}L_a(x,t\log p)$.
+\end{proposition}
+\begin{proof}
+Since $\log(d/n)=\sum_p(v_p(d)-a_p)\log p$, the sum over $d$ factors over the primes as in Proposition~2.1. The closed form follows from
+$\sum_{r=0}^{a}e^{i(2r-a)\theta}=\sin((a+1)\theta)/\sin\theta$ and $\sum_{r=0}^{a-1}e^{i(2r+1-a)\theta}=\sin(a\theta)/\sin\theta$.
+\end{proof}
+
+\section{Spectral cumulants as rational functions}
+
+Each Taylor coefficient of $\Phi_n(x,t)$ in $t$ is a polynomial in $x$. If $F_n(x)\ne0$, then $\log\Phi_n(x,t)$ is analytic for small
+$|t|$, and its $t$-derivatives at $t=0$ are polynomials in the $t$-derivatives of $\Phi_n$ divided by powers of $F_n(x)$. Hence every
+$C_{2j,n}$ is a rational function of $x$, with poles only at roots of $F_n$, and it does not depend on the branch of the logarithm. For
+$x>0$ it is the cumulant described in Section~1. Put
+\[
+q_{j,a}(x)=(-1)^j\,\partial_\theta^{2j}\log L_a(x,\theta)\big|_{\theta=0}.
+\]
+
+\begin{proposition}[additivity over primes]
+$C_{2j,n}(x)=\sum_{p^a\parallel n}q_{j,a}(x)\,(\log p)^{2j}$. Equivalently, $C_{2j,n}=\sum_a q_{j,a}\,S_{a,j}(n)$ with
+$S_{a,j}(n)=\sum_{p^a\parallel n}(\log p)^{2j}$.
+\end{proposition}
+\begin{proof}
+By Proposition~2.2, $\log\Phi_n(x,t)=\sum_{p^a\parallel n}\log L_a(x,t\log p)$ near $t=0$ whenever $F_n(x)\ne0$. Differentiate $2j$ times
+in $t$ at $t=0$; each term contributes $(\log p)^{2j}$ times the $2j$-th $\theta$-derivative at $\theta=0$. Both sides are rational, so the
+identity holds as rational functions.
+\end{proof}
+
+For $j=1$ a direct computation gives
+\begin{equation}\label{eq:q1}
+q_{1,a}(x)=\frac{a(a+1)\bigl((a+2)+(a-1)x\bigr)}{3\bigl((a+1)+ax\bigr)},\qquad q_{1,a}(1)=\frac{a(a+1)}3 ,
+\end{equation}
+so $C_{2,n}(1)=\sum_{p^a\parallel n}\frac{a(a+1)}3(\log p)^2$ is the variance of $\log(d/n)$ for a uniformly random divisor $d$ of $n^2$.
+
+\section{Exponent-class pole separation}
+
+Put $x_a=-(a+1)/a$; then $L_a(x,0)=a(x-x_a)$. Write $L_a(x,\theta)=\sum_{k\ge0}\ell_{2k,a}(x)\theta^{2k}$. The odd powers vanish because
+$L_a(x,-\theta)=L_a(x,\theta)$, and each $\ell_{2k,a}$ is a polynomial of degree at most~$1$ in $x$.
+
+\begin{lemma}[quadratic coefficient]
+$\ell_{2,a}(x_a)=-\dfrac{(a+1)(2a+1)}6$.
+\end{lemma}
+\begin{proof}
+$\ell_{2,a}(x)=-\frac12\bigl[\sum_{r=0}^a(2r-a)^2+x\sum_{r=0}^{a-1}(2r+1-a)^2\bigr]$. The two sums are $a(a+1)(a+2)/3$ and $a(a^2-1)/3$, so
+$\ell_{2,a}(x_a)=-\frac{a+1}{6}\bigl[a(a+2)-(a^2-1)\bigr]=-\frac{(a+1)(2a+1)}6$.
+\end{proof}
+
+\begin{theorem}[exponent-class separator]
+For $j\ge1$, $q_{j,a}$ has a pole of exact order $j$ at $x_a$, with leading Laurent coefficient
+\[
+c_{a,j}=(-1)^{j+1}\frac{(2j)!}{j}\left(\frac{(a+1)(2a+1)}{6a}\right)^{j}\neq0 .
+\]
+For $b\ne a$, $q_{j,b}$ is analytic at $x_a$. Consequently
+$[(x-x_a)^{-j}]\,C_{2j,n}(x)=c_{a,j}\sum_{p^a\parallel n}(\log p)^{2j}$, and $C_{2j,n}$ has a pole of exact order $j$ at $x_a$ for every
+exponent $a$ occurring in $n$.
+\end{theorem}
+\begin{proof}
+Let $D=a(x-x_a)$ and $u=\sum_{k\ge1}\ell_{2k,a}\theta^{2k}/D$, so that $\log L_a=\log D+\log(1+u)$. The coefficient of $\theta^{2j}$ in
+$\log(1+u)=\sum_{r\ge1}(-1)^{r+1}u^r/r$ is a sum of terms $\pm\frac1r\prod_{i=1}^r\ell_{2k_i,a}/D^r$ with $k_1+\dots+k_r=j$. Such a term has
+a pole of order at most $r\le j$, and $r=j$ forces all $k_i=1$. So the part of order $j$ is $\frac{(-1)^{j+1}}{j}(\ell_{2,a}/D)^j$. Its
+leading coefficient at $x_a$ is $\frac{(-1)^{j+1}}{j}\bigl(\ell_{2,a}(x_a)/a\bigr)^j$, which is nonzero by Lemma~4.1. Multiplying by
+$(-1)^j(2j)!$ and inserting Lemma~4.1 gives $c_{a,j}$. For $b\ne a$, $L_b(x_a,0)=b(x_a-x_b)\ne0$, so $\log L_b(x,\theta)$ is analytic
+near $(x_a,0)$ and $q_{j,b}$ is analytic at $x_a$. The statement for $C_{2j,n}$ follows from Proposition~3.1, since
+$\sum_{p^a\parallel n}(\log p)^{2j}>0$.
+\end{proof}
+
+\section{Finite scalar data and unconditional injectivity}
+
+For each exponent value $a$ of $n$ and $1\le j\le m_a$ let $A_{a,j}(n)=[(x-x_a)^{-j}]\,C_{2j,n}(x)$. By Theorem~4.2,
+$A_{a,j}(n)/c_{a,j}=\sum_{p^a\parallel n}y_p^{\,j}$ with $y_p=(\log p)^2$.
+
+\begin{theorem}[finite scalar reconstruction]
+$F_n$ and the numbers $A_{a,j}(n)$, $1\le j\le m_a$, determine $n$. Besides $F_n$ this uses exactly $\sum_am_a=\omega(n)$ real numbers.
+\end{theorem}
+\begin{proof}
+The roots of $F_n$ give each exponent $a$ and its multiplicity $m_a$ (Proposition~2.1). For fixed $a$ the normalized numbers are the
+first $m_a$ power sums of the $m_a$ reals $y_p$. The Newton--Girard identities~\cite{boklan} give the elementary symmetric functions,
+hence the polynomial $\prod_p(Y-y_p)$, hence the multiset $\{y_p\}$, and $p=e^{\sqrt{y_p}}$.
+\end{proof}
+
+\begin{corollary}[finite-jet injectivity]
+The jet $F_n,C_{2,n},\dots,C_{2M(n),n}$, with $M(n)=\max_am_a$, determines $n$ among all integers $n\ge2$.
+\end{corollary}
+\begin{proof}
+From $F_n$ one reads off $M(n)$ and the points $x_a$. The numbers $A_{a,j}(n)$ with $j\le m_a\le M(n)$ are Laurent coefficients of the
+given rational functions. If $n'$ has the same jet, then $F_{n'}=F_n$ gives $M(n')=M(n)$, and Theorem~5.1 gives $n'=n$.
+\end{proof}
+
+The proof uses only Theorem~4.2, the Newton--Girard identities, and the fact that $p\mapsto(\log p)^2$ is injective on primes. It uses no
+arithmetic property of the numbers $\log p$. The next proposition shows that the order $2M(n)$ is optimal in the real-frequency model.
+For distinct positive reals $\lambda_1,\dots,\lambda_r$ and exponents $a_1,\dots,a_r\ge1$ put
+$\Phi(x,t)=\prod_iL_{a_i}(x,t\lambda_i)$ and define $C_{2j}$ from $\Phi$ as above. Proposition~3.1 then reads
+$C_{2j}=\sum_iq_{j,a_i}\lambda_i^{2j}$.
+
+\begin{proposition}[sharpness in the real-frequency model]
+For every $m\ge2$ and $a\ge1$ there are two different sets $\{\lambda_1,\dots,\lambda_m\}\ne\{\lambda'_1,\dots,\lambda'_m\}$ of positive
+reals such that the transforms $\prod_iL_a(x,t\lambda_i)$ and $\prod_iL_a(x,t\lambda'_i)$ have the same $F$ and the same
+$C_2,\dots,C_{2(m-1)}$.
+\end{proposition}
+\begin{proof}
+Take $0<y_1<\dots<y_m$ and $g(Y)=\prod_i(Y-y_i)$. For small $\varepsilon\ne0$ the polynomial $g(Y)+\varepsilon$ still has $m$ simple
+positive real roots $y'_1<\dots<y'_m$, by the intermediate value theorem, because $g$ changes sign at each simple root. The two polynomials
+share the coefficients of $Y^{m-1},\dots,Y^1$. So the elementary symmetric functions $e_1,\dots,e_{m-1}$ agree, and by Newton--Girard so
+do the power sums of order $1,\dots,m-1$. The multisets differ because the constant terms differ. Put $\lambda_i=\sqrt{y_i}$ and
+$\lambda'_i=\sqrt{y'_i}$. Both transforms have $F=((a+1)+ax)^m$, and $C_{2j}=q_{j,a}\sum_iy_i^{\,j}$ agree for $j\le m-1$.
+\end{proof}
+
+\begin{remark}
+(i) For squarefree $n=p_1\cdots p_r$ one has $F_n=(2+x)^r$, and the leading coefficients at $x=-2$ of $C_{2,n},\dots,C_{2r,n}$ give
+$\sum_i(\log p_i)^{2k}$, $k\le r$. (ii) The point $x_a$ is one explicit separator; we do not claim it is the only one.
+\end{remark}
+
+\section{Minimality and transcendence}
+
+By Proposition~5.3, a jet of order below $2M(n)$ can only suffice because of arithmetic relations, or their absence, among the numbers
+$\log p$. Consider the hypothesis
+\begin{itemize}
+\item[(H)] the numbers $(\log p)^2$, $p$ prime, are linearly independent over $\mathbb{Q}$.
+\end{itemize}
+Schanuel's conjecture (see~\cite{lang} and the historical notes in~\cite{w22}) implies (H). The numbers $\log p$ are linearly independent over $\mathbb{Q}$ by unique factorization.
+Schanuel's conjecture, applied to $\log p_1,\dots,\log p_k$ for distinct primes, gives
+$\operatorname{trdeg}_{\mathbb{Q}}\mathbb{Q}(\log p_1,\dots,\log p_k,p_1,\dots,p_k)\ge k$. Since the $p_i$ are rational, the numbers
+$\log p_1,\dots,\log p_k$ are algebraically independent, and in particular their squares are linearly independent.
+Unconditionally, only relations in (H) with two terms are excluded (Remark~6.2(i)). For three or more terms (H) is open as far as we
+know; even a relation $r(\log2)^2+s(\log3)^2=t(\log5)^2$ with $r,s,t\in\mathbb{Q}^\times$ is not excluded.
+
+\begin{proposition}[conditional on (H)]
+Assume (H). If $n,n'\ge1$ and $C_{2,n}(1)=C_{2,n'}(1)$, then $n=n'$. In particular $F_n$ and $C_{2,n}$ determine $n$, and so does the
+variance of $\log(d/n)$ over the divisors of $n^2$.
+\end{proposition}
+\begin{proof}
+Write $a_p$ and $a'_p$ for the exponents of $p$ in $n$ and $n'$ ($0$ if $p$ does not divide). By~\eqref{eq:q1},
+$0=C_{2,n}(1)-C_{2,n'}(1)=\sum_p\bigl(w(a_p)-w(a'_p)\bigr)(\log p)^2$ with $w(a)=a(a+1)/3$, a finite sum. The function $w$ is strictly
+increasing on $\{0,1,2,\dots\}$. If $n\ne n'$, some coefficient $w(a_p)-w(a'_p)$ is a nonzero rational, which contradicts (H).
+\end{proof}
+
+\begin{remark}[what is known unconditionally]
+(i) Relations in (H) with two terms are excluded unconditionally. If $r(\log p)^2=s(\log q)^2$ with $p\ne q$ and $r,s\in\mathbb{Q}^\times$,
+then $\beta=\log p/\log q$ is algebraic. It is irrational, since $p^v\ne q^u$ for $(u,v)\ne(0,0)$. Then $q^\beta=p$ contradicts the
+Gelfond--Schneider theorem~\cite{gelfond,schneider} (see also~\cite{w}).
+
+(ii) By Proposition~3.1 and Theorem~4.2, the data $F_n,C_{2,n}$ amount to the signature and the class sums $S_{a,1}(n)$. So for
+$M(n)\ge2$ the statement ``$F_n$ and $C_{2,n}$ determine $n$'' requires excluding relations $\sum_{p\in P}(\log p)^2=\sum_{q\in P'}(\log q)^2$
+between different sets of $m_a$ primes. After cancelling the common primes such a relation has $2k$ terms with $k\le m_a\le M(n)$. If
+$k=1$ (for instance, two sets of two primes that share a prime) it is the two-term relation $(\log p)^2=(\log q)^2$, excluded as in (i).
+The first open case is $k=2$, the four-term relation $(\log p_1)^2+(\log p_2)^2=(\log q_1)^2+(\log q_2)^2$ with $p_1,p_2,q_1,q_2$ distinct. Write it as $\lambda_1\lambda_2=\lambda_3\lambda_4$
+with $\lambda_1=\log(p_1q_1)$, $\lambda_2=\log(p_1/q_1)$, $\lambda_3=\log(p_2q_2)$, $\lambda_4=\log(q_2/p_2)$, and put
+$\beta=\lambda_1/\lambda_3=\lambda_4/\lambda_2$. The four numbers $e^{\lambda_3},e^{\lambda_2},e^{\beta\lambda_3},e^{\beta\lambda_2}$ are
+positive rationals. The four exponentials conjecture, proposed by Lang~\cite{lang} and Ramachandra~\cite{ram} (see~\cite{w22}), then forces $\beta\in\mathbb{Q}$ or $\lambda_2,\lambda_3$ linearly dependent
+over $\mathbb{Q}$. Both are impossible by unique factorization, since $p_1,p_2,q_1,q_2$ are distinct. So the case $k=2$ follows from the four
+exponentials conjecture, which is open~\cite{w22}; we know no unconditional proof. Baker's theory concerns linear forms in logarithms,
+while these relations are quadratic. The theorem on quadratic relations between logarithms announced by Roy and Waldschmidt~\cite{rw}
+assumes that the logarithms involved generate a field of transcendence degree~$1$ over $\mathbb{Q}$, which is not known for
+$\log p_1,\log p_2,\log q_1,\log q_2$, so it does not settle this case.
+\end{remark}
+
+The unconditional content can nevertheless be extended by a finite computation.
+
+\begin{proposition}[unconditional, by finite computation]
+For every $n$ with $2\le n\le10^7$, $F_n$ and $C_{2,n}$ determine $n$ among all integers $\ge2$.
+\end{proposition}
+\begin{proof}
+Let $F_{n'}=F_n$ and $C_{2,n'}=C_{2,n}$. By Proposition~2.1, $n'$ has the same signature. By Theorem~4.2 with $j=1$, the residues at the
+points $x_a$ give $s(P'_a)=s(P_a)$ for every exponent $a$. Here $P_a$ and $P'_a$ are the sets of primes with exponent $a$ in $n$ and $n'$,
+both of size $m_a$, and $s(P)=\sum_{p\in P}(\log p)^2$. If $m_a=1$ this gives $P'_a=P_a$. If $m_a\ge2$, every $q\in P'_a$ satisfies
+$(\log q)^2\le s(P_a)\le(\log\prod_{p\in P_a}p)^2$, so $q\le\prod_{p\in P_a}p\le n\le10^7$. The computation enumerated, for each $m\ge2$,
+all sets $P$ of $m$ primes with $\prod_{p\in P}p\le10^7$ (these include every $P_a$), and all sets $P'$ of $m$ primes with $s(P')$ at most
+the largest such $s(P)$. It found no pair $P\ne P'$ with $s(P)=s(P')$. The search was first run in double precision
+(unit roundoff $u=2^{-53}$). Assuming the library logarithm is accurate to one unit in the last place, each computed $\log p$ has
+relative error at most $2u$, each square at most $5u+O(u^2)$, and a recursive sum of $m\le8$ squares at most $(m+4)u+O(u^2)\le13u$.
+Since $s(P)\le(\log10^7)^2<260$, the absolute error of each sum is below $4\cdot10^{-13}$, and that of a difference below
+$10^{-12}$; we use the safer bound $10^{-11}$. Double precision alone therefore certifies nothing for gaps of that size, and at
+$10^7$ such gaps occur: the smallest double-precision gap is about $1.1\times10^{-13}$, and the double-precision pass alone ends with
+``recheck needed''. The certificate is the second step. Every pair whose double-precision gap is below $10^{-7}$, $1\,342\,800$ pairs
+in all, was recomputed with $60$-digit arithmetic (\texttt{mpmath}), and every gap was found nonzero, the smallest being
+$1.08\times10^{-13}$. A pair with $s(P)=s(P')$ would have a double-precision gap below $10^{-11}<10^{-7}$ and so would be among the
+recomputed pairs. Hence $P'_a=P_a$ for all $a$, and $n'=n$.
+\end{proof}
+
+For $n\le10^7$ the order-$2$ jet thus already suffices, whereas Corollary~5.2 uses order up to $2M(n)$, which is $16$ for
+$n=9\,699\,690=2\cdot3\cdots19$. We expect, but cannot prove, that the order-$2$ jet suffices for every $n$. Proposition~6.1 shows that this
+follows from (H).
+
+\section{Computational checks}
+
+The proofs are complete without computation. The following checks are independent implementations and serve as falsification tests.
+\begin{enumerate}
+\item \emph{Symbolic.} With formal symbols $L_p$ in place of $\log p$, $\Phi_n$ was built from the list of all divisors of $n^2$, without
+Proposition~2.2. Then $\log\Phi_n$ was expanded in $t$, and the identities of Proposition~3.1 and Theorem~4.2 were checked exactly with
+computer algebra for $n=12,30,900$ ($j\le3$), $n=60,216,360,4410$ ($j\le2$) and $n=210$ ($j\le4$), together with the variance formula
+$C_{2,n}(1)=\sum_p\frac{a(a+1)}3(\log p)^2$. Lemma~4.1 was checked for
+$a\le12$; $c_{a,j}$, the exact pole order and~\eqref{eq:q1} for $a\le6$, $j\le5$.
+\item \emph{Numerical reconstruction.} For each $n$, all divisors of $n^2$ are enumerated, and $\log\Phi_n$ is expanded as a power series in
+$t$. The coefficients $A_{a,j}(n)$ are taken by contour integrals around $x_a$ (64 nodes, radius $1/(4a(a+1))$), and $n$ is rebuilt by
+Newton--Girard. The normalization $c_{a,j}$ agrees for $1\le a\le8$, $1\le j\le5$ (relative error $<10^{-6}$). Every $n$ with
+$2\le n\le100\,000$ is reconstructed exactly (largest class multiplicity $6$), with no failure. Only the exponent pattern, i.e.\ the roots of
+$F_n$, is taken from the factorization.
+\item \emph{Finite check of Proposition~6.3.} The enumeration was also run with $10^5$ and $10^6$ in place of $10^7$; the smallest gaps are
+$2.25\times10^{-9}$ and $6.09\times10^{-11}$. A separate exhaustive search without pruning confirmed the result for $n\le2000$.
+\end{enumerate}
+
+\section{Scope and literature}
+
+The ingredients are standard: the distribution of $\log d$ over divisors~\cite{ddt,bt}, the square-free rank~\cite{ekm}, additivity of
+cumulants for independent summands, the Newton--Girard identities~\cite{boklan}, and Prony-type reconstruction from power sums~\cite{sp,kp}.
+What we isolate is the separation of exponent classes by the parity variable, and the extraction of classwise power sums from leading
+Laurent coefficients of finitely many cumulants. A search of the literature we checked found no exact predecessor; we do not claim priority.
+
+\paragraph{Ancillary files.} \texttt{reconstruct.py} (Python~3 with \texttt{numpy}; \texttt{python3 reconstruct.py 100000}, about
+25~s) performs the numerical reconstruction of Section~7. \texttt{symbolic\_check.py} (Python~3 with \texttt{sympy}, about 7~s) performs
+the symbolic checks. \texttt{finite\_check.c} with \texttt{finite\_recheck.py} (\texttt{mpmath}) performs the computation for
+Proposition~6.3, about 2~minutes for $10^7$ plus the high-precision recheck.
+
+{\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\bibitem{bt} R.~de la Bret\`eche, G.~Tenenbaum, Sur les processus arithm\'etiques li\'es aux diviseurs, \emph{Adv. Appl. Probab.} 48(A)
+(2016) 63--76, doi:10.1017/apr.2016.42.
+\bibitem{boklan} K.~D.~Boklan, A note on identities for elementary symmetric and power sum polynomials, \emph{Discrete Math. Algorithms
+Appl.} 10(1) (2018) 1850004, doi:10.1142/S1793830918500040.
+\bibitem{ddt} J.-M.~Deshouillers, F.~Dress, G.~Tenenbaum, Lois de r\'epartition des diviseurs,~1, \emph{Acta Arith.} 34 (1979) 273--285,
+doi:10.4064/aa-34-4-273-285.
+\bibitem{ekm} R.~B.~Eggleton, J.~S.~Kimberley, J.~A.~MacDougall, Square-free rank of integers, \emph{J. Combin. Math. Combin. Comput.} 106
+(2018) 185--207.
+\bibitem{gelfond} A.~O.~Gelfond, Sur le septi\`eme probl\`eme de Hilbert, \emph{Izv. Akad. Nauk SSSR, VII Ser.} (Bull. Acad. Sci. URSS)
+1934, no.~4, 623--630.
+\bibitem{kp} I.~A.~Krishtal, G.~E.~Pfander, Prony's method in Banach modules, \emph{J. Fourier Anal. Appl.} 31 (2025) 72,
+doi:10.1007/s00041-025-10200-8; arXiv:2403.18966.
+\bibitem{lang} S.~Lang, \emph{Introduction to Transcendental Numbers}, Addison-Wesley, Reading, Mass., 1966.
+\bibitem{ram} K.~Ramachandra, Contributions to the theory of transcendental numbers I, II, \emph{Acta Arith.} 14 (1968) 65--72,
+73--88, doi:10.4064/aa-14-1-65-72, doi:10.4064/aa-14-1-73-88.
+\bibitem{rw} D.~Roy, M.~Waldschmidt, Quadratic relations between logarithms of algebraic numbers, \emph{Proc. Japan Acad. Ser.~A}
+71(7) (1995) 151--153, doi:10.3792/pjaa.71.151.
+\bibitem{schneider} Th.~Schneider, Transzendenzuntersuchungen periodischer Funktionen I. Transzendenz von Potenzen, \emph{J. Reine
+Angew. Math.} 172 (1935) 65--69, doi:10.1515/crll.1935.172.65.
+\bibitem{sp} K.~Stampfer, G.~Plonka, The generalized operator based Prony method, \emph{Constr. Approx.} 52 (2020) 247--282,
+doi:10.1007/s00365-020-09501-6.
+\bibitem{w22} M.~Waldschmidt, The four exponentials problem and Schanuel's conjecture, in: \emph{Mathematics Going Forward},
+J.-M.~Morel, B.~Teissier (eds.), Lecture Notes in Math. 2313, Springer, Cham, 2023, 579--592, doi:10.1007/978-3-031-12244-6\_39.
+\bibitem{w} M.~Waldschmidt, \emph{Diophantine Approximation on Linear Algebraic Groups}, Grundlehren Math. Wiss. 326, Springer, Berlin,
+2000, doi:10.1007/978-3-662-11569-5.
+\end{thebibliography}
+}
+\end{document}

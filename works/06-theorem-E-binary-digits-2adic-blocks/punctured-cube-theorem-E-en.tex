@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\QQ}{\widehat{\widehat{Q}}_n}
+\DeclareMathOperator{\vtwo}{v_2}
+\title{Binary digits of $n$ and $2$-adic blocks of the radial\\ polynomials of the twice punctured hypercube}
+\author{Pavel Hinkulov\\ Independent research}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $\QQ$ be the $n$-cube with an antipodal pair of vertices deleted. Its adjacency matrix splits into two blocks $B_\pm$, whose characteristic polynomials
+are products of linear factors and a ``radial'' polynomial $R_\pm(x)$ of degree $\lfloor n/2\rfloor$ resp.\ $\lceil n/2\rceil-1$. We give closed forms of $R_\pm$ in the
+Newton basis at the nodes $n-4i$, $n-2-4i$ with coefficients given by Lucas-type binomial sums, and prove: for every $n\ge3$, every sector and every binary
+digit $2^b$ of $n$ below the leading one, $R_\pm$ has a factor of degree $2^b$ that is irreducible and totally ramified over $\Q_2$, with all roots at $2$-adic distance
+$2^{-(1-2^{-b})}$ from the first node. For even $n$ this settles a previously unproved hypothesis (a Newton-polygon side of length exactly $2^b$) in full generality. The proof is
+a Newton-polygon argument based on a purely binary lemma on carries. We state precisely what is \emph{not} claimed: irreducibility over $\Q$ for all $n$,
+and anything for $n=2^K$, where no digit lies below the leading one. Finite checks (up to $n=650$) and an independent re-computation are reported.
+\end{abstract}
+
+\section{Setting}
+Let $Q_n$ be the hypercube, $x_j=n-2j$ its eigenvalues (multiplicity $\binom nj$), and $\QQ=Q_n\setminus\{0^n,1^n\}$. The antipodal map splits the adjacency
+matrix of $\QQ$ into blocks $B_\pm$ on $J$-even and $J$-odd functions; the radial factor of $\det(xI-B_\pi)$ is
+\[
+R_\pi(x)=2^{1-n}\prod_{j\equiv\pi}(x-x_j)\cdot\sum_{j\equiv\pi}\frac{\binom nj}{x-x_j}\qquad(\pi=0\ \text{for }+,\ \pi=1\ \text{for }-),
+\]
+a polynomial of degree $D_+=\lfloor n/2\rfloor$, $D_-=\lceil n/2\rceil-1$ (the secular equation, see the previous version of this work). Put $x_+=n$, $x_-=n-2$ (the first node of the sector),
+and write $s(m)$ for the number of binary ones of $m$, $v=\vtwo$.
+
+\section{Closed form}
+\begin{proposition}\label{prop:form}
+For all $n\ge2$,
+\begin{align*}
+R_+(x)&=\sum_{r=0}^{\lfloor n/2\rfloor}(-1)^r\,r!\,L(n,r)\prod_{i=r+1}^{\lfloor n/2\rfloor}(x-n+4i),\qquad L(n,r)=\tfrac{n}{n-r}\tbinom{n-r}{r},\\
+R_-(x)&=\sum_{r=0}^{\lceil n/2\rceil-1}(-1)^r\,r!\,\tbinom{n-1-r}{r}\prod_{i=r+1}^{\lceil n/2\rceil-1}(x-n+2+4i).
+\end{align*}
+\end{proposition}
+\begin{proof}
+For $\pi=0$: $R_+=2^{1-n}\sum_i\binom n{2i}\,\Pi(x)/(x-x_{2i})$ with $\Pi=\prod_l(x-x_{2l})$, nodes $x_{2i}=n-4i$. Newton interpolation at these nodes: the identity
+$Q(x)/(x-c)=\sum_r\pi_r(c)\,\rho_{r+1}(x)$, $\rho_{r+1}=\prod_{i>r}(x-x_{2i})$, $\pi_r(c)=\prod_{l<r}(c-x_{2l})$, gives the coefficient
+$2^{1-n}\sum_i\binom n{2i}\pi_r(x_{2i})$ with $\pi_r(x_{2i})=(-4)^r r!\binom ir$. Next, $\sum_i\binom n{2i}(1+u)^i=(\alpha^n+\beta^n)/2$, $\alpha,\beta=1\pm\sqrt{1+u}$ the roots of $X^2-2X-u$,
+and Lucas' formula $\alpha^n+\beta^n=\sum_rL(n,r)2^{n-2r}u^r$ gives $\sum_i\binom n{2i}\binom ir=2^{n-2r-1}L(n,r)$. For $\pi=1$ use
+$\sum_i\binom n{2i+1}(1+u)^i=(\alpha^n-\beta^n)/(\alpha-\beta)=\sum_r\binom{n-1-r}{r}2^{n-1-2r}u^r$.
+\end{proof}
+
+\section{A binary lemma}
+For $a\ge x\ge0$ let $\beta(a,x)$ be the number of borrows in the subtraction $a-x$ in base $2$, so $s(a-x)=s(a)-s(x)+\beta(a,x)$, and $\vtwo\binom ab=s(b)+s(a-b)-s(a)$ (Kummer).
+Define
+\[
+f_M(k)=s(M-1-2k)-s(M-1-k),\qquad g_M(k)=\vtwo(M)-\vtwo(M-k)+s(M-2k)-s(M-k).
+\]
+Let $M=2^\alpha+\sum_{i=1}^t2^{\beta_i}$, $\beta_1<\dots<\beta_t<\alpha$, $K_0=0$, $K_i=\sum_{l\le i}2^{\beta_l}$, and $\iota(k)=\#\{i\ge1:K_i\le k\}$.
+\begin{lemma}\label{lem:digits}
+For $M\ge2$ and $h=f_M$ ($0\le k\le\lceil M/2\rceil-1$) or $h=g_M$ ($0\le k\le\lfloor M/2\rfloor$): $-h(k)\le\iota(k)$ for all $k$, and $-h(K_i)=i$ for $1\le i\le t$.
+\end{lemma}
+\begin{proof}
+Since $\beta(a,2k)=\beta(\lfloor a/2\rfloor,k)$ (a borrow out of bit $i\ge1$ when subtracting $2k$ from $a$ happens iff $k\bmod 2^i>\lfloor a/2\rfloor\bmod 2^i$; there is no borrow out of bit $0$),
+$-f_M(k)=\beta(M-1,k)-\beta(\lfloor (M-1)/2\rfloor,k)$. For odd $M$, $g_M=f_M$; for even $M$, $-g_M(k)=\beta(M-1,k)-\beta(M/2,k)$. Hence
+$-h(k)=\sum_{j\ge1}\big([k_j>A_j]-[k_j>A'_j]\big)$, $k_j=k\bmod2^j$, $A_j=(M-1)\bmod 2^j$, $A'_j=\lfloor(M-1)/2\rfloor\bmod2^j$ (resp.\ $(M/2)\bmod2^j$).
+A window $j$ contributes $+1$ iff $A_j<k_j\le A'_j$ and $-1$ iff $A'_j<k_j\le A_j$. A $+1$ window needs $A_j<A'_j$, which happens only for $j\in\{\beta_2,\dots,\beta_t,\alpha\}$;
+for $j=\gamma_l$ one has $A_j=K_l-1$, so a $+1$ requires $k\ge K_l$. Windows $j>\alpha$ give no $+1$. So the number of $+1$ windows is at most $\iota(k)$, i.e.\ $-h(k)\le\iota(k)$
+(for $t=0$ there are no $+1$ windows). For $k=K_i$ the windows $\gamma_l$, $l\le i$, give $+1$ (here $K_l\le A'_j$ because $K_l<2^{\gamma_l}$), those with $l>i$ do not ($k_j=K_i<K_l$),
+and no window gives $-1$ (a $-1$ window needs a zero bit $j>\beta_1$ of $M$ with ones below; there either $k_j=K_{l(j)}>A_j$ gives no $-1$, or $k_j=K_i\le\lfloor(K_{l(j)}-1)/2\rfloor\le A'_j$ because $K_{l(j)}\ge K_i+2^{\beta_{i+1}}>2K_i$; windows $j\le\beta_1$ have $k_j=0$). Thus $-h(K_i)=i$; note $K_t=M-2^\alpha\le(M-1)/2$ lies in the range.
+\end{proof}
+
+\section{Main theorem}
+\begin{theorem}[digits of $n$ and $2$-adic blocks]\label{thm:E}
+Let $n\ge3$, $\sigma\in\{+,-\}$, and let $2^b$ be a binary digit of $n$ below the leading one ($b\ge0$). Then $R_\sigma$ has a factor of degree $2^b$, irreducible over $\Q_2$,
+all of whose roots satisfy $\vtwo(x-x_\sigma)=1-2^{-b}$; the remaining $D-(n-2^A)$ roots ($2^A$ the leading digit) satisfy $\vtwo(x-x_\sigma)\ge1$. For even $n$ and $b\ge1$ the same roots satisfy
+$\vtwo(x)=1-2^{-b}$, so for $F_\sigma=R_\sigma/x^{\varepsilon}$ the Newton polygon (at $x=0$) has a side of length exactly $2^b$ and slope with denominator $2^b$.
+For odd $n$ the statement holds at the centre $x_\sigma$ (for $b=0$ it gives a linear factor over $\Q_2$) and is not transferred to the centre $0$.
+\end{theorem}
+\begin{proof}
+Substitute $x=x_\sigma+2z$; every node satisfies $x-\text{node}_i=2z+4i$, so $R_\sigma(x_\sigma+2z)=2^DG_\sigma(z)$, $G_\sigma(z)=\sum_r\lambda_r\prod_{i>r}(z+2i)$, $\lambda_r=\lambda'_r/2^r$ with $\lambda'_r$ the coefficients of Proposition~\ref{prop:form}.
+By Legendre and Kummer, $\vtwo(\lambda_r)=g_n(r)$ for $\sigma=+$ and $f_n(r)$ for $\sigma=-$.
+Let $a_k$ be the coefficient of $z^{D-k}$ in $G_\sigma$: $a_k=\lambda_k+\sum_{r<k}\lambda_r\,e_{k-r}(2(r+1),\dots,2D)$ with $\vtwo(e_q)\ge q$. Let $N$ be the polygonal line through the points $(K_i,-i)$ (for $M=n$), continued horizontally after $K_t$;
+it is non-increasing and convex since the $\beta_i$ increase. By Lemma~\ref{lem:digits}, $\vtwo(\lambda_k)\ge N(k)$ with equality at every $K_i$. Because $N$ does not increase, $\vtwo(\lambda_re_{k-r})\ge N(r)+(k-r)>N(k)$ for $r<k$; hence $\vtwo(a_k)\ge N(k)$ with equality at $K_i$.
+So the descending part of the Newton polygon of $G_\sigma$ is exactly $N$: for each digit $2^{\beta_i}$ a side of length $2^{\beta_i}$ and drop $1$, i.e.\ slope $1/2^{\beta_i}$ in lowest terms, roots with $\vtwo(z)=-2^{-\beta_i}$. All other roots have $\vtwo(z)\ge0$ because the polygon has no further descending sides.
+The roots on a side whose slope has denominator equal to the length have ramification index $\ge2^b$ and there are exactly $2^b$ of them, so they form one irreducible factor over $\Q_2$ (Dumas). Translating back, $\vtwo(x-x_\sigma)=1+\vtwo(z)=1-2^{-b}$. For even $n$ the values $1-2^{-b}$ are pairwise distinct, $x_\sigma$ is even, and removing the root $x=0$ (at most simple) gives the statement for $F_\sigma$. For odd $n$, $x_\sigma$ is odd, so roots of digits $b\ge1$ and all roots outside the digits have $\vtwo(x)=0$, the root of the digit $b=0$ is the only one with $\vtwo(x)\ge1$, and none has $0<\vtwo(x)<1$.
+\end{proof}
+
+\begin{corollary}
+(a) For $n=2^A+2^B$, both sectors have a block of degree $2^B$. (b) If $3\cdot2^{A-1}\le n<2^{A+1}$ the digit $2^{A-1}$ gives a $\Q_2$-irreducible factor of degree $2^{A-1}>\deg F_\sigma/2$; hence $F_\sigma$ has at most one $\Q$-irreducible factor of that size, and irreducibility over $\Q$ reduces to excluding a rational factor of degree at most $\deg F_\sigma-2^{A-1}$.
+\end{corollary}
+
+\section{What is not claimed, and checks}
+\begin{itemize}
+\item For $n=2^K$ the theorem is empty (no digit below the leading one); that case remains outside this paper's scope.
+\item The $2$-adic blocks do not cover the whole polynomial (a remainder of degree $D-(n-2^A)$ is not described), so $2$-adic information alone does not give irreducibility over $\Q$.
+\item \emph{Computation (not part of the proof).} Irreducibility of $R_\pm$ over $\Q$ was certified by mod-$p$ degree-pattern intersection (the sets of subset sums of factor degrees for several primes $p$ intersect trivially) for all $5\le n\le650$, and for $n=2^K\le4096$ by the previous version of this work together with such certificates.
+\item \emph{Checks.} Proposition~\ref{prop:form} was compared with the secular definition for $3\le n\le160$ (all), with samples up to $341$; Lemma~\ref{lem:digits} was checked for all $2\le M\le2000$ (both functions);
+the Newton polygons of Theorem~\ref{thm:E} were recomputed from exact coefficients for all $3\le n\le650$ in both sectors by an independent code (no failures).
+\end{itemize}
+\paragraph{Review status.} The proof was examined in two review rounds and an end-of-section round by independent reviewers (automated agents); one misstatement (for odd $n$, $b=0$) was found and corrected. It has not been peer reviewed by humans.
+\end{document}
