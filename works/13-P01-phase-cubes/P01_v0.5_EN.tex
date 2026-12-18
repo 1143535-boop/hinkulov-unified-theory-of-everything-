@@ -1,0 +1,212 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Finite phase cubes under signed cyclic transport},pdfauthor={Pavlo Hinkulov}}
+\usepackage{booktabs}
+
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\renewcommand{\qedsymbol}{QED.}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+
+\title{Finite phase cubes under signed cyclic transport: sharp matching,\\ edge-cover and linear-intertwining obstructions}
+\author{Pavlo Hinkulov}
+\date{18 December 2026 \quad|\quad v0.5, preprint}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the subgroup of $(\Z/8\Z)^n$ consisting of vectors of common parity, equipped with signed cyclic transport. The local phase graph is a pair of hypercubes $Q_{2n}$; a chosen matching produces $Q_{2n+1}$, although it is not transport-equivariant. For $n$ a positive power of two, we determine the maximum size of an equivariant partial crossing, the minimum number of transport-invariant edges covering both parity sheets from a specified orbit of phase offsets, and the maximum rank of a real equivariant linear map between the formal permutation modules. These three quantities are respectively $4^n-2^n$, $4^n-2^n+2nN(n)$, and $4^n-2^{n-1}$, where $N(n)$ counts binary necklaces. We provide elementary sharpness proofs via orbit matching and an explicit sparse binary matrix for the linear bound. Independent exact checking scripts, included with this paper, check the attainment of these values at $n=1,2,4,8$ (the lower bounds rest on the proofs; brute force confirms them for $n\le2$). We additionally prove that the local-support rank criterion holds for every power of two, using an injective charging argument, and give a full-support stochastic existence refinement. The methods (orbit matching, Hall's theorem, Burnside counting, eigenspace decomposition, matrix scaling) are standard; the contribution is the exact formulas for this specific carrier and the attainment of the local-support bound for all powers of two. The results concern a finite algebraic model, not physical dimensions or dynamics.
+\end{abstract}
+
+\noindent\textbf{Keywords:} signed cyclic shift; equivariant matching; edge cover; hypercube; permutation module; binary necklaces.
+
+\section{Definitions and scope}
+All phase arithmetic is modulo 8. Write $u=(1,\dots,1)$, $e_j$ for coordinate unit vectors, and
+\[
+X_n=\{a\in(\Z/8\Z)^n : a_j\equiv a_0 \pmod 2\},\qquad E=\{a\in X_n: a_0\equiv 0\},\qquad O=u+E.
+\]
+A label represents plane phases in multiples of $\pi/4$. The sheets have equal size $S=4^n$. Define
+\[
+T(a_0,\dots,a_{n-1})=(a_1,\dots,a_{n-1},-a_0).
+\]
+Then $T^n=-I$ and $T^{2n}=I$ on labels, with exact order $2n$ since $u$ has that orbit length. Define the allowed cross-edge graph $C$ on $E\sqcup O$ by edges $\{x,x+T^ju\}$ for $x\in E$, $0\le j<2n$. These are distinct offsets; transport sends the edge for $(x,j)$ to that for $(Tx,j+1)$, with the index read modulo $2n$. An invariant partial crossing means a set of pairwise vertex-disjoint edges stable under $T$. An invariant edge cover is a set of edges stable under $T$ touching every vertex; degree one is not required. Edges here are undirected and counted once, with even endpoint distinguished for notation.
+
+For linear questions, $\R^E$ and $\R^O$ are formal spaces with basis vectors indexed by the sheets; the actions $T_E$, $T_O$ permute these basis vectors. An intertwiner satisfies $LT_E=T_OL$. No edge-support condition is imposed on the intertwiner unless explicitly stated. These modules, of dimension $4^n$, must not be confused with the $2n$-dimensional real space of plane amplitudes. We will assume $n=2^r$, $r\ge 0$, in Sections 3--6.
+
+\section{Group and graph structure (any \texorpdfstring{$n\ge 1$}{n >= 1})}
+\begin{prop}
+The group $X_n$ is isomorphic to $C_8\times C_4^{\,n-1}$, and the exact sequence $0\to E\to X_n\to C_2\to 0$ is nonsplit. The local edges $a\leftrightarrow a\pm 2e_j$ form one $Q_{2n}$ on each sheet. Adding just the edges $\{x,x+u\}$ for $x\in E$ produces $Q_{2n+1}$, but this cross matching is not $T$-invariant.
+\end{prop}
+\begin{proof}
+Every label is uniquely $2c+\epsilon u$ with $c\in(\Z/4)^n$ and $\epsilon\in\{0,1\}$. The group addition in these coordinates uses a carry: $(c,\epsilon)+(d,\eta)=(c+d+\epsilon\eta u,\epsilon\oplus\eta)$. Alternatively, $a\mapsto (a_0,(a_j-a_0)/2 \bmod 4)_{j=1}^{n-1}$ gives the stated group isomorphism: the division is well defined modulo 4 on even residues modulo 8, and the inverse reconstructs every coordinate. Every odd element has order 8, so no odd element of order 2 can be the image of a splitting of $C_2$. Each local coordinate $c_j$ has the cycle $0,1,2,3$ with Gray labels $00,01,11,10$. Concatenating the labels identifies local moves with single-bit changes in $2n$ bits. The chosen matching keeps the $c$ coordinates and flips $\epsilon$, giving exactly the Cartesian product with $Q_1$. Transport takes its edge $\{0,u\}$ to $\{0,Tu\}$, which differs because the last coordinate of $Tu$ is $-1$. Thus it is not invariant.
+\end{proof}
+The full graph $C$ plus local moves has degree $4n$, not $2n+1$; it is not identified with a hypercube. The hypercube is a selected subgraph. Group addition is not bitwise XOR in the Gray chart. This distinction is essential.
+
+\section{Orbit census}
+\begin{lem}
+For $n=2^r$, every odd label has orbit length $2n$. In the even sheet, precisely the $2^n$ labels in $B=\{0,4\}^n$ have smaller orbit length. On $B$, transport is ordinary cyclic rotation. Thus, writing
+\[
+M=\frac{S}{2n},\qquad F=\frac{S-2^n}{2n},\qquad b=M-F=\frac{2^n}{2n},
+\]
+there are $M$ odd orbits and $F+N(n)$ even orbits, with $F$ of length $2n$, and
+\[
+N(n)=\frac1n\sum_{k=0}^{n-1}2^{\gcd(n,k)}.
+\]
+\end{lem}
+\begin{proof}
+Each period divides $2n$; since $2n$ is a power of two, a proper period divides $n$. Therefore smaller period is equivalent to being fixed by $T^n=-I$. Coordinatewise this means $a_j\in\{0,4\}$, impossible for odd labels. On $B$, negation changes no coordinate and the signed shift is an ordinary shift. Rotation by $k$ fixes precisely $2^{\gcd(n,k)}$ binary words, with $\gcd(n,0)=n$. Burnside's orbit-counting lemma [2] gives the formula.
+\end{proof}
+For $n\ge2$, the number of binary orbits of length exactly $n$ is $L=(2^n-2^{n/2})/n$: every proper period divides $n/2$, and the words fixed by rotation through $n/2$ number $2^{n/2}$. In particular $L\ge b$. For $n=1$, both binary words give length-one orbits, so $L=2\ge b=1$.
+
+\section{Sharp invariant matching and covering}
+\begin{thm}
+A largest $T$-invariant partial crossing in $C$ has $S-2^n$ edges. A smallest $T$-invariant edge cover has $S-2^n+2nN(n)$ edges. Its overhead above the unrestricted perfect matching is $2nN(n)-2^n$.
+\end{thm}
+\begin{proof}[Proof (matching)]
+In a $T$-invariant matching, the map to a partner is an equivariant bijection of matched even and odd vertices, so it preserves orbit length. Thus no $B$ vertex can be matched and the stated bound follows. For attainability, form the finite bipartite graph of even and odd orbits, adjacent if there is at least one allowed cross edge between them. For any collection of $k$ free even orbits, adding $u$ to their $2nk$ distinct labels gives $2nk$ distinct odd neighbors, each odd orbit containing $2n$ points. At least $k$ odd orbits are neighbors. Hall's marriage theorem [3] therefore gives a matching of all free even orbits into odd orbits. Choose a witness edge for each matched orbit pair and lift it by all powers of $T$. Both endpoints have length $2n$, hence the lift is a perfect matching of those two orbits; different orbit pairs are disjoint. Total size $2nF=S-2^n$.
+\end{proof}
+\begin{proof}[Proof (cover)]
+Every edge orbit has size exactly $2n$ because the odd endpoint has full orbit length and the two parity classes cannot be exchanged by $T$. Every edge orbit touches only one even vertex orbit. Covering the even side therefore requires at least $F+N(n)$ edge orbits. For attainability take any $k$ odd orbits; subtracting $u$ from their $2nk$ distinct labels gives distinct even neighbors. Each even orbit contains at most $2n$ points, so at least $k$ even orbits are adjacent. Hall now gives a matching saturating the odd orbit side, using distinct even orbits. (Necessarily $M\le F+N(n)$, that is $N(n)\ge b=2^{n-1}/n$; directly, the $k=0$ term of the necklace sum alone gives $N(n)\ge 2^n/n\ge 2^{n-1}/n$.) Attach every still uncovered even orbit to any neighboring odd orbit (the edge $x\mapsto x+u$ ensures such a neighbor). There are exactly $F+N(n)$ selected quotient edges. Lift each witness to its entire orbit. The result covers both sheets; distinct quotient edges yield disjoint edge orbits. Its size is $2n(F+N(n))$.
+\end{proof}
+In particular no everywhere-defined equivariant parity-reversing involution exists on $X_n$, even if the allowed-edge constraint is dropped, because $0\in E$ is fixed by $T$ and no odd point is. The maximum partial bijection is attained within the specified offset family.
+
+\section{Sharp rank and explicit nonnegative witnesses}
+\begin{thm}
+For real intertwiners $L:\R^E\to\R^O$, the maximum rank is $S-2^{n-1}$. A maximizing matrix exists with entries in $\{0,1\}$, exactly one nonzero entry in each row, and at most two nonzero entries per column. A doubly stochastic maximizing matrix also exists (without a prescribed edge support).
+\end{thm}
+\begin{proof}[Proof (upper bound)]
+The permutation $T^n$ is an involution. On $E$ it fixes $2^n$ basis labels and pairs all others; on $O$ it pairs all labels. A fixed basis label contributes one positive eigenvector and each transposed pair contributes one positive and one negative eigenvector. The dimensions are therefore
+\[
+\dim E_+=(S+2^n)/2,\qquad \dim E_-=(S-2^n)/2,\qquad \dim O_+=\dim O_-=S/2.
+\]
+Any intertwiner for $T$ also intertwines $T^n$, so must preserve these sign subspaces. Its rank is at most $\min(\dim E_+,\dim O_+)+\min(\dim E_-,\dim O_-)=S-2^{n-1}$.
+\end{proof}
+\begin{proof}[Proof (attainment)]
+Use the free-orbit matching of Theorem 3. For each matched even label $x$, set $Le_x=e_y$, with $y$ its odd partner. These columns are equivariant and independent. There remain $b$ unused odd orbits, each of size $2n$. Choose $b$ distinct length-$n$ binary orbits, possible by Lemma 2 and its subsequent count. For each chosen orbit with representative $x$, pair it with an unused odd orbit represented by $y$, and set
+\[
+Le_{T^kx}=e_{T^ky}+e_{T^{k+n}y},\qquad 0\le k<n.
+\]
+This assignment is consistent with transport at the wraparound $k=n-1$. All other even basis vectors map to zero; the unused set is a union of orbits. The nonzero columns have disjoint supports, hence are linearly independent. Their number is $S-2^n+nb=S-2^{n-1}$, proving sharpness. Every odd row has exactly one nonzero entry by the construction.
+\end{proof}
+\noindent\textbf{Doubly stochastic refinement.} On the free-orbit matched block keep the permutation matrix. In the residual block $B\to O_{\mathrm{unused}}$, both sides have $D=2^n$ labels. Divide each two-entry column of the preceding witness by two. Exactly $D/2$ columns now sum to one and each row sums to one-half. Fill each of the $D/2$ zero columns with the constant vector $1/D$ on this block. Each column and row now sums to one. The new columns lie in the span of the scaled two-entry columns (their sum is $1/2$), so rank is unchanged. The constant columns are assigned to a union of transport orbits, so equivariance holds. This is a linear algebra construction, not a local stochastic process on $C$. The unrestricted construction alone does not establish local support; Section 5.1 and Theorem 7 supply the criterion and its universal attainment proof.
+
+\smallskip\noindent\textbf{Remark (complex characters).} The same value follows from characters of the cyclic group $\langle T\rangle\cong C_{2n}$. Over $\mathbb{C}$, $T$ is diagonalizable with eigenvalues $\lambda$, $\lambda^{2n}=1$, and the maximal rank of an intertwiner is $\sum_\lambda\min(m_E(\lambda),m_O(\lambda))$, where $m$ denotes eigenvalue multiplicity. An orbit of length $d$ contributes multiplicity one to each $\lambda$ with $\lambda^d=1$. The odd module consists of $M$ regular orbits, so $m_O(\lambda)=M$ for all $\lambda$. If $\lambda^n=-1$ ($n$ values), only the $F$ free even orbits contribute, and $m_E(\lambda)=F$. If $\lambda^n=1$ ($n$ values), the binary orbits of length exactly $n$ also contribute, so $m_E(\lambda)\ge F+L\ge F+b=M$. Hence the maximal rank is $nF+nM=S-2^{n-1}$. The explicit witness above avoids any need for this calculation.
+
+\subsection{Rank under the allowed cross-edge support}
+Write $H_n$ for the quotient bipartite graph of even and odd transport orbits, with an edge whenever the corresponding orbit pair contains an allowed edge of $C$. Let $H_n^*$ be the induced bipartite subgraph retaining all odd orbits and only even orbits of length $2n$ or $n$. Throughout this section $n$ is a power of two, including 1.
+\begin{thm}[local attainment criterion]
+The following are equivalent:
+\begin{enumerate}
+\item An intertwiner supported on $C$ attains rank $S-2^{n-1}$.
+\item $H_n^*$ has a matching saturating all odd orbits.
+\item There is a binary intertwiner supported on $C$ with exactly one nonzero entry per odd row, and with $S-2^n$ singleton columns and $2^{n-1}$ two-entry columns having pairwise disjoint supports (all remaining columns zero).
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(1 implies 2.) Complexify the formal permutation modules. The upper bound from Theorem 4 is the sum of the maximal possible ranks on the positive and negative eigenspaces of $T^n$. Equality implies surjectivity on the positive eigenspace of the odd module. Since $T$ is diagonalizable over $\mathbb{C}$ and the map intertwines it, the block at a primitive $n$-th root $\lambda$ must be surjective onto the odd $\lambda$-eigenspace. The latter has dimension $M=S/(2n)$. A cycle of length $d$ contributes one dimension to this block iff $\lambda^d=1$, that is iff $n$ divides $d$. Thus the eligible even columns are exactly the even orbits of lengths $n$, $2n$ (also for $n=1$). The block has zeros whenever the orbit pair is not an edge of $H_n^*$; this follows by expanding the orbit eigenvectors in label basis and using the support restriction. A nonzero $M$ by $M$ minor has a nonzero determinant term, giving the required matching.
+
+(2 implies 3.) The free-even matching from Theorem 3 covers all $F$ length-$2n$ even orbits. Regard it as a matching in $H_n^*$. Repeated augmenting paths increase its size to $M$, because (2) ensures a matching of this size. Augmenting preserves the already matched even vertices. Hence $b=M-F$ distinct length-$n$ orbits are also matched. Lift a witness edge for each matched orbit pair by $T^k$, $0\le k<2n$. A matched length-$2n$ even orbit has one distinct odd neighbor per even label, while a matched length-$n$ orbit has two per label, since its odd partner orbit is free. Different matched orbit pairs have disjoint supports. Every odd row has exactly one entry. The count of nonzero columns is $2nF+nb=S-2^{n-1}$. These are independent by disjoint supports.
+
+(3 implies 1.) Immediate from this independence and covariance of the lifted construction (or the stated intertwiner property).
+\end{proof}
+\begin{cor}[positive allowed-edge support and stochastic normalization]
+Whenever the equivalent conditions of Theorem 5 hold, a maximizing intertwiner exists that is strictly positive on every allowed cross edge and zero elsewhere. A doubly stochastic maximizing intertwiner with the same support also exists.
+\end{cor}
+\begin{proof}
+Let $B$ be the binary witness and $C$ the zero-one adjacency matrix of all allowed cross edges (rows odd, columns even). Both intertwine $T$. Every row and column of $C$ contains exactly $2n$ ones because each offset is a bijection. Set $A=2nB+C$. Select one row per nonzero column of $B$ and keep just those columns. After matching their order, the resulting square minor of $A$ has diagonal entries $2n+1$ and off-diagonal row sums at most $2n-1$, because $B$ has exactly one entry per row. Strict diagonal dominance implies invertibility. Thus $A$ attains the upper rank bound; its support is precisely $C$. Every allowed edge belongs to a permutation diagonal (the fixed offset defining that edge), hence $A$ has total support. Sinkhorn--Knopp [5] gives positive diagonal scalings to a doubly stochastic matrix, unique as a scaled matrix. Conjugating this scaled matrix by the respective odd and even transport permutations yields another doubly stochastic scaling of the same $A$. Uniqueness gives equivariance, while invertible diagonal scalings preserve rank and support. This last assertion is an existence proof, not a numerically computed scaling.
+\end{proof}
+\noindent\textbf{Finite certificates (author's original verifier, not included).} The author's original verifier constructed matchings and lifted them for $n=1,2,4,8$. Each edge was checked against the actual signed-shift offset family; every row, column and transport relation of the sparse certificate was checked. No numerical rank threshold was used. At $n=8$ there are 4,080 free even orbits, 30 length-8 even orbits and 4,096 odd orbits. The matching uses all 4,080 free even orbits and 16 of the length-8 even orbits, yielding 65,280 singleton columns and 128 paired columns. The binary witness has 65,536 nonzero entries. The strictly positive integer witness has 1,048,576 nonzero entries, with weights 17 on the selected binary edges and 1 on every other allowed edge.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & \shortstack{sheet\\size} & \shortstack{local maximum\\rank} & \shortstack{uniform\\adjacency rank} & \shortstack{binary witness\\entries}\\
+\midrule
+1 & 4 & 3 & 3 & 4\\
+2 & 16 & 14 & 9 & 16\\
+4 & 256 & 248 & 173 & 256\\
+8 & 65,536 & 65,408 & 50,141 & 65,536\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The uniform adjacency control uses the base-4 charts $a=2c$, $b=2d+u$. Each allowed offset sends $d=c-m$ for a zero-one mask $m$ in the signed offset family. Thus $C$ is convolution on $(\Z/4)^n$; its eigenvalues, up to complex conjugation, are $\sum_m i^{\langle k,m\rangle}$ for $k\in(\Z/4)^n$. The original verifier counted nonzero eigenvalues exactly as Gaussian integers; the included script \texttt{eig.py} reproduces this count (Section 6). Uniform weights are not generally rank-maximizing.
+
+\smallskip\noindent\textbf{Scope.} Theorem 5 is a necessary and sufficient criterion for every power of two; Theorem 7 below proves its satisfaction throughout that range. The finite certificates of the original verifier covered $n=1,2,4,8$; the included scripts re-check $n=1,2,4,8$ as described in Section 6. Also, the sparse binary witness leaves zero columns: it is not an everywhere-defined reversible crossing or an invariant edge cover. The positive stochastic witness is linear and not a deterministic bijection. The local support refers to the allowed cross graph $C$.
+
+\subsection{Universal attainment on the allowed cross graph}
+\begin{thm}
+For every $n=2^r$, $r\ge0$, the graph $H_n^*$ satisfies Hall's condition on the odd side. Consequently the local-support maximum rank equals $4^n-2^{n-1}$, and the binary, strictly positive, and doubly stochastic witnesses of Theorem 5 and Corollary 6 exist for every such $n$.
+\end{thm}
+\begin{proof}
+Use the base-four charts $x=2c$ and $y=2d+u$ with $c,d\in(\Z/4)^n$. Let $\mathcal{Y}$ be an arbitrary collection of odd transport orbits, and let $Z$ be their union in the odd chart. Let $X$ be the set of all even neighbors in the even chart. In these charts the allowed offsets give $X=\bigcup_{m\in\mathcal{M}}(Z+m)$, where $\mathcal{M}$ consists of the zero-one masks of the signed offset family. In particular $0$ and $e_0$ belong to $\mathcal{M}$ (the latter corresponds to a negative sign on the first coordinate alone). Thus $Z\subseteq X$ and $Z+e_0\subseteq X$. The set $X$ is a union of even transport orbits because $\mathcal{Y}$ is invariant and the edge family is invariant.
+
+Write $B_{<n}$ for the binary even labels in the chart $\{0,2\}^n$ whose period is less than $n$, and $B_n$ for those of exact period $n$. Let $b\in B_{<n}\cap X$. For $n\ge2$, a proper period divides $n/2$, so the two halves of $b$ agree. Adding $2e_0$ modulo 4 flips just one binary digit; the halves then differ. Its period therefore equals $n$. Define a charge of $b$ to the disjoint union $(X\setminus Z)\sqcup(B_n\cap X)$ as follows:
+\begin{enumerate}
+\item If $b\notin Z$, charge the first summand at $b$.
+\item If $b\in Z$ but $b+e_0\notin Z$, charge the first summand at $b+e_0$. This label is in $X\setminus Z$, and is nonbinary.
+\item Otherwise $b+e_0\in Z$, so $b+2e_0\in X$. Charge the second summand at $b+2e_0$, which has exact period $n$ as proved above.
+\end{enumerate}
+Each translation is injective within its case. Cases 1 and 2 have disjoint images because the first is binary and the second nonbinary; case 3 is in a separate summand, even if its label happens to lie in $X\setminus Z$. Consequently
+\[
+|B_{<n}\cap X|\le |X|-|Z|+|B_n\cap X|.
+\]
+For $n=1$, $B_{<n}$ is empty, so this inequality holds directly. By Lemma 2, the eligible even orbits in $X$ have length $2n$ or $n$, and precisely the labels in $B_n$ have length $n$. Hence
+\[
+2n\,|N_{H_n^*}(\mathcal{Y})|=|X|-|B_{<n}\cap X|+|B_n\cap X|\ge|Z|=2n\,|\mathcal{Y}|.
+\]
+Hall's theorem now gives a matching saturating the odd orbit side. Theorem 5 yields a binary maximizing intertwiner supported on the original allowed edges. Corollary 6 supplies the positive and doubly stochastic refinements.
+\end{proof}
+This argument uses two offsets already in the allowed family, not a new local operation. It proves existence and the exact optimal rank without enumeration; it does not give a polynomial-time-in-$n$ algorithm for listing the exponentially large matrix. The support-positive integer witness is $2nB+C$, with weights $2n+1$ on selected edges and 1 on the other allowed edges. The support-positive doubly stochastic witness is an existence result via scaling, not an explicit list of normalized weights. The previous restriction to finite certificates at $n=1,2,4,8$ is superseded by this proof, while those finite certificates remain valid.
+
+\smallskip\noindent\textbf{Regression checks (original verifier, not included).} The author's original regression checks independently checked the charging map and Hall inequality on all odd-orbit subsets at $n=1,2$ and deterministic selected subsets at $n=4,8$ (4, 16, 114, and 10 subsets, respectively). They exhaustively checked the binary flip map on short binary words for $n=2,4,8,16,32$ (2, 4, 16, 256, and 65,536 words). This is not full enumeration of the phase carrier for $n=16,32$. No new assumption is made outside powers of two.
+
+\section{Example and reproducibility}
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$n$ & \shortstack{sheet\\size} & \shortstack{exceptional\\labels} & \shortstack{binary\\necklaces} & \shortstack{maximum\\matching} & \shortstack{minimum\\edge cover} & \shortstack{maximum\\rank}\\
+\midrule
+1 & 4 & 2 & 2 & 2 & 6 & 3\\
+2 & 16 & 4 & 3 & 12 & 24 & 14\\
+4 & 256 & 16 & 6 & 240 & 288 & 248\\
+8 & 65,536 & 256 & 36 & 65,280 & 65,856 & 65,408\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $n=8$, the full label set has 131,072 vertices; the even orbit census is 2 fixed points, 1 orbit of length 2, 3 of length 4, 30 of length 8, and 4,080 of length 16. The odd sheet has 4,096 length-16 orbits. There are exactly 320 extra cross edges above a perfect matching, 256 unmatched vertices per sheet for maximal invariant matching, and rank defect 128. These quantities describe different optimization problems. For $n=3$ the odd labels $(t,-t,t)$, $t$ odd, have period 2 (four states) and the remaining sixty have period 6, invalidating the free-odd-orbit argument outside the stated power-of-two scope. The proofs, not finite enumeration, establish the general unrestricted and local-support results.
+
+\smallskip\noindent\textbf{Included checking scripts.} The author's original verifier scripts are not included. Reproducibility is instead provided by three independent, self-contained checking scripts (Python 3, standard library only; MIT license), distributed in \texttt{P01\_code.zip} together with their recorded output \texttt{results.txt}. Code and data: Zenodo, doi:\href{https://doi.org/10.5281/zenodo.25398991}{10.5281/zenodo.25398991}.
+\begin{itemize}
+\item \texttt{chk.py n \dots} enumerates $X_n$, $T$ and the offset family $\{T^ju\}$ from scratch and builds the quotient graph $H_n$ of transport orbits. It computes (a) the maximum invariant matching as $2n$ times a maximum matching (by augmenting paths) of free even orbits into odd orbits, compared with $4^n-2^n$; (b) checks that the odd side of $H_n$ can be saturated (Hall condition used in the cover proof) and reports the resulting cover size $2n\cdot\#\{\text{even orbits}\}$, compared with $4^n-2^n+2nN(n)$; (c) checks by augmenting paths that $H_n^*$ has a matching saturating all odd orbits (condition 2 of Theorem 5). For $n\le2$ it additionally enumerates all $T$-invariant sets of edge orbits and returns the true maximum matching and minimum cover by brute force. For $n\le4$ it computes, modulo the prime $p=1000003$, the rank of a random equivariant intertwiner, both unrestricted and supported on $C$, and compares with $4^n-2^{n-1}$. A rank modulo $p$ of an integer matrix is a lower bound for its rational rank, so agreement with the upper bound of Theorem 4 certifies the maximum exactly.
+\item \texttt{adj.py n \dots} computes, modulo $p=1000003$, the rank of the uniform adjacency matrix of $C$ for $n=1,2,4$ (a lower bound for its rational rank).
+\item \texttt{eig.py n \dots} computes the exact rational rank of the uniform adjacency matrix of $C$ as the number of $k\in(\Z/4)^n$ with nonzero eigenvalue $\sum_m i^{\langle k,m\rangle}$, evaluated exactly in Gaussian integers; \texttt{python3 eig.py 1 2 4 8} returns 3, 9, 173, 50,141 in about one second.
+\end{itemize}
+Running \texttt{python3 chk.py 1 2 4 8} and \texttt{python3 adj.py 1 2 4} reproduces all three formulas at $n=1,2,4,8$ (the rank at $n=8$ through Theorem 5 and the $H_8^*$ check), the brute-force values at $n=1,2$, and the uniform adjacency ranks 3, 9, 173 of the table in Section 5.1; each run takes under 20 seconds on a laptop. For $n=4,8$ the scripts check attainment; the matching and cover lower bounds rest on the proof of Theorem 3 and are confirmed by brute force only for $n\le2$. The uniform adjacency rank 50,141 at $n=8$ is reproduced by \texttt{eig.py}; the regression counts above are not re-derived by the included scripts.
+
+\section{Relationship to established mathematics and limitations}
+Gray labelling and Cartesian products of graphs are standard [1, 6]; Burnside orbit counting [2], Hall matching [3], and equivariant linear maps are standard tools. Signed (negacyclic) shifts are established in coding theory; recent work on covering sequences [4] also discusses negacyclic codes and orbit periods. Its covering-radius problem over finite fields is not the invariant bipartite edge-cover problem defined here. The present paper gives explicit sharp formulas for a specified common-parity carrier over $\Z/8$, not a claim to have discovered these general tools. A targeted search (including invariant matchings, cyclic orbit graphs, signed shifts and stochastic scaling) has not established priority or exhaustive absence of equivalent results. In particular a literature specialist should check negacyclic orbit graphs, invariant graph coverings and permutation-module intertwiners before any novelty assertion.
+
+\smallskip\noindent\textbf{Related work.} Passing from invariant matchings to matchings of a quotient graph is established: Fricke [7] studies a group acting freely on a bipartite graph and shows, for amenable groups, that a perfect matching implies an invariant one. In the present setting the action is free on the odd sheet but not on the even sheet, which has the non-free binary orbits; this is what produces the deficit $2^n$ and the cover overhead. Equivariant linear maps of bounded rank under permutation groups, including cyclic groups, are studied by Kohn, Sattelberger and Shahverdi [8]. We make no priority claim for these tools. The specific contribution here is the explicit formulas for this carrier and the attainment of the local-support rank bound for all powers of two (Theorem 7).
+
+\smallskip The model is a finite algebraic construction with a specified graph. The number 128 here is a formal linear rank defect and 320 is an edge-count overhead; neither has a physical interpretation. The paper does not introduce a new fundamental arithmetic operation. Physical counterflow, circulation and localization hypotheses are outside its scope.
+
+\section*{References}
+\begin{enumerate}
+\item[{[1]}] R. Hammack, W. Imrich, S. Klav\v{z}ar, \emph{Handbook of Product Graphs}, 2nd ed., CRC Press, Boca Raton, 2011, ISBN 978-1-4398-1304-1. (Cartesian products, hypercubes.)
+\item[{[2]}] J. J. Rotman, \emph{An Introduction to the Theory of Groups}, 4th ed., Graduate Texts in Mathematics 148, Springer, New York, 1995, \url{https://doi.org/10.1007/978-1-4612-4176-8}. (Burnside's orbit-counting lemma.)
+\item[{[3]}] P. Hall, ``On Representatives of Subsets,'' Journal of the London Mathematical Society s1-10(1), 26--30 (1935), \url{https://doi.org/10.1112/jlms/s1-10.37.26}.
+\item[{[4]}] T. Etzion, ``Covering Sequences and Covering-Sequences Codes,'' arXiv:2607.14840, 16 July 2026, \url{https://arxiv.org/abs/2607.14840}. (Related terminology and problem context; not used in proofs.)
+\item[{[5]}] R. Sinkhorn and P. Knopp, ``Concerning nonnegative matrices and doubly stochastic matrices,'' Pacific Journal of Mathematics 21(2), 343--348 (1967), \url{https://doi.org/10.2140/pjm.1967.21.343}. Used for Corollary 6; the matrix scaling theorem is established prior art.
+\item[{[6]}] D. E. Knuth, \emph{The Art of Computer Programming, Vol.~4A: Combinatorial Algorithms, Part 1}, Addison-Wesley, 2011, ISBN 978-0-201-03804-0. (Gray codes.)
+\item[{[7]}] J. Fricke, ``Symmetric Graphs have symmetric Matchings,'' arXiv:1607.07426 (2016), \url{https://arxiv.org/abs/1607.07426}.
+\item[{[8]}] K. Kohn, A.-L. Sattelberger, V. Shahverdi, ``Geometry of Linear Neural Networks: Equivariance and Invariance under Permutation Groups,'' SIAM Journal on Matrix Analysis and Applications 46(2), 1378--1415 (2025), \url{https://doi.org/10.1137/24M166053X}.
+\end{enumerate}
+\end{document}

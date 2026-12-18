@@ -19,6 +19,7 @@ Site: https://hinkulov.com
 | Robust binary-weighted codes: the exact ratio 2/(1−ε) and uniqueness of geometric weights | [10.5281/zenodo.25395069](https://doi.org/10.5281/zenodo.25395069) |
 | Restricted readout: non-identifiability of internal states from restricted data | [10.5281/zenodo.25395071](https://doi.org/10.5281/zenodo.25395071) |
 | Outcome selection on an internal holonomy fibre (hypothesis): an open internal dimension, Born equilibrium, falsifiable signatures | [10.5281/zenodo.25395856](https://doi.org/10.5281/zenodo.25395856) |
+| Finite phase cubes under signed cyclic transport: sharp matching, edge-cover and linear-intertwining obstructions (P01) | [10.5281/zenodo.25398991](https://doi.org/10.5281/zenodo.25398991) |
 
 ## Status and honesty note
 The repository name reflects the author's long-term research programme, not a claim. **These works contain no proof of a "theory of everything" and make no such claim.**
