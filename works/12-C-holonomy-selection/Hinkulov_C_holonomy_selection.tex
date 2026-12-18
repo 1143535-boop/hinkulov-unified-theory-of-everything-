@@ -1,0 +1,191 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\ket}[1]{|#1\rangle}
+\title{Outcome Selection on an Internal Holonomy Fibre:\\ Born Equilibrium, an Orientation-Flip Law for Pairs,\\ and Falsifiable Relaxation Signatures}
+\author{Pavlo Hinkulov\\ \small Independent researcher}
+\date{18 December 2026 \quad (version 1.2, revised after independent review; v1.1: 13 December 2026; a hypothesis paper)}
+\hypersetup{pdftitle={Outcome Selection on an Internal Holonomy Fibre},pdfauthor={Pavlo Hinkulov}}
+\begin{document}\maketitle
+\begin{abstract}
+A standard topological observation, recorded in the companion note \cite{B}, shows that no deterministic continuous function of the quantum state selects a single outcome. Selection therefore needs a variable beyond the state, a stochastic or non-linear law, or no selection at all (as in Everett-type readings); the companion note leaves these options open. We build an explicit, fully checked model of the first kind on an existing structure: the internal path-history fibre $\mathbb{CP}^1\cong S^2$ (``VKP'' \cite{VKP}), whose Berry orientation is invisible to energy. A fibre point $\lambda$ decides the outcome by $\operatorname{sign}(\lambda\cdot a)$. A guidance law has three parts: free rotation with the Hamiltonian, re-equilibration after measurement, and a deterministic $\times3$ grain dynamics. With it, (i) the Born rule holds exactly in equilibrium; (ii) for entangled pairs the re-equilibration rule, with the partner point taken as $w=c\lambda_2$ (so that the Toner--Bacon bit $c$ is built into the choice of $w$), rewrites the Toner--Bacon protocol as an orientation-flip update that reproduces singlet correlations exactly (CHSH $=2\sqrt2$) without signalling, and sequential measurements stay Born-consistent; (iii) all equilibrium statistics are independent of the frame-dependent order of spacelike measurements, while individual runs require a preferred foliation; (iv) equilibrium is an attractor of the continuum $\times3$ grain map, with correlations of smooth non-equilibrium densities decaying as $3^{-n}$ (leading non-trivial eigenvalue $1/3$), whereas the author's finite grain map $3n\bmod200$ produces exact revivals every $20$ steps. All VKP inputs were re-derived independently and found correct. We show that the orientation flip cannot follow from any action on quantum states (no-signalling), so the new physics must sit in the fibre dynamics. We propose that the needed foliation is supplied by gravity in its chiral form (the self-dual split of 2-forms, which among 2-forms exists only in $3+1$ dimensions \cite{A}); conditionally on this proposal and on the existence of non-equilibrium ensembles, any non-equilibrium signal would be locked to the cosmological rest frame, with a sidereal modulation (a conjecture). As an interpretation only, the VKP fibre can be read as an open internal (``dark'') dimension invisible to energy, so that compactified extra dimensions are not required for outcome selection in this model; this does not show that they do not exist. The remaining open items reduce to one: the global grain clock, which is testable by scanning outcome frequencies against the number of geometric-phase loops. The mathematical cores (Kochen--Specker, Toner--Bacon, Degorre--Laplante--Roland, Valentini's signal-locality theorem) are credited; this is a hypothesis paper with explicit falsifiers, not a claimed solution of the measurement problem.
+\end{abstract}
+
+\section{Why a second ingredient is necessary}
+The companion note \cite{B} (v2.5) records, as a standard observation, that no deterministic continuous function of the quantum state can send every pure state to a definite outcome, because pure states form a connected set and outcomes are isolated points; in particular no quantum channel does this, however complete the record. The note claims nothing beyond this and explicitly leaves open stochastic rules, non-linear dynamics and Everett-type readings without selection. A selection mechanism must therefore depend on something beyond the quantum state, follow a non-linear or stochastic law \cite{Pearle76,Pearle89,BassiGhirardi}, or be absent (Everett). We test the first option with a variable that the VKP construction \cite{VKP} already provides.
+
+\section{The VKP fibre}
+For two internal modes, $\ket\psi=\cos\frac\theta2\ket1+e^{i\phi}\sin\frac\theta2\ket4$ ranges over $\mathbb{CP}^1\cong S^2$. A closed loop at fixed $\theta$ has Fubini--Study length $\pi\sin\theta$; reversing its orientation leaves length and static energy unchanged and reverses the Berry phase (at $\theta=\pi/3$: $\mp\pi/2$). The fibre thus carries orientation/history information invisible to energy. We use a point $\lambda\in S^2$ of this fibre, interpreted as the endpoint direction of the internal path history, as a variable not contained in $\ket\psi$ itself.
+
+\section{Outcome rule and Born equilibrium}
+For a measurement along the unit vector $a$, the outcome is
+\begin{equation}A(\lambda;a)=\operatorname{sign}(\lambda\cdot a)\in\{+1,-1\}.\end{equation}
+\begin{theorem}[Born equilibrium]\label{thm:born}
+If $\lambda$ is distributed with density $\rho_s(\lambda)=\frac1\pi(\lambda\cdot s)\,\Theta(\lambda\cdot s)$ on $S^2$, where $s$ is the Bloch vector of $\ket\psi$, then $\Pr[A=+1]=\frac12(1+s\cdot a)=|\langle a_+|\psi\rangle|^2$ for every $a$.
+\end{theorem}
+\begin{proof}
+This is the Kochen--Specker construction \cite{KS}. Integrating $\rho_s$ over the lune $\{\lambda\cdot s>0,\lambda\cdot a>0\}$ gives $\frac12(1+\cos\angle(s,a))$; it is verified here by quadrature and by Monte Carlo (checks V1--V2).
+\end{proof}
+\begin{proposition}[Definiteness and equivariance]
+Every run gives one definite value. Unitary evolution $U$ acts on the Bloch sphere as a rotation $R_U$; transporting $\lambda\mapsto R_U\lambda$ maps $\rho_s$ to $\rho_{R_Us}$, so the Born equilibrium is preserved for all times.
+\end{proposition}
+Thus the move from ``state'' to ``state plus holonomy variable'' evades the no-selection observation of \cite{B} exactly as it must: the outcome is a function of the pair $(s,\lambda)$ that is discontinuous in $\lambda$ and is not a function of the state alone, so the topological argument does not apply.
+
+\section{A testable prediction: non-equilibrium ensembles}
+If preparation does not produce $\rho_s$ (for example, if the internal path history has not relaxed), the statistics differ from quantum mechanics. For the flat hemispherical ensemble,
+\begin{equation}\Pr[A=+1]=1-\frac{\theta}{\pi},\qquad \max_\theta\Big|1-\frac\theta\pi-\cos^2\frac\theta2\Big|\approx0.105\ \text{at}\ \theta\approx39^\circ\end{equation}
+(check V5). Any such deviation would be a direct signature of the selecting variable, analogous to quantum non-equilibrium in pilot-wave theory \cite{Valentini}. Present data constrain the relaxation timescale, not the model: in standard preparations equilibrium is expected, and the deviation must be sought in systems whose internal history is controlled, for instance by reversing the orientation of a geometric-phase loop immediately before measurement.
+
+\section{The price: nonlocality and contextuality}
+\begin{proposition}[Bell]\label{prop:bell}
+If each of two particles carries its own fibre variable and outcomes are $\operatorname{sign}(\lambda_i\cdot a_i)$ with $\lambda_1,\lambda_2$ fixed at preparation, then $|\mathrm{CHSH}|\le2$, whereas the singlet (and the ideal VKP dual-rail receiver) gives $2\sqrt2$.
+\end{proposition}
+This is Bell's theorem \cite{Bell}; check V6 gives $2.003\pm$ sampling error for the best local assignment versus $2.828$. Reproducing quantum correlations therefore requires the fibre variables of entangled particles to evolve nonlocally (as in pilot-wave dynamics), and by the Kochen--Specker theorem \cite{KS} the assignment must be contextual in Hilbert dimension $\ge3$. The single-qubit model is complete; a many-particle law is given in Section~\ref{sec:two}.
+
+
+\section{Two particles: an orientation-flip law}\label{sec:two}
+The VKP fibre carries exactly one binary orientation datum per loop: reversing a loop reverses its Berry phase ($\mp\pi/2$ at $\theta=\pi/3$) and leaves energy unchanged. We posit the following law. Two entangled particles share fibre points $\lambda_1,\lambda_2\in S^2$ fixed at preparation (equilibrium: independent and uniform). A measurement along $a$ on particle~1 gives $A=-\operatorname{sign}(a\cdot\lambda_1)$ and reverses the orientation of particle~2's internal loop when $c=\operatorname{sign}(a\cdot\lambda_1)\operatorname{sign}(a\cdot\lambda_2)=-1$. A later measurement along $b$ on particle~2 gives $B=\operatorname{sign}\big(b\cdot(\lambda_1+c\lambda_2)\big)$.
+\begin{theorem}[Singlet correlations]\label{thm:tb}
+In equilibrium, $\langle AB\rangle=-a\cdot b$, both marginals are $\pm1$ with probability $\tfrac12$ independently of the distant setting (no signalling), every run has definite outcomes, and CHSH reaches $2\sqrt2$.
+\end{theorem}
+The mathematics is the one-bit protocol of Toner and Bacon \cite{TB}; our step is to identify the bit with the VKP loop-orientation (Berry-sign) flip, giving it a physical carrier. Checks W1--W4: $|\langle AB\rangle+a\cdot b|<0.0012$ (Monte Carlo, $6\times10^5$ runs), CHSH $=2.828$.
+
+\emph{Where a new prediction can appear.} If $\lambda_2$ alone is out of equilibrium nothing observable changes: the symmetry $\lambda_1\mapsto-\lambda_1$ flips $B$ and cancels any bias (check W5a, structural). If $\lambda_1$ is out of equilibrium, Bob's marginal depends on Alice's setting: for $\lambda_1\propto e^{kz}$ the shift is $0.08,\ 0.20,\ 0.23$ at $k=0.5,1.5,3$ (W5), and it is linear in the unrelaxed fraction (W6). In equilibrium this is invisible. This is an instance of Valentini's general theorem that in deterministic nonlocal hidden-variable theories signal-locality holds in equilibrium and fails out of equilibrium \cite{Valentini,ValentiniII} (for pilot-wave theory \cite{Bohm}); what is specific to the model is only its quantitative form (W5--W6).
+
+\section{Consistency with 3+1 spacetime}\label{sec:31}
+All measurement directions are vectors in physical 3-space, and $\lambda$ lives in an internal fibre, not in spacetime. The flip law, however, refers to the \emph{order} of the two measurements, and for spacelike separation that order depends on the inertial frame.
+\begin{proposition}[Order invariance of statistics]
+Applying the law in the order $B$-then-$A$ gives the same equilibrium correlations $-a\cdot b$ and marginals (check W7). Individual outcomes, however, differ between the two orders in about $88\%$ of runs (W8).
+\end{proposition}
+Hence the model is consistent with special relativity \emph{at the level of all equilibrium statistics}, but its individual dynamics requires a preferred foliation, exactly as in pilot-wave theory. Out of equilibrium the preferred frame becomes observable: the signal appears only at the wing that is later in that foliation (W9: $0.233$ toward the later wing, $0.000$ in the reversed order). This yields a sharp, relativity-sensitive test: with spacelike-separated detectors in relative motion (``before--before'' arrangements \cite{Suarez}) the non-equilibrium signal must vanish or switch sides depending on the preferred frame, whereas standard quantum mechanics predicts no signal in any arrangement.
+
+
+\section{Audit of the VKP inputs, and where the flip can live}
+Because the VKP construction is the author's earliest work, every input used above was recomputed independently (script \texttt{audit\_vkp.py}, 8 checks, all passing): the Fubini--Study loop length $\pi\sin\theta$ ($=2.7207$ at $\theta=\pi/3$); the Berry phase $-\pi(1-\cos\theta)$, i.e.\ $\mp\pi/2$ for the two orientations; the orientation blindness of a single hidden Feshbach mode; the two-path orientation-odd self-energy, re-derived symbolically as $K(\gamma)-K(-\gamma)=-4g^2J\sin\phi_0\sin\gamma/(A^2-J^2)$, exactly as stated in the source; four CAR modes on the 16-dimensional Fock space; the number-conserving dual-rail $su(2)$; and the Tsirelson value $2\sqrt2$ of the receiver. No error was found in these inputs.
+\begin{proposition}[The flip is not a quantum-state effect]\label{prop:hidden}
+For any shared two-qubit state and any operation by Alice (measurement averaged over outcomes, local unitary, or Berry loop), Bob's reduced state is unchanged. Hence any orientation datum that is a function of Bob's quantum state cannot depend on Alice's setting, whereas the flip bit $c$ in Theorem~\ref{thm:tb} differs between two settings of Alice in $50\%$ of runs with the same $\lambda$'s.
+\end{proposition}
+This is the no-signalling theorem; numerically the deviation of Bob's state is below $10^{-15}$. Consequently the flip cannot be derived from \emph{any} Hamiltonian or action acting on VKP quantum states, local or not, as long as the Born rule holds. It must be a law for the fibre variables $\lambda$ themselves, a guidance law on the joint fibre $S^2\times S^2$, as in pilot-wave theory. This settles where the missing physics must sit; it does not supply its form.
+
+\section{A guidance law for the fibre points}
+Proposition~\ref{prop:hidden} places the missing physics in a law for $\lambda$. We now give one, built from three rules, and show that, with an explicit choice of the partner point, it reproduces the two-particle flip.
+\begin{enumerate}
+\item \emph{Outcome:} a measurement along $n$ yields $\operatorname{sign}(\lambda\cdot n)$.
+\item \emph{Free motion:} for $H=h_0+h\cdot\sigma$, $\dot\lambda=\frac2\hbar\,h\times\lambda$, the same rotation as the Bloch vector.
+\item \emph{Re-equilibration:} after a measurement with post-measurement Bloch vector $s'$, the fibre point becomes $\lambda'=(s'+w)/|s'+w|$, where $w$ is the fibre point of the system it equilibrates with (the apparatus, or the entangled partner).
+\end{enumerate}
+\begin{proposition}[Equilibrium is the image of re-equilibration]
+If $w$ is uniform on $S^2$, then $(s'+w)/|s'+w|$ has exactly the Born-equilibrium density $(\lambda\cdot s')/\pi$ on the hemisphere about $s'$.
+\end{proposition}
+\begin{proof}
+$z=\lambda'\cdot s'=\sqrt{(1+w\cdot s')/2}$ and $w\cdot s'$ is uniform on $[-1,1]$, so $\Pr[z\le x]=x^2$, which is the cumulative law of the cosine density.
+\end{proof}
+For the singlet, rule~3 applied to particle~2 with $w=c\lambda_2$ (the partner's orientation-signed point) gives $\lambda_2'=(\lambda_1+c\lambda_2)/|\cdot|$, which is precisely the Toner--Bacon vector, and it is in equilibrium about Bob's conditional state $-Aa$ (check G2, distributional error $0.0014$). This must be stated honestly: the nonlocal Toner--Bacon bit $c$ is not derived here, it enters through the choice $w=c\lambda_2$. Rule~3 with this $w$ rewrites the Toner--Bacon protocol as a re-equilibration-type update of the partner's fibre point, with the Berry-orientation sign $c$ deciding on which side of the sphere the partner's point is taken. The equivalence of the Toner--Bacon vector with sampling the cosine law was observed in \cite{DLR}; here it becomes a dynamical update of the VKP fibre.
+
+\emph{Sequential consistency.} With rules 1--3, all subsequent measurements on either particle obey the Born rule for the post-measurement states (G5--G6), and second-round correlations are those of the product state (G7). A first version that re-equilibrated particle~1 with $\lambda_2$ left a spurious correlation ($0.313$ instead of $0.232$); re-equilibrating with the apparatus fibre point removes it. Free motion transports equilibrium exactly (G8).
+
+\section{Why equilibrium: relaxation from a $\times3$ grain dynamics}\label{sec:grain}
+Rule~3 needs the partner or apparatus fibre point $w$ to be uniformly distributed. Instead of postulating this, let the fibre points of macroscopic systems evolve by a deterministic ``grain'' map. In the area coordinates $x=(z+1)/2$, $y=\phi/2\pi$ of $S^2$ we take
+\[(x,y)\mapsto(3x\bmod1,\;3y\bmod1).\]
+By Archimedes' theorem, uniform $(x,y)$ is uniform on $S^2$. The map preserves this measure, and since it is a product of two $\times3$ Bernoulli shifts it is mixing: a smooth non-equilibrium density converges to uniform. The transfer operator sends $e^{2\pi ikx}$ to $0$ or to the mode $k/3$, so Fourier modes are not simply contracted; rather, correlations of smooth densities decay as $3^{-n}$, the leading non-trivial eigenvalue on smooth densities being $1/3$ (eigenfunction the Bernoulli polynomial $B_1$).
+\begin{proposition}[Relaxation]
+Starting from the strongly non-equilibrium ensemble $\lambda_1\propto e^{3z}$, the observable signature of Section~\ref{sec:two} (dependence of Bob's marginal on Alice's setting) evolves under the grain map as $0.233,\,0.150,\,0.052,\,0.0175,\,0.0054$ in steps $0$--$4$; the measured ratios over steps $1$--$4$ ($0.35, 0.33, 0.31$) are close to the analytic value $1/3$ (check X3; the next ratio lies in sampling noise). Exact integer arithmetic modulo $3^{36}$ removes floating-point drift of the map, but not the Monte Carlo sampling noise ($\sim10^{-3}$ at $N=2\times10^5$): values beyond step $4$ lie in that noise and are not quoted.
+\end{proposition}
+Hence equilibrium, and with it the Born rule and no-signalling, is an \emph{attractor} of the grain dynamics rather than an assumption, as in Valentini's subquantum H-theorem \cite{Valentini,ValentiniII} and the numerical relaxation of \cite{ValentiniWestman}. The prediction sharpens: any residual non-equilibrium signal must decay geometrically with ratio $1/3$ per grain step. The physical duration of a grain step is not fixed by the model; it is the one parameter an experiment would determine or bound.
+
+\emph{Provenance and caution.} The $\times3$ rule formalises the author's ``$\times3$'' and mod-3 motifs from the cube programme. The grain function of that programme is not yet fixed, so this section does not derive it; it shows that a $\times3$ grain map, if adopted, closes the relaxation step. Any mixing measure-preserving map would also relax. Ratio $1/3$ is the specific, falsifiable signature of the $\times3$ choice.
+
+\subsection{The author's grain function $T(n)=3n\bmod200$: revivals instead of relaxation}
+In the cube programme the author proposes as grain function the dynamical zeta map $T(n)=3n\bmod200$ (cycles of lengths $1,2,4,20$; zeta function $\zeta(s)E(s)$). Applied to the cell indices of the fibre ($200\times200$ equal-area cells), $T$ is a permutation of order $20$, because $3$ is a unit modulo $200$. It preserves equilibrium but does not mix. Starting from the same non-equilibrium ensemble, the signature behaves as
+\[0.234\ \to\ 0.017,\ 0.013,\ 0.022,\ 0.014\ \to\ 0.234\ \ (t=20)\ \to\ \dots\ \to\ 0.234\ \ (t=40),\]
+an \emph{apparent} equilibrium interrupted by exact Poincar\'e revivals every $20$ steps (check M2: equality to machine precision). The continuum map $x\mapsto3x\bmod1$, i.e.\ the same $T$ on the cell index plus the carry of finer digits, relaxes to the same noise floor (M3; a separate float sample whose values agree with X3 within sampling noise up to step $4$).
+
+This gives two distinct, falsifiable readings of the grain function:
+\begin{center}\small\begin{tabular}{lll}\toprule
+grain law & equilibrium (Born) & non-equilibrium signature\\\midrule
+$3n\bmod200$ (finite) & apparent, recurrent & periodic revivals, period $20$ steps\\
+$3x\bmod1$ (3-adic continuum) & attractor & geometric decay, ratio $1/3$ per step\\\bottomrule
+\end{tabular}\end{center}
+Only the continuum reading derives the Born rule as an attractor. The finite reading predicts a periodic echo of Born-rule violation, which standard quantum mechanics excludes. An experiment that sees any residual effect therefore also decides between the two.
+
+\section{What sets the grain step, and where an effect could be seen}
+The model fixes everything except the physical duration $\tau$ of one grain step. Two natural clocks give very different answers.
+
+\emph{Compton clock} ($\tau=\hbar/mc^2$: $1.29\times10^{-21}$\,s for the electron, $7.0\times10^{-25}$\,s for the proton). In the continuum reading, any non-equilibrium is suppressed after $1$\,ns by $3^{-10^{12}}$; in the $3n\bmod200$ reading, revivals recur every $2.6\times10^{-20}$\,s and average out in any detector. Laboratory statistics would then be indistinguishable from the Born rule, and the only window is cosmological: relic non-equilibrium frozen in before relaxation, as proposed for pilot-wave theory \cite{ValentiniCosmo}.
+
+\emph{Loop clock} (one grain step per closed VKP loop, i.e.\ per completed geometric-phase cycle). In the continuum reading the residual signal is $0.233\cdot3^{-n}$ after $n$ loops ($9.6\times10^{-4}$ at $n=5$, $4\times10^{-6}$ at $n=10$). In the $3n\bmod200$ reading it revives at $n\equiv0\pmod{20}$. This clock is experimentally controllable: in trapped-ion or photonic geometric-phase set-ups the number of loops before measurement can be scanned. The protocol is to record outcome frequencies against $n=0,\dots,40$ and look for (i) geometric convergence with ratio $1/3$ or (ii) a periodic deviation at $n=20,40$. Standard quantum mechanics predicts no $n$-dependence of Born frequencies once the state is fixed.
+
+\emph{Caveat.} Both readings require an initial non-equilibrium ensemble to show anything. The model does not say how to prepare one; if all preparations are in equilibrium, every prediction coincides with quantum mechanics. This is the decisive open question for experimental relevance.
+
+\section{Place among selector classes and reduction of open questions}
+The standard classification of outcome selectors gives the same picture: linear unitary decoherence cannot act as a unique selector (the standard observation recorded in \cite{B}, for deterministic continuous functions of the state); a Bohm-type hidden configuration \emph{in equilibrium} has no new process signature; objective stochastic collapse survives only as a class. Our model belongs to the second class, extended out of equilibrium. Therefore, as an empirical theory, its entire content beyond quantum mechanics is the non-equilibrium signature: ratio-$1/3$ relaxation or period-$20$ revivals. A known Born-martingale sufficiency argument (optional stopping gives Born weights for any bounded martingale that collapses almost surely; \cite{BassiGhirardi}) applies to the collapse class \cite{Pearle76,Pearle89}. That argument is the collapse-class analogue of our equivariance result, and it confirms that in both classes the Born rule follows from a conservation property and is not an extra input.
+
+Recursively applied, the open items of this note reduce to \emph{one}: the grain dynamics needs a global step index, which \emph{is} the preferred foliation of Section~\ref{sec:31}. Its duration $\tau$, and whether any preparation leaves the fibre out of equilibrium, are properties of that same clock. One measurable quantity, the loop-count dependence of outcome frequencies, tests all of them at once.
+
+\section{A dynamical foliation from the chiral gravitational field}
+The weakest point of the model in 3+1 spacetime is the preferred foliation. We propose that it is not added by hand but supplied by gravity in its chiral form, the same structure studied in the companion rigidity paper \cite{A}. In four dimensions, and among 2-forms only there, the Hodge star maps 2-forms to 2-forms with $\star^2=-1$ in Lorentzian signature (middle forms with $\star^2=-1$ exist in other dimensions too, e.g.\ 4-forms in $7+1$). It therefore splits $\Lambda^2$ into self-dual and anti-self-dual halves, $P_\pm=\frac12(I\mp i\star)$, of rank $3+3$, complex conjugate to each other and exchanged by parity (checks CH1--CH6). Pure-connection gravity is built on one half: the self-dual two-forms $B^i$ determine the metric on a nondegenerate branch (Urbantke). In $2+1$ dimensions no such split of 2-forms exists, since $\star$ maps 2-forms to 1-forms. The chiral 2-form structure used by pure-connection gravity is therefore specific to $3+1$.
+
+\emph{Proposal.} The grain clock of Section~\ref{sec:grain} ticks along the constant-mean-curvature (CMC) slices of the metric reconstructed from the chiral field $B^i$. CMC slicing is defined by the geometry itself, so the foliation becomes dynamical rather than ad hoc, in the spirit of foliations determined by the fields themselves \cite{DGNSZ}. In a homogeneous expanding universe the CMC slices are the cosmological rest frame. Equilibrium statistics remain exactly frame-independent (check W7), so nothing changes there. No mechanism linking CMC time to the grain step is given; this link is an open question.
+
+\emph{Conjecture (conditional on the CMC proposal and on the existence of non-equilibrium ensembles).} Out of equilibrium, the side on which the signal appears (check W9) is fixed by the cosmological rest frame, the frame of the CMB dipole. A laboratory moving at $\approx370$\,km/s relative to it would see the signal side, and its magnitude for nearly simultaneous spacelike-separated detections, modulated with the sidereal day as the detector baseline rotates relative to the dipole direction. Standard quantum mechanics predicts no such modulation.
+
+\emph{Outlook, not claimed.} The two chiral halves are one complex field, not two independent ones (CH4). The author's conjecture that the 17th field ($X$, Higgs-like) is gravitational meets a hard obstruction: the Higgs boson has spin $0$ and the graviton spin $2$, both measured. What is allowed and known is a coupling between them, $\xi R|H|^2$, as in Higgs inflation \cite{BS}. A Higgs-like scalar can enter the present model only through such a coupling, for instance by setting the local grain rate; we leave this open.
+\section{Interpretation: an open internal dimension}\label{sec:interp}
+This section is an interpretation and a hypothesis, not a result. The VKP fibre $\mathbb{CP}^1\cong S^2$ of path histories \cite{VKP} can be read as an open internal (``dark'') dimension: it carries a physical variable, the fibre point $\lambda$ with its Berry orientation, yet it is invisible to energy, since the Hamiltonian does not depend on the position of $\lambda$ on the fibre. It is not a spacetime dimension and is not curled up to a small size; it is open in the sense that it is directly the space on which the selecting variable lives. The model of this paper shows that outcome selection \emph{can be described} with such an open internal fibre. Hence compactified (curled-up) extra dimensions are \emph{not required} for this purpose. This does not show that compactified dimensions do not exist, and nothing here fixes a specific number of dimensions, internal or external; it only shows that the selection mechanism considered here does not need them.
+\section{Status}
+\begin{center}\small\begin{tabular}{p{6.4cm}p{2.6cm}p{5cm}}\toprule
+Statement & Status & Note\\\midrule
+No deterministic continuous function of the state selects & standard (companion \cite{B}) & stochastic, non-linear, Everett left open\\
+VKP fibre $\mathbb{CP}^1$, Berry orientation & author's notes \cite{VKP} & not a spacetime dimension\\
+Born rule in equilibrium, one qubit & proved & Kochen--Specker 1967 core\\
+Definite single-run outcomes & proved & --\\
+Equivariance under unitary evolution & proved & --\\
+Non-equilibrium deviation up to $0.105$ (one qubit) & predicted & relaxation law in Sec.~\ref{sec:grain}; needs experiment\\
+Two particles: orientation-flip law, CHSH $2\sqrt2$, no signalling & proposed + verified & Toner--Bacon core; carrier = Berry-sign flip\\
+Non-equilibrium signal $\le0.23$ (in $\lambda_1$ only) & predicted & W5--W6; instance of Valentini's signal-locality theorem\\
+3+1: equilibrium statistics frame-independent & proved/verified & W7\\
+3+1: individual dynamics needs preferred foliation & shown & W8--W9; testable by before--before setups\\
+VKP source inputs (FS, Berry, Feshbach, CAR, receiver) & re-verified, no error & audit A1--A8\\
+Flip from any quantum-level VKP action & \textbf{impossible} (Prop.~\ref{prop:hidden}) & no-signalling\\
+Guidance law (outcome, free motion, re-equilibration) & proposed + verified & G1--G8; TB bit enters via $w=c\lambda_2$ (rewriting, not derivation)\\
+Uniform $w$ in rule~3 from $\times3$ grain dynamics & shown (model) & X1--X3: decay $3^{-n}$ (eigenvalue $1/3$)\\
+Grain map $n\mapsto3n\bmod200$ (author) & tested & M1--M3: permutation of order 20, revivals, no relaxation\\
+Continuum $3x\bmod1$ & relaxes to Born & preferred reading for deriving equilibrium\\
+Grain step: Compton clock & estimated & lab-invisible; cosmological window only\\
+Grain step: loop clock & proposed & lab scan over loop number $n=0..40$\\
+Preparation of non-equilibrium & \textbf{open} & decisive for any test\\
+Selector-class classification & agrees & equilibrium = interpretation; signature only out of equilibrium\\
+Foliation, step duration, preparation & \textbf{merged into one open item} & the global grain clock; test: loop-count scan\\
+Foliation from chiral gravity (CMC of Urbantke metric) & proposed & CH1--CH6; 2-form chirality only in 3+1; CMC--grain link open\\
+Signal locked to CMB rest frame, sidereal modulation & conjecture & conditional on CMC proposal and on existence of non-equilibrium\\
+17th field $X$ = gravity & obstructed (spin 0 vs 2) & only coupling $\xi R|H|^2$ allowed\\
+Dimension $\ge3$ & requires contextuality & contextual models exist (Bell 1966 \cite{Bell66}); fibre version on $\mathbb{CP}^{d-1}$ open\\
+Link of $\lambda$ to physical path history & interpretation & fibre-level law only (Prop.~\ref{prop:hidden})\\\bottomrule
+\end{tabular}\end{center}
+\textbf{Honest scope.} This is not a solution of the measurement problem. It is a concrete, falsifiable selection model built on an existing internal geometry, with an exact single-system theory, a quantitative deviation to look for, and a clearly identified missing many-body law.
+
+\section*{Reproducibility}
+{\sloppy \texttt{check\_vkp.py} (NumPy, SciPy; seed 20261213; about 30~s): six checks V1--V6, all passing; \texttt{check\_vkp2.py}: ten checks W1--W9 (two-particle law and 3+1 order tests), all passing; \texttt{audit\_vkp.py}: eight checks of the VKP inputs, all passing; \texttt{check\_vkp3.py}: eight checks G1--G8 of the guidance law, all passing; \texttt{check\_x3.py}: three checks of the $\times3$ relaxation, all passing; \texttt{check\_mod200.py}: three checks of the author's $3n\bmod200$ map, all passing; \texttt{check\_chiral.py}: six checks CH1--CH6 of the chiral split of 2-forms (CH1--CH5 computed; CH6, the absence of self-dual 2-forms in $2+1$, is definitional and printed as PASS). In total 44 checks. Code: MIT License.\par}
+\begin{thebibliography}{99}
+\bibitem{B} P.~Hinkulov, What a restricted readout cannot tell: exact non-identifiability examples and a quantitative sufficiency bound for quantum records, preprint v2.5 (2026), Zenodo, doi:\href{https://doi.org/10.5281/zenodo.25395071}{10.5281/zenodo.25395071}.
+\bibitem{A} P.~Hinkulov, Quantitative rigidity from near-simplicity in chiral pure-connection gravity, preprint v8 (2026), Zenodo, doi:\href{https://doi.org/10.5281/zenodo.25395065}{10.5281/zenodo.25395065}.
+\bibitem{VKP} P.~Hinkulov, VKP construction: internal path-history fibre $\mathbb{CP}^1$, Berry orientation and dual-rail receiver, unpublished research notes (NSU programme); every input used here is re-derived in \texttt{audit\_vkp.py} (checks A1--A8).
+\bibitem{Bohm} D.~Bohm, A suggested interpretation of the quantum theory in terms of ``hidden'' variables I, II, Phys.~Rev.~85 (1952) 166; 180.
+\bibitem{ValentiniII} A.~Valentini, Signal-locality, uncertainty, and the subquantum H-theorem II, Phys.~Lett.~A 158 (1991) 1.
+\bibitem{ValentiniWestman} A.~Valentini, H.~Westman, Dynamical origin of quantum probabilities, Proc.~R.~Soc.~A 461 (2005) 253.
+\bibitem{Pearle76} P.~Pearle, Reduction of the state vector by a nonlinear Schr\"odinger equation, Phys.~Rev.~D 13 (1976) 857.
+\bibitem{Pearle89} P.~Pearle, Combining stochastic dynamical state-vector reduction with spontaneous localization, Phys.~Rev.~A 39 (1989) 2277.
+\bibitem{KS} S.~Kochen, E.~P.~Specker, The problem of hidden variables in quantum mechanics, J.~Math.~Mech.~17 (1967) 59.
+\bibitem{Bell} J.~S.~Bell, On the Einstein Podolsky Rosen paradox, Physics 1 (1964) 195.
+\bibitem{Valentini} A.~Valentini, Signal-locality, uncertainty, and the subquantum H-theorem I, Phys.~Lett.~A 156 (1991) 5.
+\bibitem{TB} B.~F.~Toner, D.~Bacon, Communication cost of simulating Bell correlations, Phys.~Rev.~Lett.~91 (2003) 187904.
+\bibitem{Suarez} A.~Suarez, V.~Scarani, Does entanglement depend on the timing of the impacts at the beam-splitters?, Phys.~Lett.~A 232 (1997) 9.
+\bibitem{DLR} J.~Degorre, S.~Laplante, J.~Roland, Simulating quantum correlations as a distributed sampling problem, Phys.~Rev.~A 72 (2005) 062314.
+\bibitem{ValentiniCosmo} A.~Valentini, Inflationary cosmology as a probe of primordial quantum mechanics, Phys.~Rev.~D 82 (2010) 063513.
+\bibitem{DGNSZ} D.~D\"urr, S.~Goldstein, T.~Norsen, W.~Struyve, N.~Zangh\`\i, Can Bohmian mechanics be made relativistic?, Proc.~R.~Soc.~A 470 (2014) 20130699.
+\bibitem{BS} F.~Bezrukov, M.~Shaposhnikov, The Standard Model Higgs boson as the inflaton, Phys.~Lett.~B 659 (2008) 703.
+\bibitem{Bell66} J.~S.~Bell, On the problem of hidden variables in quantum mechanics, Rev.~Mod.~Phys.~38 (1966) 447.
+\bibitem{BassiGhirardi} A.~Bassi, G.~C.~Ghirardi, Dynamical reduction models, Phys.~Rep.~379 (2003) 257.
+\end{thebibliography}
+\end{document}
