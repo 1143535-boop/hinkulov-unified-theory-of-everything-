@@ -1,0 +1,82 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\title{Optimal Additive Binary Codes under Bounded Relative Coefficient Errors:\\ the Geometric Ratio $2/(1-\epsilon)$ is Sharp and Unique}
+\author{Pavlo Hinkulov\\ \small Independent researcher}
+\date{13 December 2026 \quad (preprint v1.2, revised 18 December 2026)}
+\begin{document}\maketitle
+\begin{abstract}
+An additive binary code (here: a weighted binary representation; see Remark~\ref{rem:code}) represents $b\in\{0,1\}^n$ by the scalar $\sum_ib_iw_i$ with positive weights. If each weight may be realised with relative error up to $\epsilon$, two codewords remain distinguishable in the worst case only by the robust margin $\Delta_\epsilon(w)=\min_{d\in\{-1,0,1\}^n\setminus0}\big(|d\cdot w|-\epsilon\sum_i|d_i|w_i\big)$. We prove that for total range $R=\sum_iw_i$,
+\[\Delta_\epsilon(w)\le\frac{R(1+\epsilon)}{q^n-1},\qquad q=\frac{2}{1-\epsilon},\]
+with equality, for $0<\epsilon<1$, if and only if the sorted weights are geometric, $w_i=R\frac{q-1}{q^n-1}q^{i-1}$. At $\epsilon=0$ the bound reduces to the dyadic optimum, again uniquely up to permutation. The proof combines a lower bound on the Hamming variation of linear extensions of the Boolean lattice with an exact triangular identity. The construction and the identity are checked in exact rational arithmetic, and the bound is tested by an independent random search and an exhaustive exact enumeration of small integer codes.
+\end{abstract}
+
+\section{Model and result}
+Fix $n\ge1$, $0\le\epsilon<1$ and $w\in\mathbb R_{>0}^n$ with $\sum_iw_i=R$. For subsets $A,B\subseteq[n]$ write $W(A)=\sum_{i\in A}w_i$. If every realised weight lies in $[(1-\epsilon)w_i,(1+\epsilon)w_i]$, the realised values of $A$ and $B$ can coincide unless $|W(A)-W(B)|>\epsilon\,W(A\triangle B)$; $\Delta_\epsilon(w)$ is the worst remaining separation.
+\begin{remark}[Terminology]\label{rem:code}
+``Code'' is used in the sense of an \emph{additive (weighted) binary representation}: the codebook is the set of all $2^n$ subset sums of one weight vector, and the quality measure is the robust gap $\Delta_\epsilon$ between scalar values under multiplicative weight errors. It is \emph{not} a block code in the Hamming metric; bounds of Singleton, Plotkin or Hamming type do not apply and are not used.
+\end{remark}
+\begin{theorem}\label{thm:main}
+$\Delta_\epsilon(w)\le R(1+\epsilon)/(q^n-1)$ with $q=2/(1-\epsilon)$. For $0<\epsilon<1$ equality holds iff, up to permutation, $w_i=aq^{i-1}$, $a=R(q-1)/(q^n-1)$. For $\epsilon=0$ the bound is $R/(2^n-1)$, and equality holds iff, up to permutation, $w_i=2^{i-1}R/(2^n-1)$ (dyadic weights).
+\end{theorem}
+
+\section{Proof}
+Assume $\Delta:=\Delta_\epsilon(w)>0$ (otherwise there is nothing to prove) and sort $w_1\le\dots\le w_n$. Then all subset sums are distinct (a coincidence $W(A)=W(B)$, $A\ne B$, would give margin $\le0$). Since all $w_i>0$, $W$ is strictly monotone under inclusion: $P\subsetneq Q$ implies $W(P)<W(Q)$. Hence listing subsets by increasing $W$ is a total order compatible with inclusion, i.e.\ a linear extension of the Boolean lattice; the same holds for the subsets of any prefix $[k]$. Write $S_k=\sum_{i\le k}w_i$ and $C_m=2^{m+1}-m-2$.
+\begin{lemma}[Hamming variation]\label{l1}
+In any linear extension of $B_m$, and in the projection onto any $m$ coordinates of a linear extension of a larger Boolean lattice, the total Hamming variation between consecutive elements is at least $C_m$.
+\end{lemma}
+\begin{proof}
+Every step adds at least one coordinate; otherwise the next set would be a proper subset of the current one and would have had to occur earlier. If $A$ and $D$ count additions and removals, then $A\ge2^m-1$ and $A-D=m$, so $A+D=2A-m\ge C_m$. Under projection, the first occurrences of projected patterns form a linear extension of $B_m$, and the triangle inequality transfers the bound.
+\end{proof}
+\begin{lemma}[Weighted transition cost]\label{l2}
+For the $k$-prefix, $T_k:=\sum_jW(A_j\triangle A_{j+1})\ge L_k:=\sum_{i=1}^k(2^{k-i+1}-1)w_i$.
+\end{lemma}
+\begin{proof}
+Let $f_i$ be the number of toggles of coordinate $i$. Every suffix $J_r=\{r,\dots,k\}$ has $\sum_{i\in J_r}f_i\ge C_{k-r+1}$ by Lemma~\ref{l1}. The layer-cake identity $T_k=w_1\sum_if_i+\sum_{r\ge2}(w_r-w_{r-1})\sum_{i\ge r}f_i$ and $C_m-C_{m-1}=2^m-1$ give the claim.
+\end{proof}
+\begin{lemma}[Prefix inequality]\label{l3}
+$y_k:=S_k-\epsilon L_k\ge(2^k-1)\Delta$ for every $k$.
+\end{lemma}
+\begin{proof}
+Each adjacent gap in the $k$-prefix order satisfies $g_j\ge\Delta+\epsilon W(A_j\triangle A_{j+1})$. Summing the $2^k-1$ gaps gives $S_k\ge(2^k-1)\Delta+\epsilon T_k\ge(2^k-1)\Delta+\epsilon L_k$.
+\end{proof}
+\begin{lemma}[Triangular identity]\label{l4}
+For $0<\epsilon<1$, $S_n=\frac{y_n}{1-\epsilon}+\sum_{k=1}^{n-1}\frac{2^{n-k}\epsilon}{(1-\epsilon)^{n-k+1}}y_k$, all coefficients positive.
+\end{lemma}
+\begin{proof}
+Put $L_0=S_0=y_0=0$. From the definition, $2L_{k-1}+S_k=\sum_{i<k}(2^{k-i+1}-2+1)w_i+w_k=L_k$. Hence
+$y_k=(1-\epsilon)S_k-2\epsilon L_{k-1}=(1-\epsilon)S_k-2(S_{k-1}-y_{k-1})$, i.e.
+\[S_k=\frac{y_k-2y_{k-1}+2S_{k-1}}{1-\epsilon}\qquad(k\ge1).\tag{$*$}\]
+Write $c_m=2^m\epsilon/(1-\epsilon)^{m+1}$ and claim $S_k=\frac{y_k}{1-\epsilon}+\sum_{j=1}^{k-1}c_{k-j}y_j$. For $k=1$, $(*)$ gives $S_1=y_1/(1-\epsilon)$. If the claim holds for $k-1$, substitute it into $(*)$: the coefficient of $y_k$ is $1/(1-\epsilon)$; that of $y_{k-1}$ is $-\frac{2}{1-\epsilon}+\frac{2}{(1-\epsilon)^2}=\frac{2\epsilon}{(1-\epsilon)^2}=c_1$; and that of $y_j$, $j<k-1$, is $\frac{2}{1-\epsilon}c_{k-1-j}=c_{k-j}$. This proves the claim; $k=n$ is the lemma. For $0<\epsilon<1$ every $c_m>0$.
+\end{proof}
+\emph{Upper bound.} Let $r=1-\epsilon=2/q$, so $c_m=\epsilon q^m/r$ and $r(q-1)=1+\epsilon$. Substituting Lemma~\ref{l3} into Lemma~\ref{l4},
+\[\frac{R}{\Delta}\ge\frac{2^n-1}{r}+\frac{\epsilon}{r}\sum_{k=1}^{n-1}q^{n-k}(2^k-1).\]
+Since $q^{n-k}2^k=q^nr^k$, the sum equals $q^n\frac{r-r^n}{\epsilon}-\frac{q^n-q}{q-1}$. Using $q^nr^{n-1}=2^n/r$ and $r(q-1)=1+\epsilon$, the right-hand side becomes
+$q^n-\frac1r-\frac{\epsilon(q^n-q)}{1+\epsilon}=\frac{q^n}{1+\epsilon}-\frac{1+\epsilon-\epsilon qr}{r(1+\epsilon)}=\frac{q^n-1}{1+\epsilon}$,
+because $qr=2$. Thus $R=S_n\ge\Delta\,(q^n-1)/(1+\epsilon)$. For $\epsilon=0$ use Lemma~\ref{l3} with $k=n$ directly: $R\ge(2^n-1)\Delta$.
+
+\emph{Attainment.} For $w_i=aq^{i-1}$ and any nonzero $d$, orient its largest active index $k$ positively. Since $q\ge2$, $w_k$ dominates, and the margin is at least $(1-\epsilon)w_k-(1+\epsilon)\sum_{i<k}w_i=(1-\epsilon)a$; the singleton $k=1$ and every carry vector ($+$ at $k$, $-$ below) attain it. With $\sum w=R$ this equals $R(1+\epsilon)/(q^n-1)$.
+
+\emph{Uniqueness.} For $0<\epsilon<1$, equality forces $y_k=(2^k-1)\Delta$ for all $k$, because the coefficients in Lemma~\ref{l4} are strictly positive. The system $y_k=S_k-\epsilon L_k$ is triangular with diagonal $1-\epsilon>0$, so its sorted solution is unique, and it is the geometric family.
+
+\emph{Uniqueness at $\epsilon=0$.} Equality $R=(2^n-1)\Delta$ means that all $2^n-1$ gaps between consecutive subset sums equal $\Delta$, so the subset sums are exactly $\{0,\Delta,\dots,(2^n-1)\Delta\}$. By induction on $k$, suppose $w_i=2^{i-1}\Delta$ for $i<k$; the subsets of $[k-1]$ then realise exactly $0,\dots,(2^{k-1}-1)\Delta$, and the next value $2^{k-1}\Delta$ is the smallest sum of a set containing an index $\ge k$, which is $w_k$. Hence $w_k=2^{k-1}\Delta$, and the sorted weights are dyadic. \qed
+
+\section{Remarks and relation to prior work}
+The case $\epsilon=0$ is the classical fact that dyadic weights maximise the minimum gap of subset sums. The margin condition used in the attainment proof, $(1-\epsilon)w_k\ge(1+\epsilon)S_{k-1}+\Delta$, is a \emph{robust superincreasing} condition; superincreasing sequences ($w_k>S_{k-1}$) are classical, e.g.\ in the Merkle--Hellman knapsack scheme \cite{MH}. In circuit design, the effect of relative weight errors on binary-weighted converters is the well-known problem of component mismatch: binary-weighted capacitor arrays in charge-redistribution SAR converters \cite{MG} and device matching statistics \cite{Pel}; it is standard engineering practice to counter mismatch by redundancy (non-binary, sub-radix-2 weights) and calibration. Redundant ``sub-radix-2'' and $\beta$-expansions are used in analogue-to-digital conversion to tolerate \emph{comparator} errors \cite{DDGV}. Here the error sits in the \emph{weights}, and the optimal radix moves the other way, above $2$: $q=2/(1-\epsilon)$. Erd\H{o}s--Moser-type distinct-subset-sum problems \cite{Guy,Elk} ask for small maxima with distinct sums, not for robustness to multiplicative weight errors. We did not find in the literature we searched the exact bound with the $\epsilon$-dependent factor $(1+\epsilon)/(q^n-1)$, nor its uniqueness proved via the Hamming-variation lemma; the underlying ideas (superincreasing weights, radix choice under mismatch) are, however, classical, and we make no stronger priority claim.
+
+\emph{Interpretation.} To store $n$ bits on one analogue scale whose weights are known only to relative accuracy $\epsilon$, the worst-case-optimal weights are geometric with ratio $2/(1-\epsilon)$; the required range grows like $q^n$ instead of $2^n$.
+
+\emph{Limitations.} The theorem does not cover correlated coefficient errors, additive readout noise, quantisation, nonlinear response, signed or complex weights, or multidimensional codes.
+
+\section*{Reproducibility}
+\texttt{check\_analyzer.py}: exact \texttt{Fraction} arithmetic, 80 exact checks ($n=1..8$ times ten values of $\epsilon$ in $[0,1/3]$, $R=2^n-1$). Each check takes the \emph{geometric} weights and verifies (i) normalisation, (ii) by enumeration of all $d$ that their margin equals the bound (attainment), (iii) the identity of Lemma~\ref{l4}, and (iv) for $\epsilon>0$ that all $y_k=(2^k-1)\Delta$. These checks do \emph{not} test the inequality on arbitrary $w$; that is done by the two searches below. The script also runs an exhaustive dynamic programme confirming Lemma~\ref{l1} for $n\le4$. \texttt{check\_random\_search.py}: independent random search over 18\,000 codes ($n=2..4$, four values of $\epsilon$) finds no violation; the geometric family attains the bound to $10^{-16}$. \texttt{check\_exhaustive.py}: \emph{exhaustive exact} enumeration of all $8874$ integer codes with $n\le4$, $\sum w\le40$ ($\le24$ for $n=4$) and $\epsilon\in\{1/10,1/3,1/2\}$ in rational arithmetic: no violation, and every case of equality ($23$) is a geometric code. Since integral geometric codes are rare, this enumeration is only a weak test of uniqueness; uniqueness rests on the proof. Code is released under the MIT licence.
+\begin{thebibliography}{9}
+\bibitem{DDGV} I.~Daubechies, R.~A.~DeVore, C.~S.~G\"unt\"urk, V.~A.~Vaishampayan, A/D conversion with imperfect quantizers, IEEE Trans.~Inf.~Theory 52 (2006) 874--885.
+\bibitem{Guy} R.~K.~Guy, \emph{Unsolved Problems in Number Theory}, 3rd ed., Springer (2004), problem C8.
+\bibitem{Elk} N.~D.~Elkies, An improved lower bound on the greatest element of a sum-distinct set of fixed order, J.~Combin.~Theory Ser.~A 41 (1986) 89--94.
+\bibitem{MH} R.~C.~Merkle, M.~E.~Hellman, Hiding information and signatures in trapdoor knapsacks, IEEE Trans.~Inf.~Theory 24 (1978) 525--530.
+\bibitem{MG} J.~L.~McCreary, P.~R.~Gray, All-MOS charge redistribution analog-to-digital conversion techniques.~I, IEEE J.~Solid-State Circuits 10 (1975) 371--379.
+\bibitem{Pel} M.~J.~M.~Pelgrom, A.~C.~J.~Duinmaijer, A.~P.~G.~Welbers, Matching properties of MOS transistors, IEEE J.~Solid-State Circuits 24 (1989) 1433--1439.
+\end{thebibliography}
+\end{document}

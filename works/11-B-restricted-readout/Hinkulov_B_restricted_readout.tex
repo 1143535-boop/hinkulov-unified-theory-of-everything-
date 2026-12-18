@@ -1,0 +1,202 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\ran}{\operatorname{ran}}
+\title{What a Restricted Readout Cannot Tell:\\ Exact Non-Identifiability Examples and a\\ Quantitative Sufficiency Bound for Quantum Records}
+\author{Pavlo Hinkulov\\ \small Independent researcher}
+\date{18 December 2026 \quad (preprint, version 2.5)}
+\begin{document}\maketitle
+\begin{abstract}
+A field defined over three spatial coordinates and time can admit distinct solutions that are indistinguishable under a restricted observation. We treat this as non-injectivity of a specified observation map, never as a modification of the field equations. Exact counterexamples make the lost information explicit: counterpropagating vacuum Maxwell waves with identical electric traces on a plane but opposite magnetic fields and energy fluxes, and scalar-wave modes that vanish on two or three coordinate planes for all times while differing in the interior. Restricting a local balance law to a plane leaves the normal flux as an exact source term. On the quantum side we separate four operations that are often conflated: field restriction, a quantum channel such as a partial trace, an instrument's state update, and registration of one event. We then record, in operational form, a quantitative sufficiency statement that is a direct consequence of standard norm (semidefinite) duality and also covers the classical examples: for a channel $\Lambda$ and an effect $E$, the largest difference in the probability of $E$ between two inputs that produce identical records equals $2\min_{F}\|E-\Lambda^\dagger(F)\|_\infty$. The minimiser gives the best record-based predictor, no record-based rule (linear or not) does better in the worst case, and the exact criterion $E\in\ran\Lambda^\dagger$ is recovered as the zero case. For the wave equation, values on all six faces of a cube still miss cavity modes, while values together with normal flux over a sufficiently long time determine the interior solution (a cited unique-continuation result); an informationally complete quantum record is the analogue at the level of ensemble statistics. A short topological argument shows that no continuous readout, however complete, selects a single outcome. For two qubits read through the register only, the ambiguity has a closed form in the spectrum of the correlation tensor. For a dephased qubit the ambiguity is exactly twice the effect's coherence $|E_{01}|$, and further processing of a record can only increase it. The accompanying scripts check every computable statement (53 checks): the field and register identities in exact SymPy arithmetic, the optimisation statements by seeded numerical computation. We do not derive Born probabilities, a definite individual outcome, or any deviation from standard quantum theory; the results state precisely what a chosen readout retains and what it cannot.
+\end{abstract}
+
+\section{Question and scope}
+A screen or sensor reports a selected subset of the quantities carried by an extended physical system. Confusing the record with the complete state produces apparent conflicts between ``wave'' and ``point'' descriptions. The operational question is
+\begin{quote}\emph{Can two admissible solutions yield the same record under a specified readout, by how much can they then differ in a later measurable quantity, and which additional measurement separates them?}\end{quote}
+Identifiability questions of this kind are classical in inverse problems and phase retrieval \cite{Teague,CaroOlaSalo} and in operational quantum measurement theory \cite{DaviesLewis,BuschBook,LubnauerPodsedkowska}. Our contribution is modest and mainly expository: (i) a compact set of exact, fully checked counterexamples spanning Maxwell fields, scalar waves, balance laws and two-qubit registers, (ii) a factorial control that separates representational reduction from physical which-way coupling, and (iii) Theorem~\ref{thm:Q}, a quantitative form of observational sufficiency with a minimax interpretation. Theorem~\ref{thm:Q} itself is standard norm duality (Hahn--Banach, equivalently semidefinite-programming duality \cite{Watrous}); related quantitative measures of what a channel or a measurement fails to reproduce appear in the theory of sufficient channels \cite{Petz} and in measurement-uncertainty relations \cite{BuschLahtiWerner}. What we add are the closed forms (Theorem~\ref{thm:2q}, Proposition~\ref{prop:deph}) and the uniform treatment of classical and quantum readouts. We claim no solution of the quantum measurement problem; dynamical accounts of measurement \cite{ABN}, collapse models \cite{BassiGhirardi} and decoherence \cite{Schlosshauer,Zurek} address questions outside this note.
+
+\section{Observation maps}
+Let $\mathcal S$ be a set of admissible solutions $F(x,y,z,t)$ of a field equation and $\Sigma=\{z=0\}$. The trace $R_\Sigma F(x,y,t)=F(x,y,0,t)$ need not obey a closed $2{+}1$ evolution equation. A physical instrument applies a calibrated map $M$ (one component, an intensity, a flux, or event registrations). \emph{Incomplete distinguishability} means
+\begin{equation}F_1\neq F_2,\qquad M(F_1)=M(F_2).\label{eq:noninj}\end{equation}
+This is non-injectivity for a stated class and map, not a universal claim about planar measurements.
+
+\section{Counterexample I: counterpropagating Maxwell waves}
+In vacuum with $c=\varepsilon_0=\mu_0=1$ and $s\in\{+1,-1\}$,
+\begin{equation}\mathbf E_s=\hat x\cos[k(z-st)],\qquad \mathbf B_s=s\,\hat y\cos[k(z-st)]\end{equation}
+solve all four Maxwell equations. On $z=0$ the electric traces coincide, $\mathbf E_\pm=\hat x\cos kt$, while $\mathbf B_s=s\hat y\cos kt$, $S_z=s\cos^2 kt$ and $\partial_zE_{s,x}|_{z=0}=sk\sin kt$ differ. An electric-only planar readout cannot identify the propagation direction; a magnetic or normal-derivative channel on the \emph{same} plane does. For one polarization, $E_x=u_+(t-z)+u_-(t+z)$, $B_y=u_+-u_-$ give energy $u_+^2+u_-^2$, flux $u_+^2-u_-^2$, and $u_\pm=\tfrac12(E_x\pm B_y)$: zero net flux does not imply zero energy.
+
+\section{Counterexample II: modes hidden by coordinate planes}\label{sec:c2}
+For $(\partial_t^2-\nabla^2)F=0$, let $F_A=\cos[k(z-t)]$ and $F_B=F_A+\varepsilon\sin kx\sin kz\cos(\sqrt2kt)$. Both are solutions; they agree on $x=0$ and on $z=0$ at all times, yet $F_B-F_A=\varepsilon$ at $x=z=\pi/2k$, $t=0$. Likewise $W=\varepsilon\sin kx\sin ky\sin kz\cos(\sqrt3kt)$ vanishes on all three coordinate planes and equals $\varepsilon$ at the centre of the octant. Normal derivatives on the planes expose the hidden modes. This does not contradict uniqueness for complete Cauchy data or richer boundary data \cite{CaroOlaSalo}.
+
+\section{Restricted balance laws}
+For $\partial_t\rho+\nabla\!\cdot\!\mathbf J=0$, restriction to $z=z_0$ is exactly
+\begin{equation}\partial_t\rho+\partial_xJ_x+\partial_yJ_y=-\partial_zJ_z|_{z_0}.\label{eq:bal}\end{equation}
+The example $\rho=\rho_0+\alpha zt$, $J_z=-\alpha z^2/2$ satisfies the full law, while both sides of \eqref{eq:bal} equal $\alpha z_0$: deleting the normal term gives a wrong planar law whenever $\alpha z_0\neq0$. The omitted flux is a source term, not evidence that interaction has stopped.
+
+\section{Quantum records: what a register omits}\label{sec:qr}
+Let a system qubit $S$ and a pointer $A$ be correlated by a CNOT, giving $\ket{\Phi^+}=(\ket{00}+\ket{11})/\sqrt2$, and compare $\rho_{\rm coh}=\ket{\Phi^+}\bra{\Phi^+}$ with the dephased $\rho_{\rm mix}=\tfrac12(\ket{00}\bra{00}+\ket{11}\bra{11})$. Both have pointer marginal $\tfrac12 I$, yet $\Tr\rho_{\rm coh}X_SX_A=1$ and $\Tr\rho_{\rm mix}X_SX_A=0$; the joint effect $E_+=\tfrac12(I+X_S X_A)$ has probabilities $1$ and $\tfrac12$. For a channel $\Lambda$ and effect $E$, a fixed rule acting on $\Lambda(\rho)$ predicts $\Tr E\rho$ for every input iff $E\in\ran\Lambda^\dagger$ \cite{LubnauerPodsedkowska,BuschBook}. The next theorem says \emph{how badly} prediction fails otherwise.
+
+\section{A quantitative sufficiency theorem}
+Let $\mathcal H$ be finite-dimensional, $\Lambda$ a quantum channel (completely positive, trace preserving), and $E$ a Hermitian operator (typically an effect, $0\le E\le I$). Define the \emph{record ambiguity}
+\begin{equation}D_\Lambda(E)=\sup\{\,|\Tr E(\rho_1-\rho_2)|\;:\;\rho_1,\rho_2\ \text{states},\ \Lambda(\rho_1)=\Lambda(\rho_2)\,\}.\end{equation}
+\begin{theorem}[Quantitative sufficiency; standard duality]\label{thm:Q}
+\begin{equation}D_\Lambda(E)=2\min_{F=F^\dagger}\big\|E-\Lambda^\dagger(F)\big\|_\infty .\end{equation}
+\end{theorem}
+\begin{proof}
+Work in the real space $V$ of Hermitian operators with the Hilbert--Schmidt pairing; $\Lambda$ preserves Hermiticity, so it restricts to a real-linear map with adjoint $\Lambda^\dagger$. Let $K=\ker\Lambda\cap V$.
+
+\emph{Step 1: $\{\rho_1-\rho_2:\Lambda\rho_1=\Lambda\rho_2\}=\{\Delta\in K:\|\Delta\|_1\le2\}$.} The inclusion $\subseteq$ is immediate. Conversely, for $\Delta\in K$, trace preservation gives $\Tr\Delta=\Tr\Lambda\Delta=0$, so $\Delta=\Delta_+-\Delta_-$ with $\Tr\Delta_\pm=\tau=\tfrac12\|\Delta\|_1\le1$. For any state $\sigma$ put $\rho_{1,2}=\Delta_\pm+(1-\tau)\sigma$; these are states with $\rho_1-\rho_2=\Delta$.
+
+\emph{Step 2: duality.} By Step~1, $D_\Lambda(E)=2\sup\{\Tr E\Delta:\Delta\in K,\|\Delta\|_1\le1\}$, i.e.\ twice the norm of the functional $\ell_E=\Tr(E\,\cdot)$ restricted to $(K,\|\cdot\|_1)$. The dual of the trace norm on $V$ is the operator norm. By the Hahn--Banach theorem the norm of a restricted functional equals the smallest norm of its extensions, and the extensions of $\ell_E|_K$ are $\ell_G$ with $E-G\in K^\perp$. Hence $D_\Lambda(E)=2\min_{G\in E+K^\perp}\|G\|_\infty=2\min_{F'\in K^\perp}\|E-F'\|_\infty$, the minimum being attained in finite dimension.
+
+\emph{Step 3.} For the real-linear map $\Lambda$ on $V$, $(\ker\Lambda)^\perp=\ran\Lambda^\dagger$, so $K^\perp=\{\Lambda^\dagger(F):F=F^\dagger\}$.
+\end{proof}
+
+\begin{corollary}[Minimax optimality]\label{cor:minimax}
+Let $F_\star$ attain the minimum and $\epsilon_\star=\|E-\Lambda^\dagger F_\star\|_\infty=\tfrac12D_\Lambda(E)$. The record-based predictor $\hat p(\rho)=\Tr F_\star\Lambda(\rho)$ satisfies $|\Tr E\rho-\hat p(\rho)|\le\epsilon_\star$ for every state. Conversely, every rule $\rho\mapsto\phi(\Lambda(\rho))$, linear or not, errs by at least $\epsilon_\star$ on some state: the set of pairs of states with equal records is compact and $|\Tr E(\rho_1-\rho_2)|$ is continuous, so the supremum $D_\Lambda(E)$ is attained by some pair $\rho_1,\rho_2$ with $\Lambda\rho_1=\Lambda\rho_2$; since $\phi$ returns the same value on both, its error is at least $\tfrac12D_\Lambda(E)=\epsilon_\star$ on one of them.
+\end{corollary}
+\begin{corollary}[Exact criterion]
+$D_\Lambda(E)=0$ iff $E\in\ran\Lambda^\dagger$; this recovers the sufficiency criterion of Section~\ref{sec:qr}.
+\end{corollary}
+\begin{remark}[Example]
+For $\Lambda=\Tr_S$ and $E_+=\tfrac12(I+X_SX_A)$: the Bell states $\Phi^\pm$ have the same pointer marginal and $\Tr E_+\Phi^\pm\in\{1,0\}$, so $D=1$; $F_\star=\tfrac12I$ gives $\|E_+-\tfrac12I\|_\infty=\tfrac12$. The best a register-only observer can do is predict $\tfrac12$ and be wrong by $\tfrac12$ in the worst case. For the local effect $I\otimes\ket0\bra0$, $D=0$.
+\end{remark}
+The statement is elementary and standard duality \cite{Watrous}; we record it only because it turns the yes/no sufficiency criterion into an operational, computable number with an optimal predictor, and because it makes precise that a register, however well calibrated, carries no information about correlations in $K$. It is a statement about information, not about outcome selection.
+
+
+\begin{theorem}[Register-only observers of two qubits]\label{thm:2q}
+Let $\Lambda=\Tr_S$ on two qubits and $E=a I+\tfrac12 C+I\otimes G$ with $a\in\mathbb R$, $G=G^\dagger$, $\Tr G=0$ and $C=\sum_{i,j}T_{ij}\,\sigma_i\otimes\sigma_j$ (no $S$-local term). Then
+\[D_{\Tr_S}(E)=\tfrac12\big(\lambda_{\max}(C)-\lambda_{\min}(C)\big)=\tfrac12\big(\max_\beta\mu_\beta-\min_\beta\mu_\beta\big),\]
+where, with signed singular values $(t_1,t_2,t_3)$ of $T$ ($t_3$ carrying $\operatorname{sign}\det T$), $\mu_\beta\in\{t_1-t_2+t_3,\,-t_1+t_2+t_3,\,t_1+t_2-t_3,\,-t_1-t_2-t_3\}$ are the Bell-basis eigenvalues. An optimal register-only predictor is $F_\star=(a+\tfrac14(\lambda_{\max}+\lambda_{\min}))I+G$.
+\end{theorem}
+\begin{proof}
+Local unitaries $U_S\otimes U_A$ leave $\ker\Tr_S$ and $\ran\Tr_S^\dagger$ invariant and rotate $T\mapsto O_STO_A^{T}$, so $T$ may be taken diagonal and $C$ is diagonal in the Bell basis with eigenvalues $\mu_\beta$. Let $\theta(X)=(\sigma_y\otimes\sigma_y)\bar X(\sigma_y\otimes\sigma_y)$ (spin flip). It preserves spectra, fixes $I$ and every $\sigma_i\otimes\sigma_j$, and sends $I\otimes\sigma_k\mapsto-I\otimes\sigma_k$. For any $F=f_0I+H$ with $H$ traceless, $\|E-I\otimes F\|=\|\theta(E-I\otimes F)\|$, and averaging the two by convexity gives $\|E-I\otimes F\|\ge\|(a-f_0)I+\tfrac12C\|\ge\tfrac14(\lambda_{\max}-\lambda_{\min})$, attained by $F_\star$. Apply Theorem~\ref{thm:Q}.
+\end{proof}
+For $E_+=\tfrac12(I+X_SX_A)$ this gives $D=1$, as found above. The hypothesis is necessary. Explicitly, for $E=\tfrac12I+\tfrac12X_SX_A+b\,Z_S\otimes I$ the formula would give $\tfrac12(\lambda_{\max}-\lambda_{\min})(X_SX_A)=1$, but $D_{\Tr_S}(E)=\sqrt{1+4b^2}$: the upper bound comes from $F=\tfrac12I$, since $X_SX_A$ and $Z_S\otimes I$ anticommute and $\|\tfrac12X_SX_A+bZ_S\otimes I\|_\infty=\tfrac12\sqrt{1+4b^2}$; the lower bound from $\Delta=\tfrac12(\cos\varphi\,X_SX_A+\sin\varphi\,Z_S\otimes I)\in\ker\Tr_S$, which has $\|\Delta\|_1=2$ and $\Tr E\Delta=\cos\varphi+2b\sin\varphi$, maximal value $\sqrt{1+4b^2}$. The spin flip no longer fixes the objective; for random $S$-local terms even the naive replacement $C\mapsto C+2B\otimes I$ fails (numerical gap $\approx0.05$).
+
+\subsection{Operational reading: when a record-based agent must say ``I don't know''}
+Corollary~\ref{cor:minimax} is a decision rule for any agent that sees only records: it can answer a question $E$ with guaranteed error $\le\epsilon$ iff $\tfrac12D_\Lambda(E)\le\epsilon$; otherwise the only honest output is abstention. Under a scoring that rewards correct answers, penalises wrong ones and gives zero for abstention, answering when $\tfrac12D_\Lambda(E)$ exceeds the decision margin has negative worst-case value. The theorem fixes, from the readout alone, which questions are answerable in principle and which are not.
+\subsection{Classical form, closed forms and monotonicity}
+Steps~2--3 of the proof of Theorem~\ref{thm:Q} use only linearity and norm duality, so the same argument applies to classical linear readouts; Step~1 (the description of differences of states) is replaced by working directly with differences.
+\begin{proposition}[Classical observation maps]\label{prop:classical}
+Let $\mathcal V$ be a finite-dimensional normed space of admissible solutions (or of their data at a point), $M:\mathcal V\to\mathcal W$ a linear readout and $\ell$ a linear quantity. Then
+\[\sup\{\ell(u_1-u_2):M u_1=M u_2,\ \|u_1-u_2\|\le r\}=r\,\min_{h\in\mathcal W^*}\|\ell-M^*h\|_* .\]
+\end{proposition}
+\begin{proof}
+Since $\mathcal V$ is a vector space, the admissible differences are exactly $\Delta\in\ker M$ with $\|\Delta\|\le r$ (take $u_1=\Delta$, $u_2=0$). The left side is $r$ times the norm of $\ell|_{\ker M}$, which by Hahn--Banach equals $\min\{\|\ell'\|_*:\ell'-\ell\in(\ker M)^\perp\}$, and $(\ker M)^\perp=\ran M^*$ in finite dimension.
+\end{proof}
+For the counterpropagating waves at one point, $u=(u_+,u_-)$, the electric readout $M u=u_++u_-$ and $\ell(u)=B_y=u_+-u_-$ give, for differences with $\|u_1-u_2\|_\infty\le1$ ($r=1$), ambiguity $2=\min_h(|1-h|+|1+h|)$ (for two states each with $\|u_i\|_\infty\le1$ the differences fill the ball of radius $2$ and the ambiguity is $4$); adding the magnetic channel makes $M$ injective and the ambiguity $0$. The Maxwell, scalar-wave and register examples are thus three instances of one statement: the ambiguity of a quantity under a readout is its dual-norm distance from what the readout can express.
+\begin{proposition}[Dephasing]\label{prop:deph}
+Let $\Lambda$ be complete dephasing in a basis $\{\ket i\}$, so $\ran\Lambda^\dagger$ is the set of diagonal operators. Then $D_\Lambda(E)\ge2\max_{i\neq j}|E_{ij}|$, with equality for a qubit: $D_\Lambda(E)=2|E_{01}|$.
+\end{proposition}
+\begin{proof}
+For diagonal $F$, $\|E-F\|_\infty\ge|\bra i(E-F)\ket j|=|E_{ij}|$. For a qubit, $F=\mathrm{diag}(E_{00},E_{11})$ leaves an off-diagonal Hermitian matrix of norm $|E_{01}|$.
+\end{proof}
+The record ambiguity of a dephased qubit is therefore exactly the coherence of the effect in the record basis: a pointer basis erases precisely the off-diagonal part of what can be asked.
+\begin{proposition}[Processing never helps]
+For channels $\Lambda$ and $\Phi$, $D_{\Phi\circ\Lambda}(E)\ge D_\Lambda(E)$. Adding a second record channel never increases ambiguity: for the flagged channel $\Lambda''(\rho)=\tfrac12\Lambda(\rho)\oplus\tfrac12\Lambda'(\rho)$ (one of the two readouts is applied at random and the choice is recorded; it is completely positive and trace preserving), $D_{\Lambda''}(E)\le\min(D_\Lambda(E),D_{\Lambda'}(E))$.
+\end{proposition}
+\begin{proof}$\ker\Lambda\subseteq\ker(\Phi\circ\Lambda)$ and $\ker\Lambda''=\ker\Lambda\cap\ker\Lambda'$; the supremum in Step~2 is monotone in $K$.\end{proof}
+Computationally, $D_\Lambda(E)$ is a semidefinite program in the dual form; in the accompanying scripts the primal and dual values, both computed by seeded numerical optimisation, agree to within $10^{-4}$ on random qubit channels (Q3) and to $10^{-13}$ for the classical linear programmes (Q$'$3).
+
+
+\section{Planes versus a cube: what a closed readout surface restores, and what it cannot}
+The counterexamples above use one, two or three intersecting coordinate planes. A natural question is whether the information loss is an artefact of planar readouts and disappears for a \emph{closed} surface, such as the six faces of a cube $Q_L=[0,L]^3$.
+\begin{proposition}[Values on a closed surface are not enough]\label{prop:cavity}
+$W=\varepsilon\sin\frac{\pi x}{L}\sin\frac{\pi y}{L}\sin\frac{\pi z}{L}\cos\frac{\sqrt3\pi t}{L}$ solves the wave equation, vanishes on all six faces of $Q_L$ for all $t$, and equals $\varepsilon$ at the centre at $t=0$. Its normal flux $\partial_nW$ on every face is not identically zero.
+\end{proposition}
+Thus a value-only readout on the whole cube surface still has a nontrivial kernel (the cavity modes), whereas adding the normal flux removes this example. For the general statement we rely on the literature and do not prove it here: for the wave equation with unit speed, Cauchy data (value \emph{and} normal derivative) on $\partial Q_L\times(0,T)$ determine the solution in $Q_L\times(0,T)$ provided $T>2\max_{x\in Q_L}\operatorname{dist}(x,\partial Q_L)=L$, by Tataru's unique continuation theorem \cite{Tataru} (see also the boundary control method \cite{Belishev}); for shorter observation times only the region within the domain of dependence of the data is determined. Under this condition on $T$, and only under it, the value-plus-flux readout on the closed surface is injective on solutions in $Q_L$ (status: cited, not proved here).
+
+The quantum counterpart is an \emph{analogy}, not a consequence of the classical statement: an informationally complete POVM (e.g.\ a SIC-POVM) applied to each copy of an identically prepared ensemble. Then the map from states to outcome distributions is injective, $\ker\Lambda=\{0\}$, and by Theorem~\ref{thm:Q} $D_\Lambda(E)=0$ for every effect: all outcome \emph{probabilities}, including those of joint correlations, are fixed by the record statistics. This concerns ensemble statistics estimated from many copies; a single run of an informationally complete measurement on one system does not determine its state. In this limited sense a complete readout leaves nothing hidden ``at the intersection''.
+\begin{proposition}[No continuous readout selects an outcome; standard]\label{prop:nogo}
+There is no continuous map $\Phi$ from qubit states to records with $\Phi(\ket0\bra0)=\ket0\bra0$, $\Phi(\ket1\bra1)=\ket1\bra1$ and $\Phi(\rho)\in\{\ket0\bra0,\ket1\bra1\}$ for every pure $\rho$. In particular no quantum channel (linear, hence continuous) does this, however complete the record. (The statement is elementary and standard; we include it for the comparison below.)
+\end{proposition}
+\begin{proof}
+The pure states form a connected set (the Bloch sphere) and the target set has two isolated points, so a continuous $\Phi$ is constant on pure states, contradicting $\Phi(\ket0\bra0)\ne\Phi(\ket1\bra1)$.
+\end{proof}
+Hence the measurement problem splits into two parts, and they behave differently under the move from planes to a cube.
+\begin{center}\small\begin{tabular}{p{4.4cm}p{3.3cm}p{3.3cm}p{3.3cm}}\toprule
+& two/three planes & six faces, values only & six faces, values + flux ($T>L$, cited) / IC record (ensemble, analogy)\\\midrule
+hidden modes & yes (Sec.~\ref{sec:c2}) & yes (cavity modes) & none\\
+record ambiguity $D_\Lambda(E)$ & $>0$ for some $E$ & $>0$ for some $E$ & $0$ for all $E$\\
+single outcome selected & no & no & no (Prop.~\ref{prop:nogo})\\\bottomrule
+\end{tabular}\end{center}
+The identifiability part is removed, for the wave equation under the stated time condition, by a complete, flux-consistent readout. The selection part is not a readout problem: Proposition~\ref{prop:nogo} shows only that no deterministic continuous function of the quantum state can select the outcome. This is a standard observation, and it leaves several known options open: additional variables beyond the quantum state (as in Bohmian mechanics), stochastic dynamics or a stochastic event rule (as in collapse models \cite{BassiGhirardi} or a stochastic reading of the Born rule), non-linear state dynamics, or interpretations in which no single outcome is selected at all (as in Everettian accounts), as well as dynamical treatments of the apparatus \cite{ABN}. Only some of these options, notably objective-collapse models, predict deviations from standard quantum mechanics that are in principle testable; others are empirically equivalent to it. We do not choose among them.
+
+\subsection{Branch tags: why local records look definite (standard)}
+The no-selection proposition leaves open why individual records nevertheless \emph{appear} definite. Standard unitary registration already answers the operational part, and the record-ambiguity language makes it exact.
+\begin{proposition}[Branch-tag bound; standard]\label{prop:tags}
+Let $\ket\Psi=\alpha\ket0\ket{e_0}+\beta\ket1\ket{e_1}$ with tag overlap $\gamma=\langle e_1|e_0\rangle$, and let $\rho_{\rm mix}=|\alpha|^2\ket0\bra0\otimes\ket{e_0}\bra{e_0}+|\beta|^2\ket1\bra1\otimes\ket{e_1}\bra{e_1}$ be the ``one definite outcome, unknown which'' state. For every effect $E$ on the system alone,
+\[\big|\Tr[(E\otimes I)(\Psi-\rho_{\rm mix})]\big|\le|\alpha\beta\gamma|,\]
+with equality for some $E$. For orthogonal tags the bound is $0$, while a joint system--tag effect still distinguishes the two with advantage $|\alpha\beta|$.
+\end{proposition}
+\begin{proof}
+The reduced states differ only by the off-diagonal entry $\alpha\beta^*\gamma$, whose Hermitian completion has half trace norm $|\alpha\beta\gamma|$; the maximum over $0\le E\le I$ of $|\Tr E\Delta|$ is $\frac12\|\Delta\|_1$. For $\gamma=0$ the global difference lives in $\mathrm{span}\{\ket0\ket{e_0},\ket1\ket{e_1}\}$ with off-diagonal $\alpha\beta^*$, giving $|\alpha\beta|$.
+\end{proof}
+This is the standard visibility--distinguishability relation of decoherence theory \cite{Englert,Zurek,Schlosshauer}, written in the record-ambiguity language. Once the environment has tagged the branches, local statistics are \emph{exactly} those of the proper mixture $\rho_{\rm mix}$; the reduced state remains an improper mixture (it arises from tracing out a pure entangled state), and local indistinguishability does not turn it into a proper one or imply that one outcome has occurred. The coherence has not vanished but moved into system--environment correlations, i.e.\ into the kernel of the local readout. In the notation of Theorem~\ref{thm:Q}, the effects that could reveal it have $D_{\Tr_E}>0$ only through joint observables. This accounts for the \emph{appearance} of definite local records within standard quantum mechanics \cite{Zurek,Schlosshauer}, and it is quantitative: the residual local visibility is $|\alpha\beta\gamma|$. It does not say which outcome occurs; that is the selection question discussed after Proposition~\ref{prop:nogo} and is not addressed here.
+
+\section{Representation versus detector coupling: a factorial control}
+Let $S$ label two paths, $Z$ an unobserved longitudinal degree of freedom and $D$ a detector, $\ket\Psi=(\ket L\ket{0}\ket{d_L}+\ket R\ket{0}\ket{d_R})/\sqrt2$, $\ket{d_L}=\ket0$, $\ket{d_R}=\gamma\ket0+\sqrt{1-\gamma^2}\ket1$. With the screen POVM $E_j=\tfrac14[I+\cos\theta_j\sigma_x+\sin\theta_j\sigma_y]$, $\theta_j=j\pi/2$,
+\begin{equation}p_j=\Tr[(E_j\otimes I\otimes I)\rho]=\Tr[(E_j\otimes I)\Tr_Z\rho]=\tfrac14(1+\gamma\cos\theta_j).\end{equation}
+\begin{table}[h]\centering\begin{tabular}{lcc}\toprule
+& detector off ($\gamma=1$) & which-way on ($\gamma=0$)\\\midrule
+full state & $(\tfrac12,\tfrac14,0,\tfrac14)$ & $(\tfrac14,\tfrac14,\tfrac14,\tfrac14)$\\
+reduced, $\Tr_Z$ & $(\tfrac12,\tfrac14,0,\tfrac14)$ & $(\tfrac14,\tfrac14,\tfrac14,\tfrac14)$\\\bottomrule\end{tabular}
+\caption{Same screen POVM in all four cases: the reduction changes nothing, the physical coupling changes visibility.}\end{table}
+At $\gamma=0$, conditioning on detector outcomes $\ket\pm$ gives fringes $\tfrac14(1\pm\cos\theta_j)$ that cancel in the unconditioned sum; this is standard complementarity and quantum erasure \cite{Englert,Walborn}.
+
+\section{Localization is not outcome selection}
+A projector $P$ defines an invariant sector for all times iff $[P,H]=0$. For $H_{\rm ex}=gX_S\otimes X_E$ and initial $\ket{00}$, $\rho_S(t)=\mathrm{diag}(\cos^2gt,\sin^2gt)$: discarding $E$ does not switch off the interaction. For $H_{\rm inv}=gZ_S\otimes X_E$, $[P,H_{\rm inv}]=0$ yet the environment still makes transitions. Repeated tests give the Zeno limit $\lim_{N\to\infty}\cos^{2N}(gT/N)=1$ \cite{FacchiPascazio}. A CNOT acting on $(\sqrt3\ket0+\ket1)\ket0/2$ followed by non-selective dephasing gives $\tfrac34\ket{00}\bra{00}+\tfrac14\ket{11}\bra{11}$, not one record; coherent and dephased states share pointer marginals but have $\langle X_SX_A\rangle=\sqrt3/2$ versus $0$, i.e.\ $D>0$ in the sense of Theorem~\ref{thm:Q}.
+
+\section{What is and is not established}\label{sec:est}
+Established: for the specified maps, $2{+}1$ data do not determine the admissible $3{+}1$ field, and complementary components or normal derivatives restore the distinction; a quantum record determines an effect's probability exactly when $E\in\ran\Lambda^\dagger$, and otherwise with optimal worst-case error $\tfrac12D_\Lambda(E)$. Not established: a universal failure of $2{+}1$ observation; any reduction of Maxwell theory to two spatial dimensions; a law of single-quantum paths; an independent derivation of Born statistics or of a definite outcome; any experimentally new deviation from standard theory. A meaningful experiment specifies the detector response independently and compares preparations that agree under one readout (e.g.\ electric amplitude) and differ under a complementary one (magnetic field, flux, phase, second plane); it tests the map, not new physics.
+
+
+\section{Claims ledger}
+\begin{center}\small\begin{tabular}{p{5.2cm}p{2.3cm}p{2.2cm}p{4.6cm}}\toprule
+Statement & Status & Check & Open / how to close\\\midrule
+E-trace of opposite Maxwell waves equal; $B$, $S_z$, $\partial_zE$ differ; $u_\pm$ energy/flux & exact & A1--A5, D1--D2 & --\\
+Modes hidden by 2 and 3 coordinate planes & exact & B1--B4 & --\\
+Planar balance needs normal-flux source & exact & C1--C2 & --\\
+Register marginal hides correlations; sufficiency iff $E\in\ran\Lambda^\dagger$ & exact & E1--E5 & known \cite{LubnauerPodsedkowska}\\
+Theorem~\ref{thm:Q} $D=2\min\|E-\Lambda^\dagger F\|$ + minimax & proved (standard duality) & Q1--Q3 (numerical) & not new; operational form only \cite{Watrous,Petz}\\
+Classical version (Prop.~\ref{prop:classical}) & proved (standard) & Q$'$1--Q$'$3 & --\\
+Dephasing: $D=2|E_{01}|$ (qubit), $\ge2\max|E_{ij}|$ & proved & QD & closed form for $d>2$ open (SDP in general)\\
+Theorem~\ref{thm:2q} two-qubit closed form & proved & TQ1--TQ4 & $S$-local terms: open (explicit counterexample to the formula, TQ4); qudits: open\\
+Processing monotonicity & proved & MON1--MON2 & --\\
+Factorial control, eraser & exact & F1--F3 & standard \cite{Englert,Walborn}\\
+Localization $\ne$ outcome selection, Zeno & exact & G1--G6 & standard \cite{FacchiPascazio}\\\midrule
+Cube, values only: cavity mode hidden; flux sees it & exact & K1--K4 & --\\ Cube, values+flux over $T>L$: injective & cited \cite{Tataru} & -- & not proved here\\ IC record: $D=0$ for all $E$ (ensemble statistics) & proved; analogy to cube & K5--K6 & single-shot: not claimed\\
+No continuous readout selects one outcome & proved (standard) & K7--K8 illustrate the intermediate-value step & selection needs extra variables, stochasticity, non-linearity, or no selection (interpretation)\\
+Branch tags: local statistics as for a proper mixture, residual $|\alpha\beta\gamma|$ & proved (standard) & BT1--BT2 & which outcome: not addressed\\
+Born rule from records & not derived & -- & outside scope; needs an event law\\
+Single objective outcome & not derived & -- & dynamical models \cite{ABN}, collapse \cite{BassiGhirardi}\\
+New experimental deviation & none claimed & -- & only map-completeness tests (Sec.~\ref{sec:est})\\\bottomrule
+\end{tabular}\end{center}
+\section*{Reproducibility}
+Four scripts (Python~3.12, NumPy, SciPy, SymPy~1.13; seed 20261213; each runs in under one minute on a laptop; MIT licence) check the statements as follows, 53 checks in total, all passing. \texttt{check\_readout.py} (32 checks; writes \texttt{results\_readout.json}): groups A--G, exact SymPy identities for Sections~3--6, 9 and 10; group Q (Q1--Q3), Theorem~\ref{thm:Q} on the register example and on six random non-injective qubit channels, by seeded numerical optimisation of the primal supremum and the dual minimum (agreement within $10^{-4}$). \texttt{check\_strengthen.py} (11 checks, numerical; writes \texttt{results\_strengthen.json}): Proposition~\ref{prop:classical} by linear programming (Q$'$1--Q$'$3), Proposition~\ref{prop:deph} (QD), Theorem~\ref{thm:2q} and the explicit counterexample without its hypothesis (TQ1--TQ4), processing monotonicity (MON1--MON2). \texttt{check\_cube.py} (8 checks; writes \texttt{results\_cube.json}): the cavity mode exactly (K1--K4), injectivity of a SIC-POVM record (K5--K6), and numerical illustrations of the intermediate-value step in Proposition~\ref{prop:nogo} for channels and for a continuous non-linear map (K7--K8); these do not replace the topological proof. \texttt{check\_branch.py} (2 checks; writes \texttt{results\_branch.json}): Proposition~\ref{prop:tags} on 300 random instances. The cited unique-continuation result is not checked.
+
+\section*{Acknowledgements}This note grew out of the author's NSU Measurement Study (versions 1.0--1.4, 2026); the earlier internal analyses are superseded by the checks distributed here.
+\begin{thebibliography}{99}
+\bibitem{Teague} M.~R.~Teague, Deterministic phase retrieval: a Green's function solution, J.~Opt.~Soc.~Am.~73 (1983) 1434.
+\bibitem{CaroOlaSalo} P.~Caro, P.~Ola, M.~Salo, Inverse boundary value problem for Maxwell equations with local data, Comm.~PDE 34 (2009) 1425.
+\bibitem{DaviesLewis} E.~B.~Davies, J.~T.~Lewis, An operational approach to quantum probability, Commun.~Math.~Phys.~17 (1970) 239.
+\bibitem{BuschBook} P.~Busch, P.~Lahti, J.-P.~Pellonp\"a\"a, K.~Ylinen, \emph{Quantum Measurement}, Springer (2016).
+\bibitem{LubnauerPodsedkowska} K.~Lubnauer, H.~Pods\k{e}dkowska, State determination and sufficiency of observables, Int.~J.~Theor.~Phys.~53 (2014) 3262.
+\bibitem{ABN} A.~E.~Allahverdyan, R.~Balian, T.~M.~Nieuwenhuizen, Understanding quantum measurement from the solution of dynamical models, Phys.~Rep.~525 (2013) 1, arXiv:1107.2138.
+\bibitem{BassiGhirardi} A.~Bassi, G.~C.~Ghirardi, Dynamical reduction models, Phys.~Rep.~379 (2003) 257.
+\bibitem{Schlosshauer} M.~Schlosshauer, Decoherence, the measurement problem, and interpretations of quantum mechanics, Rev.~Mod.~Phys.~76 (2004) 1267.
+\bibitem{Zurek} W.~H.~Zurek, Decoherence, einselection, and the quantum origins of the classical, Rev.~Mod.~Phys.~75 (2003) 715.
+\bibitem{Englert} B.-G.~Englert, Fringe visibility and which-way information: an inequality, Phys.~Rev.~Lett.~77 (1996) 2154.
+\bibitem{Walborn} S.~P.~Walborn, M.~O.~Terra~Cunha, S.~P\'adua, C.~H.~Monken, Double-slit quantum eraser, Phys.~Rev.~A 65 (2002) 033818.
+\bibitem{FacchiPascazio} P.~Facchi, S.~Pascazio, Quantum Zeno dynamics: mathematical and physical aspects, J.~Phys.~A 41 (2008) 493001.
+\bibitem{Tataru} D.~Tataru, Unique continuation for solutions to PDE's; between H\"ormander's theorem and Holmgren's theorem, Comm.~PDE 20 (1995) 855.
+\bibitem{Belishev} M.~I.~Belishev, Recent progress in the boundary control method, Inverse Problems 23 (2007) R1.
+\bibitem{Watrous} J.~Watrous, \emph{The Theory of Quantum Information}, Cambridge University Press (2018).
+\bibitem{Petz} D.~Petz, Sufficient subalgebras and the relative entropy of states of a von Neumann algebra, Commun.~Math.~Phys.~105 (1986) 123.
+\bibitem{BuschLahtiWerner} P.~Busch, P.~Lahti, R.~F.~Werner, Colloquium: Quantum root-mean-square error and measurement uncertainty relations, Rev.~Mod.~Phys.~86 (2014) 1261.
+\end{thebibliography}
+\end{document}

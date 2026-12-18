@@ -13,6 +13,11 @@ Site: https://hinkulov.com
 | Binary digits of n and 2-adic blocks of the radial polynomials of the twice punctured hypercube (Theorem E) | [10.5281/zenodo.25106498](https://doi.org/10.5281/zenodo.25106498) |
 | Maxwell-driven real-bundle holonomy and periodic dynamics in a four-mode fermionic model | [10.5281/zenodo.22749546](https://doi.org/10.5281/zenodo.22749546) |
 | Higher-degree Möbius–Banzhaf factorizations on the Boolean cube | [10.5281/zenodo.22745718](https://doi.org/10.5281/zenodo.22745718) |
+| Floor transitions for the Poincaré function of z²−6 at p=13: the first two floors of slots (computer-assisted, certified) | [10.5281/zenodo.25395081](https://doi.org/10.5281/zenodo.25395081) |
+| Hinkulov U4 complete: finite transition models, resonance criterion, formulas G1–G5 | [10.5281/zenodo.25395073](https://doi.org/10.5281/zenodo.25395073) |
+| Chiral rigidity in pure-connection gravity | [10.5281/zenodo.25395065](https://doi.org/10.5281/zenodo.25395065) |
+| Robust binary-weighted codes: the exact ratio 2/(1−ε) and uniqueness of geometric weights | [10.5281/zenodo.25395069](https://doi.org/10.5281/zenodo.25395069) |
+| Restricted readout: non-identifiability of internal states from restricted data | [10.5281/zenodo.25395071](https://doi.org/10.5281/zenodo.25395071) |
 
 ## Status and honesty note
 The repository name reflects the author's long-term research programme, not a claim. **These works contain no proof of a "theory of everything" and make no such claim.**

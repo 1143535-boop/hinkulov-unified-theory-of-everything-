@@ -1,0 +1,159 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem{remark}{Remark}
+\title{Floor transitions for the Poincar\'e function of $z^2-6$ at $p=13$:\\ the first two floors of slots\\ \small (all lifts $\lambda\equiv6\pmod{13}$ except $\lambda\equiv19,45\pmod{169}$)\\ \small v1, 18.12.2026}
+\author{Pavlo Hinkulov}
+\date{}
+\begin{document}\maketitle
+\begin{abstract}
+For the family $P(z)=\lambda z+z^2$, $\lambda\equiv6\pmod{13}$, $\varepsilon=(\lambda^{12}-1)/13\not\equiv0$, let $B$ be the Poincar\'e function
+and $b_n$ its coefficients. Print~III (v3.6) determined the leading $13$-adic behaviour of $b_{12M+1}$ for all blocks $M\not\equiv1\pmod{13}$; on
+the \emph{slots} $M\equiv1$ the leading term vanishes. We determine the slots of the first floor: for $m=2,\dots,12$ and $n=12m+1$,
+$v_{13}(b_{13n})=v_{13}(b_n)-6m$, and the leading digit of the slot is given by a multiplier which is a polynomial of degree $\le1$ in the first-period constant
+$\alpha=\Theta_{13}/13$ (even $m$), resp.\ $\alpha^{-1}$ times a polynomial of degree $\le2$ (odd $m$) (Table~\ref{tab:law}); the cells where it
+vanishes (\emph{special classes}) are exactly those where the slot moves up. Excluded: $\lambda\equiv19\pmod{169}$ ($\varepsilon\equiv0$) and, for odd $m$
+and on the second floor, $\lambda\equiv45\pmod{169}$ ($\alpha\equiv0$). The same holds on the second floor $13\le m\le25$, with a modified multiplier
+for the classes $0$ and $1$. The table was fitted on the lifts $k\le7$ and predicted the remaining lifts blindly. The proof is
+computer-assisted: an exact expansion in the third $13$-adic digit of $\lambda$, made finite by transferring the a~priori bound of Print~III to a
+disc in parameter space (Lemma~\ref{lem:disc}).
+\end{abstract}
+
+\section{Setting and notation}
+We follow Print~III (v3.6). $p=13$, $q=12$, $\lambda\equiv6\pmod{13}$ (a primitive root), $P(z)=\lambda z+z^2$, and $B(t)=\sum_{n\ge1}b_nt^n$,
+$b_1=1$, the Poincar\'e (Koenigs) series: $B(\lambda t)=P(B(t))$, equivalently $b_n(\lambda^n-\lambda)=\sum_{i=1}^{n-1}b_ib_{n-i}$ (for $\lambda=6$ this is
+$W(6t)=W(t)^2-6$ with $W=3+B$).
+$\Theta_n=[z^n]P^{\circ q}(z)$, so that $B(\lambda^qt)=\sum_n\Theta_nB(t)^n$ (equation (cmp) of Print~III). The block of an index $n$ is
+$M=\lfloor(n-1)/q\rfloor$, and $\Psi(M)=v_{13}(M!)+6\lfloor M/13\rfloor+\lfloor(M\bmod13)/2\rfloor$; Print~III proves $v_{13}(b_n)\ge-\Psi(M)$.
+Two constants of the lift: $\varepsilon=(\lambda^{12}-1)/13\bmod13$ and $\alpha=\Theta_{13}/13\bmod13$. Both depend only on $\lambda\bmod169$:
+$\lambda^{12}\bmod169$ does, and $\Theta_{13}\in\mathbb Z[\lambda]$ with $13\mid\Theta_{13}(\lambda)$ (Print~III), so $\Theta_{13}\bmod169$ does. Computing
+$\lambda^{12}$ and $\Theta_{13}=[z^{13}]P^{\circ12}$ exactly for the $13$ residues $\lambda=6+13k$ gives (a finite check, see \texttt{frob13\_lifts.py})
+$\varepsilon\equiv11+2k$ and $\alpha\equiv5+7k$, hence $\varepsilon\equiv4(\alpha+1)$; $k\mapsto\alpha$ is a bijection. As in Print~III, $\lambda\equiv19\pmod{169}$ ($\varepsilon\equiv0$) is excluded,
+and $\lambda\equiv45\pmod{169}$ ($\alpha\equiv0$, $\nu(13)\equiv0$) is degenerate.
+A \emph{slot} is a block $\equiv1\pmod{13}$; for $m\ge1$ the slot $13m+1$ contains the index $N=13n$, $n=12m+1$ (the first index of block $m$).
+Print~III shows that the leading term of every slot block vanishes; the slot value is a second-order quantity.
+Slot of block $m$: $N=13n$, $n=12m+1$, block $13m+1$. Multiplier $T(m)$: leading digit of the left side of (cmp) at $N$ divided by the unit of $b_n$
+(at the level $v(b_n)-6m+1$); see \S\ref{sec:table}. Explicitly, if $u_N,u_n$ are the leading $13$-adic digits of $b_N$ at the level $v(b_n)-6m$ and of $b_n$, then $T(m)(\varepsilon|13)^m\equiv-\varepsilon\,u_N/u_n\pmod{13}$ (this is what the program prints).
+
+\section{Proven structural lemmas}
+\begin{lemma}[Iterate coefficients below resonance]\label{lem:theta}
+For $2\le n\le12$: $\Theta_n\equiv13\varepsilon\,\gamma_n\pmod{13^2}$, $\gamma_n=[x^n]\,g/g'$, $g=B^{-1}$; $\gamma_n$ depends only on $\lambda\bmod13$.
+Here $\varepsilon'=(\lambda^{12}-1)/13$. (The lemma explains the size of $\Theta_n$; it is not used in the proofs below.)
+\end{lemma}
+\begin{proof}
+$B$ is the Koenigs map of $P$, so $P^{\circ q}=B\circ(\lambda^q\cdot)\circ B^{-1}$. Since $\lambda$ has order $12$ modulo $13$, the denominators
+$\lambda^k-\lambda$ ($2\le k\le12$) of the coefficients of $B$ and $g=B^{-1}$ are units, so both series are $13$-integral up to degree $12$. With
+$\lambda^q=1+13\varepsilon'$ ($\varepsilon'\equiv\varepsilon$) and $y=g(x)$,
+$P^{\circ q}(x)=B((1+13\varepsilon')y)=\sum_{k\ge0}\frac{(13\varepsilon')^k}{k!}\,y^kB^{(k)}(y)$, and $yB'(y)=g(x)/g'(x)$. In degrees $\le12$ all
+$y^kB^{(k)}(y)\circ g$ are $13$-integral and $k<13$, so the terms $k\ge2$ carry $13^k/k!$, of valuation $\ge2$. \end{proof}
+\begin{lemma}[Frobenius constant]\label{lem:alpha}
+$\Theta_{13}/13\equiv\alpha\equiv-2\,(\varepsilon|13)\,\varepsilon\,u_1\pmod{13}$, $u_1$ the leading unit of block $13$.
+\end{lemma}
+\begin{proof}
+$\Theta_{13}=\lambda^{12}\cdot13\alpha$ (Print~III, proof of Thm.~first(a)) and $\lambda^{12}\equiv1$. By Thm.~first(e), $-\nu(13)\equiv\nu(12)(\alpha/\varepsilon+\sigma')$,
+where $\nu(12)$ and $\sigma'$ depend only on $\lambda\bmod13$; an exact computation at $\lambda=6$ gives $\sigma'\equiv0$, $\nu(12)\equiv9$. Hence
+$\nu(13)\equiv4\alpha/\varepsilon$. With $\nu(13)=-u_1\Pi(12)$ and $\Pi(12)=\varepsilon^6 2^6 6!\equiv8(\varepsilon|13)$ (Euler's criterion) the claim follows.
+\end{proof}
+\begin{lemma}[A priori bound on a parameter disc]\label{lem:disc}
+Let $\lambda=\lambda_0+169t$ and $b_k=\sum_dc_{k,d}t^d$. Then $v_{13}(c_{k,d})\ge-\Psi(\lfloor(k-1)/12\rfloor)+d$.
+\end{lemma}
+\begin{proof}
+Fix $0<\delta<1$ and the Gauss norm $\|f\|=\min_d(v(c_d)-d(1-\delta))$ on $\mathbb Q_{13}[[t]]$ restricted to series of finite norm (the
+sup-valuation on the disc $v(t)\ge-(1-\delta)$, i.e.\ $\lambda\in\lambda_0+13^{1+\delta}\mathbb Z_{13}$). It is multiplicative, and the ring of series
+of norm $\ge0$ is complete. \emph{Perturbation.} For $F\in\mathbb Z[\lambda]$, $F(\lambda_0+169t)-F(\lambda_0)=\sum_{d\ge1}F_{[d]}(\lambda_0)\,169^dt^d$ with
+integral $F_{[d]}:=F^{(d)}/d!$, so the difference has norm $\ge\min_d(2d-d(1-\delta))=1+\delta$.
+The proof of $v(b_n)\ge-\Psi$ in Print~III (Lemma defect / defectall(c)) is an induction on $n$ through the recursion and (cmp) that uses only:
+(i) $\lambda^{n-1}-1$ is a unit for $12\nmid n-1$; (ii) the left factor $L_M=\lambda^{12}(\lambda^{12M}-1)$ of (cmp) at $N=Mq+1$ has valuation exactly
+$1+v(M)$; (iii) $13\mid\Theta_j$ for $2\le j\le2q$; (iv) $\Theta_j\in\mathbb Z[\lambda]$ and $b_1=1$; (v) the combinatorial inequalities for $\Psi$
+stated there, which do not involve $\lambda$. We check (i)--(iii) in $\|\cdot\|$, in the strong form ``the constant term dominates'':
+$f=f(0)(1+h)$ with $\|h\|>0$; then $f$ is invertible and $\|1/f\|=-\|f\|=-v(f(0))$ by the geometric series. (i): $\lambda^{n-1}-1$ is a unit at
+$\lambda_0$ plus a term of norm $\ge1+\delta$. (iii): $\Theta_j(\lambda_0)\equiv0\pmod{13}$ plus a term of norm $\ge1+\delta$, so $\|\Theta_j\|\ge1$.
+(ii): put $\varepsilon'=(\lambda^{12}-1)/13$; by the perturbation bound $\varepsilon'=\varepsilon'(\lambda_0)+r$ with $\|r\|\ge\delta>0$ and $\varepsilon'(\lambda_0)$
+a unit. Then $\lambda^{12M}-1=\sum_{j\ge1}\binom Mj(13\varepsilon')^j$; the term $j=1$ is $13M\varepsilon'$, of norm $1+v(M)$ with dominating constant term,
+and for $j\ge2$, $v\binom Mj\ge v(M)-v(j)$, so these terms have norm $\ge v(M)-v(j)+2j\ge v(M)+2$. Hence $L_M$ satisfies (ii) in the strong
+form. The induction of Print~III only adds and multiplies such factors and divides by those in (i), (ii); it uses no cancellation, so it runs verbatim in $\|\cdot\|$. Running the induction in $\|\cdot\|$ gives $\|b_k\|\ge-\Psi(M_k)$, i.e.\ $v(c_{k,d})\ge-\Psi(M_k)+d(1-\delta)$ for all $\delta\in(0,1)$;
+letting $\delta\to0$ gives the claim. \end{proof}
+
+\section{The first floor}\label{sec:table}
+\begin{theorem}[First floor of slots]\label{thm:floor1}
+Let $\lambda\equiv6\pmod{13}$, $\varepsilon\not\equiv0$, $\alpha=\Theta_{13}/13$, $2\le m\le12$, $n=12m+1$. Unless $T(m)\equiv0$ (special class) or $m$ is
+odd and $\alpha\equiv0$: $v_{13}(b_{13n})=v_{13}(b_n)-6m$ and $T(m)$ is given by Table~\ref{tab:law} (times $(\varepsilon|13)^m$). If $T(m)\equiv0$,
+$v_{13}(b_{13n})\ge v_{13}(b_n)-6m+1$ and the slot depends on the third digit of $\lambda$.
+\end{theorem}
+\begin{table}[h]\centering
+\begin{tabular}{lll}\toprule
+$m$ even, $m=2j$ & $T=3+(4-j)\alpha$ & \\
+$m$ odd & $\alpha T=C+A\alpha+B\alpha^2$ & $(C,A,B)$: $3{:}(12,12,6)$, $5{:}(4,0,1)$, $7{:}(4,1,1)$,\\ & & $9{:}(9,2,9)$, $11{:}(0,5,7)$\\\bottomrule
+\end{tabular}\caption{Slot multipliers on the first floor (mod 13).}\label{tab:law}\end{table}
+\begin{proof}[Proof (computer-assisted)]
+Write $\lambda=\lambda_0+169t$, $\lambda_0=6+13k$, $k\in\{0,2,\dots,12\}$, and let $\ell_m=v(b_n)|_{t=0}-6m$ be the slot level. The block of $N$ is
+$13m+1$ and $\Psi(13m+1)=7m$ for $m\le12$; the block of $n$ is $m$, $\Psi(m)=\lfloor m/2\rfloor$. By Lemma~\ref{lem:disc},
+$v(c_{N,d})\ge-7m+d>\ell_m$ as soon as $d>\lceil m/2\rceil$ (using $v(b_n)|_{t=0}=-\Psi(m)$, verified), and $v(c_{n,d})\ge-\Psi(m)+1$ for $d\ge1$. The
+coefficients of $t^0,\dots,t^D$, $D=\lfloor(7m+6)/13\rfloor+1=\lceil m/2\rceil+1$ for $2\le m\le12$ (exactly what the special cells need), were computed for all $12\cdot11$ cells by \texttt{tslot\_certified.c}
+(GMP), in $13$-adic fixed point with every division checked to be exact and the number of correct digits tracked; each cell prints its precision
+and a flag \texttt{CERT}, and all $132$ cells have \texttt{CERT=1}. Ordinary cells: $v(c_{N,0})=\ell_m$, $v(c_{N,d})>\ell_m$ for $1\le d\le D$, so the
+slot valuation and digit $T(m)(\varepsilon|13)^m$ are independent of $t$ ($118$ cells, all equal to the table). Special cells ($T\equiv0$, $9$ cells):
+$v(c_{N,0})\ge\ell_m+1$ and $\min_{d\ge1}v(c_{N,d})=\ell_m+1$; thus the digit at level $\ell_m+1$ is a non-constant polynomial in $t$ of degree
+$\le D<13$, hence takes different values on $t\bmod13$: the slot depends on the third digit of $\lambda$. Five cells (odd $m$, $\alpha\equiv0$)
+are excluded. \end{proof}
+\begin{theorem}[Second floor]\label{thm:floor2}
+Under the hypotheses of Theorem~\ref{thm:floor1} and $\alpha\not\equiv0$, for $13\le m\le25$ the same statement holds (for special cells with $m\ge23$ only the bound $v\ge v(b_n)-6m+1$) with the multiplier of the class
+$r=m\bmod13$ from Table~\ref{tab:law}, extended by $T\equiv3+4\alpha$ for $r=0$ ($m=13$) and for $m=14$; the special cells are exactly the zeros of the
+multiplier: for $r\ne0,1$ in the same (class, lift) positions as on the first floor; for $r=0,1$ at the zero $k=8$ of $3+4\alpha$.
+\end{theorem}
+\begin{proof}[Proof (computer-assisted)] As for Theorem~\ref{thm:floor1}. Now $\Psi(13m+1)=7m+1$ and $\Psi(m)=7+\lfloor(m-13)/2\rfloor$, so the
+$t$-tail lies above the level for $d>m-6-\lfloor(m-13)/2\rfloor$, which is $<D=\lfloor(7m+6)/13\rfloor+1$ for all $13\le m\le25$. $143$ checked cells
+($k\ne1$; $13$ cells with $k=3$ excluded); $0$ mismatches. In the special cell $m=18$, $k=10$ the shift at $t=0$ is $2$.
+All $143$ cells were recomputed by \texttt{tslot\_certified.c} with $S=8m+120$, $R=S+250$: all have \texttt{CERT=1}, $132$ ordinary, $11$ special, the same as the uncertified run. In the special cells with $D\ge13$ ($m=23,24,25$) only the shift $\ge+1$ is claimed; the dependence on the third digit is not.\end{proof}
+
+\section{Observations (not proved)}
+\begin{itemize}
+\item Blind test: the multiplier table, fitted on $k\le7$, predicted all zero/non-zero cells for $k=8,\dots,12$ ($50/50$).
+\item Even classes: the contribution of $\Theta_n$, $n\le12$, equals $3+3\alpha$ for $m=2$ and $m=6$; the $j$-dependence $-(j-1)\alpha$ comes from $n\ge13$.
+\item The multiplier does not depend on the floor (Theorems~\ref{thm:floor1}--\ref{thm:floor2}); class $1$ deviates from the third floor on ($m=27$: shift $-1$ relative to the second-order level; this is still compatible with the bound
+$v\ge-\Psi$ of Print~III).
+\end{itemize}
+\section{Open problems}
+(1) A proof for all floors at once: a cancellation lemma for the contributions of large blocks in the digit ring of Print~III (they lie one or more
+digits below the slot level and cancel). (2) A closed form of the odd-class coefficients $(C,A,B)$. (3) Class $1$ for $m\ge27$.
+\appendix\section{Cell tables}
+P: proved (shift $0$, multiplier as in Table~\ref{tab:law}); $\star$: special (shift $\ge1$ proved, multiplier $\equiv0$); $\times$: excluded ($\alpha\equiv0$). Rows: $k$ ($\lambda\bmod169=6+13k$).
+\begin{table}[h]\centering\small\begin{tabular}{lccccccccccc}\toprule
+$k\backslash m$ & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12\\\midrule
+0 (6) & P & P & $\star$ & P & P & P & P & P & P & P & P\\
+2 (32) & P & P & P & P & P & P & P & P & P & P & P\\
+3 (45) & P & $\times$ & P & $\times$ & P & $\times$ & P & $\times$ & P & $\times$ & P\\
+4 (58) & P & $\star$ & P & P & P & P & P & P & P & P & P\\
+5 (71) & P & P & P & P & P & P & P & P & P & P & P\\
+6 (84) & P & P & P & P & P & P & P & P & P & P & $\star$\\
+7 (97) & P & P & P & P & P & P & P & P & P & P & P\\
+8 (110) & P & P & P & P & P & P & P & P & P & P & P\\
+9 (123) & P & P & P & $\star$ & P & P & P & P & $\star$ & $\star$ & P\\
+10 (136) & P & P & P & $\star$ & $\star$ & P & P & P & P & P & P\\
+11 (149) & P & $\star$ & P & P & P & P & P & P & P & P & P\\
+12 (162) & P & P & P & P & P & P & P & P & P & P & P\\
+\bottomrule\end{tabular}\caption{First floor, $m=2,\dots,12$.}\end{table}
+\begin{table}[h]\centering\small\begin{tabular}{lccccccccccccc}\toprule
+$k\backslash m$ & 13 & 14 & 15 & 16 & 17 & 18 & 19 & 20 & 21 & 22 & 23 & 24 & 25\\\midrule
+0 (6) & P & P & P & P & $\star$ & P & P & P & P & P & P & P & P\\
+2 (32) & P & P & P & P & P & P & P & P & P & P & P & P & P\\
+3 (45) & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$\\
+4 (58) & P & P & P & $\star$ & P & P & P & P & P & P & P & P & P\\
+5 (71) & P & P & P & P & P & P & P & P & P & P & P & P & P\\
+6 (84) & P & P & P & P & P & P & P & P & P & P & P & P & $\star$\\
+7 (97) & P & P & P & P & P & P & P & P & P & P & P & P & P\\
+8 (110) & $\star$ & $\star$ & P & P & P & P & P & P & P & P & P & P & P\\
+9 (123) & P & P & P & P & P & $\star$ & P & P & P & P & $\star$ & $\star$ & P\\
+10 (136) & P & P & P & P & P & $\star$ & $\star$ & P & P & P & P & P & P\\
+11 (149) & P & P & P & $\star$ & P & P & P & P & P & P & P & P & P\\
+12 (162) & P & P & P & P & P & P & P & P & P & P & P & P & P\\
+\bottomrule\end{tabular}\caption{Second floor, $m=13,\dots,25$.}\end{table}
+\section{Reproducibility}
+Build: \texttt{cc -O1 -o tslot\_cert tslot\_certified.c -lgmp} (GMP 6.x). Run: \texttt{./tslot\_cert $\lambda_0$ $m$ $D$ $S$ $R$} with
+$D=\lfloor(7m+6)/13\rfloor+1$; first floor $S=110$, $R=260$; second floor $S=8m+120$, $R=S+250$ (drivers \texttt{run\_floor2\_certified.sh}, \texttt{cell\_one.sh}; a cell
+with \texttt{CERT=0} is rerun with $S,R$ multiplied by $8/5$). A cell is certified when every division was exact on known digits and all
+coefficients $t^0,\dots,t^D$ are known beyond the level $+1$. Verdicts: \texttt{python3 check\_cells\_certified.py} \emph{output}.\\
+SHA-256:\\ \small \texttt{tslot\_certified.c} fad24765615132a9a940425d88f5f40e048e9aa0498327b742e54e6f990665e9\\ \texttt{check\_cells\_certified.py} 978aa6a84d915513c01945520c362afcf6eca888143867b954249d42ad6a340e\\ \texttt{run\_floor2\_certified.sh} e6612f12902055ecec41e11fb890b95e2d64f831450a630d44525512a401fa71\\ \texttt{cell\_one.sh} 85acb46f04c80ac88acef66c3dee9f33c1088f4a00b5328e5fe0656552420665\\ \texttt{cells\_first\_floor\_certified\_v3.txt} 63476a6179f135b93c47b88d279ed4eca67f49617d0f8a446f142df74dddd180\\ \texttt{cells\_first\_floor\_certified\_v3\_verdict.txt} 2a23fa5d86b94e0a8580864fe42e89dcbaf8539bfc153ae4c3610ba6be8eedaf\\ \texttt{cells\_second\_floor\_certified\_v3.txt} b2a7cf8429b10cbeb9baf9eb76a057646f216f44b7b68523b1f9ca86cdd6c3f2\\ \texttt{cells\_second\_floor\_certified\_v3\_verdict.txt} 23436e1cabd3f3f00441f7b644968123156c6e833864343ea0e325ef1b5e08a9\\ \texttt{frob13\_lifts.py} 91a9abe3cd29aaffa8be249e926e66d7b2e8db909beea0338f08a6a0213d1237
+\normalsize
+\end{document}
+

@@ -1,0 +1,130 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\dev}{\operatorname{dev}}
+\title{Quantitative Rigidity from Near-Simplicity in\\ Chiral Pure-Connection Gravity}
+\author{Pavlo Hinkulov\\ \small Independent researcher}
+\date{18 December 2026 \quad (version 8; v7: 13 December 2026)}
+\begin{document}\maketitle
+\begin{abstract}
+For a four-dimensional chiral pure-connection action $S[A]=\int f(X)\,\Omega$, with $F^i\wedge F^j=X^{ij}\Omega$ and $f$ homogeneous of degree one, the variational two-forms $B^i=(\nabla_Xf)^{ij}F^j$ have wedge matrix $W=(\nabla_Xf)X(\nabla_Xf)^T$. Exact Pleba\'nski simplicity $W\propto I$ selects the GR density $f_{\rm GR}\propto(\Tr\sqrt X)^2$ on a coherent nondegenerate branch; this endpoint is prior work. We establish a quantitative refinement on the real definite sector. With $Y=X^{1/2}$, $s=\Tr Y$, $Q=Y\nabla_Xf$ and $H=f/s^2$, orthogonal invariance gives $W=Q^2$ and the exact identity $\nabla_YH=\frac2{s^2}(Q-\bar qI)$. With $\delta=\lambda_{\max}(W)-\lambda_{\min}(W)$, $\kappa=\min_{i<j}|q_i+q_j|$, $K=\max_{i<j}|q_i+q_j|$ and normalised weights $w_i=y_i/s$, we prove the two-sided bound
+\[\frac{2\mu\,\delta}{Ks^2}\le\|\nabla_YH\|_{\rm op}\le\frac{2(1-w_{\min})\,\delta}{\kappa s^2},\qquad \mu=\max\{\tfrac12,w_{i_-},w_{i_+}\},\]
+and show that both constants are attained: the upper one exactly, for every parameter value, on an explicit family, and the lower one identically in dimension two. Without spectral information this reduces to $\delta/(Ks^2)\le\|\nabla_YH\|\le2\delta/(\kappa s^2)$. We integrate the estimate to a finite-distance constitutive tube, give a representative-independent normalisation, and show that the raw defect distinguishes locally bulk-equivalent representatives related by the Pontryagin density. After selecting the isotropic-response representative $f(I)=3g^{(2)}$, the first anisotropic response obeys $\lim_{t\to0}\dev\hat W(I+tT)/t^2=g^{(2)}(4g^{(3)}-3g^{(2)})\dev(T^2)/36$, the coupling combination that multiplies the known tree-level parity-violating $-+++$ graviton amplitude. A four-dimensional and Lorentzian/PDE firewall states what is not claimed. Accompanying scripts check, in exact or seeded floating-point arithmetic, the gradient identity, all four bounds, the sharpness claims (at sample parameter values), the susceptibility formula on an explicit non-GR family and the complex bound; the tube theorem and the tangent-space proposition are proved but not machine-checked, and the scattering amplitude is quoted from the literature, not recomputed.
+\end{abstract}
+
+\section{Scope and relation to prior work}
+The Pleba\'nski formulation of four-dimensional GR and its pure-connection reduction are standard \cite{Pleb,CJD89,CJD91,CJDM,Kr11PRL,Kr11PRD}. In the pure-connection description the GR density is proportional to $(\Tr\sqrt X)^2$ on an appropriate square-root branch, and Krasnov observed that requiring the response two-forms to be simple selects this function \cite{Kr11PRL}. We therefore make no priority claim for the exact zero-defect selector. Our subject is the finite-defect problem: how strongly does an almost simple response constrain the shape of a homogeneous invariant constitutive density, and does any part of the constitutive defect survive the locally inert topological direction and reach a known on-shell coupling? The matrix theorems are representation-level statements; the scattering bridge is formulated only after an isotropic-response representative is selected within the local Pontryagin-equivalence class. The result is distinct from geometric rigidity of Einstein metrics \cite{FKS,Artacho}: those works control nearby metrics or Hessians of action functionals, whereas the present estimates live in finite-dimensional curvature-matrix space. Spectral-function calculus \cite{Lewis} supplies the differentiability framework.
+
+\emph{Established here:} the response-gradient identity (Theorem~\ref{thm:grad}); the two-sided finite-defect estimate, unconditioned (Theorem~\ref{thm:two}) and spectrally conditioned (Theorems~\ref{thm:up},~\ref{thm:low}), with sharpness of all constants; the finite-distance tube; the representative-independent normalisation and fixed-Pontryagin corollaries; the tangent-space corollary; and Proposition~\ref{prop:sus}, which identifies a local response susceptibility with the coupling entering the published $-+++$ amplitude. The scattering calculation itself is not rederived.
+
+\section{Pure-connection response on the definite cone}
+Let $\mathcal D\subset\mathrm{Sym}^+_n$, $n\ge2$, be a connected, open, $O(n)$-invariant cone and $f:\mathcal D\to\mathbb R$ be $C^1$, invariant under orthogonal congruence and homogeneous of degree one. The matrix gradient $M=\nabla_Xf$ is defined by $Df_X[Z]=\Tr(MZ)$. For a chiral connection write $F^i\wedge F^j=X^{ij}\Omega$ for a nonvanishing four-form $\Omega$. The variational two-forms are $B^i=M^{ij}F^j$, hence $B^i\wedge B^j=W^{ij}\Omega$ with $W=MXM^T$, and $\dev W$ is the algebraic Pleba\'nski simplicity defect. Under $\Omega\mapsto\mu\Omega$, $X\mapsto\mu^{-1}X$, $M$ is unchanged and $W\mapsto\mu^{-1}W$: exact simplicity is representative-independent, the raw size of $\dev W$ is not.
+\begin{lemma}\label{lem:comm}$[M,X]=0$ on $\mathcal D$.\end{lemma}
+\begin{proof}For $A^T=-A$, $0=\frac{d}{dt}f(e^{tA}Xe^{-tA})|_0=\Tr((XM-MX)A)$; $XM-MX$ is skew and the pairing is nondegenerate on skew matrices.\end{proof}
+Set $Y=X^{1/2}$, $s=\Tr Y$, $Q=YM$, $H=f/s^2$. By Lemma~\ref{lem:comm}, $Y,M,Q$ commute, so $W=Q^2$ and, by Euler homogeneity, $f=\Tr(YQ)$.
+
+\section{Exact response-gradient identity}
+\begin{theorem}\label{thm:grad}Regarding $H$ as a function of $Y$, $\nabla_YH=\frac{2}{s^2}(Q-\bar qI)$ with $\bar q=\Tr(YQ)/s$.\end{theorem}
+\begin{proof}$D(f\circ X)_Y[Z]=\Tr(M(YZ+ZY))=2\Tr(QZ)$ and $Ds_Y[Z]=\Tr Z$, so $DH_Y[Z]=\frac2{s^2}\Tr(QZ)-\frac{2f}{s^3}\Tr Z=\frac2{s^2}\Tr((Q-\bar qI)Z)$.\end{proof}
+\begin{corollary}[Exact endpoint]\label{cor:exact}If $U\subset\mathcal D$ is path-connected and response-sign-coherent ($Q$ definite of one sign on $U$) and $W=\rho I$ there, then $f=C(\Tr\sqrt X)^2$ on $U$; conversely.\end{corollary}
+\begin{proof}$Q^2=\rho I$ and definiteness give $Q=\pm\sqrt\rho I$, so $\nabla_YH=0$.\end{proof}
+\begin{remark}$Q=\mathrm{diag}(1,-1,1)$ has $Q^2=I$ but is not scalar: a branch condition is necessary.\end{remark}
+
+\section{Two-sided quantitative rigidity}
+Let $q_1,\dots,q_n$ be the eigenvalues of $Q$, $w_i=y_i/s$ the normalised eigenvalues of $Y$ in a common eigenbasis, and
+\[\delta=\lambda_{\max}(W)-\lambda_{\min}(W),\quad\kappa=\min_{i<j}|q_i+q_j|,\quad K=\max_{i<j}|q_i+q_j|,\quad w_{\min}=\min_iw_i .\]
+Since $\delta=\max|q_i^2-q_j^2|=\max|q_i-q_j||q_i+q_j|$, one has $\delta/K\le\mathrm{diam}(q)\le\delta/\kappa$ whenever $\kappa>0$.
+\begin{theorem}[Invariant two-sided rigidity]\label{thm:two}Wherever $\kappa>0$, $\ \frac{\delta}{Ks^2}\le\|\nabla_YH\|_{\rm op}\le\frac{2\delta}{\kappa s^2}$.\end{theorem}
+\begin{proof}$\bar q=\sum w_iq_i$ lies in $[q_{\min},q_{\max}]$, so $\frac12\mathrm{diam}(q)\le\max_i|q_i-\bar q|\le\mathrm{diam}(q)$; combine with Theorem~\ref{thm:grad}.\end{proof}
+\begin{theorem}[Conditioned upper bound]\label{thm:up}Wherever $\kappa>0$, $\ \|\nabla_YH\|_{\rm op}\le\frac{2(1-w_{\min})\,\delta}{\kappa s^2}$, a strict improvement of Theorem~\ref{thm:two} by the factor $1-w_{\min}\in[\frac{n-1}n,1)$.\end{theorem}
+\begin{proof}For the index $i$ attaining $q_{\max}$, $q_{\max}-\bar q=\sum_{j\ne i}w_j(q_{\max}-q_j)\le(1-w_i)\mathrm{diam}(q)\le(1-w_{\min})\mathrm{diam}(q)$; symmetrically for $\bar q-q_{\min}$.\end{proof}
+\begin{theorem}[Conditioned lower bound]\label{thm:low}Let $I_-$ and $I_+$ be the sets of indices at which $q_i$ attains $q_{\min}$ and $q_{\max}$, let $w_{i_\mp}=\sum_{i\in I_\mp}w_i$ (for simple extremal eigenvalues this is the weight of the unique index), and $\mu=\max\{\frac12,w_{i_-},w_{i_+}\}$. Then $\|\nabla_YH\|_{\rm op}\ge\frac{2\mu\,\delta}{Ks^2}$.\end{theorem}
+\begin{proof}$q_{\max}-\bar q=\sum_jw_j(q_{\max}-q_j)\ge w_{i_-}\mathrm{diam}(q)$ and $\bar q-q_{\min}\ge w_{i_+}\mathrm{diam}(q)$; the two add to $\mathrm{diam}(q)$, so the larger is $\ge\mu\,\mathrm{diam}(q)\ge\mu\delta/K$. (Using the summed weight is never weaker than taking the maximum of single weights over the tied indices.)\end{proof}
+\begin{corollary}[Traceless defect]With $D=\dev W$, $\frac{\|D\|_{\rm op}}{Ks^2}\le\|\nabla_YH\|_{\rm op}\le\frac{4\|D\|_{\rm op}}{\kappa s^2}$, since $\|D\|\le\delta\le2\|D\|$.\end{corollary}
+\begin{corollary}[Normalised form]With $\hat Q=Q/s$, $\hat W=W/s^2$, $\hat\delta=\delta/s^2$, $\hat\kappa=\kappa/s$, $\hat K=K/s$, all invariant under $\Omega\mapsto\mu\Omega$: $\hat\delta/\hat K\le s\|\nabla_YH\|\le2(1-w_{\min})\hat\delta/\hat\kappa$.\end{corollary}
+
+\subsection{Sharpness}
+\begin{proposition}\label{prop:sharp}For $n=3$ and $f_{a,b}=a(\Tr\sqrt X)^2+b\Tr X$ ($a,b>0$), $q_i=as+by_i$, and:
+(i) at $Y=\mathrm{diag}(1,1,2)$ the lower bound of Theorem~\ref{thm:two} holds with equality;
+(ii) along $Y_\varepsilon=\mathrm{diag}(\varepsilon,1,1)$ the ratio of $\|\nabla_YH\|$ to the unconditioned upper bound is $2/(2+\varepsilon)\to1$, so the constant $2$ cannot be lowered without spectral information;
+(iii) along the same family the conditioned bound of Theorem~\ref{thm:up} holds with \emph{equality for every} $\varepsilon\in(0,1)$;
+(iv) for $n=2$ the bound of Theorem~\ref{thm:low} holds with equality for every weight.\end{proposition}
+\begin{proof}(i) $s=4$, $q_1=q_2=4a+b$, $q_3=4a+2b$, $\bar q=(q_1+q_3)/2$, $K=q_1+q_3$, $\delta=(q_3-q_1)K$. At this point (i) $w_{i_-}=w_1+w_2=\frac12$, $w_{i_+}=w_3=\frac12$, so $\mu=\frac12$ and the bound of Theorem~\ref{thm:low} is attained as well: its sharpness is not confined to $n=2$. (ii)--(iii) $s=2+\varepsilon$, $q_2=q_3$, $\bar q=(\varepsilon q_1+2q_2)/s$, $|q_1-\bar q|=2(q_2-q_1)/s\ge|q_2-\bar q|$, so $\|\nabla_YH\|=4(q_2-q_1)/s^3$; with $\kappa=q_1+q_2$, $\delta=(q_2-q_1)\kappa$, $w_{\min}=\varepsilon/s$, the conditioned bound equals $4(q_2-q_1)/s^3$. (iv) For $n=2$, $\max_i|q_i-\bar q|=\max(w_1,w_2)\mathrm{diam}(q)=\mu\,\mathrm{diam}(q)$ and $\mathrm{diam}(q)=\delta/K$.\end{proof}
+The sharpness family uses the topological direction $b\Tr X$; Proposition~\ref{prop:sharp} is a statement about raw representatives, not about physical sharpness after quotienting topological terms (Section~\ref{sec:top}).
+
+\section{Finite-distance constitutive tube}
+\begin{theorem}\label{thm:tube}Let $U\subset\mathcal D$ be path-connected with $\delta\le\eta$, $\kappa\ge\kappa_*>0$, $s\ge s_*>0$ and $w_{\min}\ge w_*\ge0$ on $U$. For a piecewise $C^1$ path $Y(t)$, $t\in[0,1]$, in $Y$-space with $Y(t)^2\in U$ for all $t$, of nuclear length $L_\gamma=\int\|\dot Y\|_*dt$,
+\[|H(Y_1)-H(Y_0)|\le\frac{2(1-w_*)\,\eta L_\gamma}{\kappa_*s_*^2}.\]\end{theorem}
+\begin{proof}$|\dot H|=|\Tr(\nabla_YH\,\dot Y)|\le\|\nabla_YH\|_{\rm op}\|\dot Y\|_*$; apply Theorem~\ref{thm:up} and integrate.\end{proof}
+In the trace gauge $Z=Y/s$ ($\Tr Z=1$) the same bound holds with hatted quantities and depends only on constitutive shape; $w_{\min}\ge w_*$ becomes $\lambda_{\min}(Z)\ge w_*$. Vacuum equations are insensitive to a global factor in $f$; matter coupling and quantum normalisation can restore sensitivity to it.
+
+\section{Infinitesimal rigidity at the GR ray}
+\begin{proposition}\label{prop:tan}Let $f_\epsilon=f_0+\epsilon\phi+R_\epsilon$ on a connected open $U$, $f_0=C(\Tr\sqrt X)^2$, $C\ne0$, with $\|R_\epsilon\|_{C^1(K)}\le c_K\epsilon^2$ on each compact $K\subset U$, all $f_\epsilon,\phi$ invariant and degree-one homogeneous, and $\sup_K\|\dev W_\epsilon\|=O_K(\epsilon^2)$. Then $\phi=c(\Tr\sqrt X)^2$. (Here $C$ is the fixed GR normalisation and $c_K$ the remainder constant on $K$.)\end{proposition}
+\begin{proof}Call a \emph{spectral patch} an open subset of $U$ on which the eigenvalues of $X$ are simple; there they can be ordered $x_1<\dots<x_n$, $y_i=\sqrt{x_i}$ are smooth, and $f_\epsilon(X)=F_\epsilon(y)$ with $F_\epsilon$ symmetric. Such patches are dense in $U$, and the conclusion extends by continuity. Let $r_i=y_i^2m_i^2$ denote the eigenvalues of $W_\epsilon$ ($m_i$ the eigenvalues of $M$), in the same order. On a patch $F_\epsilon(y)=Cs^2+\epsilon\Phi+O_{C^1}(\epsilon^2)$, and $W$ has eigenvalues $p_i^2/4$, $p_i=\partial_iF_\epsilon$, so $r_i-r_j=\epsilon Cs(\partial_i\Phi-\partial_j\Phi)+O(\epsilon^2)$. Hence $d\Phi\propto ds$; degree two in $y$ gives $\Phi=cs^2$, and connectedness fixes $c$.\end{proof}
+
+\section{Embedding in chiral GR}
+Variation of $S=\int f(X)\Omega$ gives $D_AB^i=0$ with $B^i=M^{ij}F^j$, so $W$ is the actual response-wedge matrix. The Pleba\'nski parent action $S[B,A,\Psi]\propto\int[B^i\wedge F^i-\frac12(\Psi^{ij}+\frac\Lambda3\delta^{ij})B^i\wedge B^j]$ imposes $B^i\wedge B^j-\frac13\delta^{ij}B^k\wedge B^k=0$; for $\Lambda\ne0$, eliminating auxiliary fields gives $f_{\rm GR}\propto\Lambda^{-1}(\Tr\sqrt X)^2$ up to convention-dependent factors \cite{Kr11PRL}. General homogeneous pure-connection theories keep two propagating degrees of freedom while differing from GR \cite{Kr11PRD}; the theorems above quantify the stronger response-simplicity condition.
+
+\section{Topological equivalence and the isotropic-response representative}\label{sec:top}
+$\Tr X\,\Omega=F^i\wedge F^i$ is the Pontryagin density \cite{Kr11PRL,Kr12}. Hence $f\mapsto f_c=f+c\Tr X$ changes the action by $c\int F^i\wedge F^i$, with vanishing bulk variation by the Bianchi identity, while the raw $M,Q,W$ change. A small raw defect is therefore not by itself a physical distance from GR. We use the de Sitter normalisation of Delfino--Krasnov--Scarinci \cite{DKS2}, $\hat X^{ij}=\frac1{8iM^4}\epsilon^{\mu\nu\rho\sigma}F^i_{\mu\nu}F^j_{\rho\sigma}$, $\hat X|_{\rm bg}=I$, and parametrise the response at $I$ as follows. For any representative, Lemma~\ref{lem:comm} and $O(3)$-invariance give $M(I)=mI$ with $m=f(I)/3$ by Euler homogeneity, and the linear and trace-free quadratic responses of $M$ to symmetric traceless $T$ are isotropic; we \emph{define} the couplings $g^{(2)},g^{(3)}$ by
+\[\tfrac{d}{dt}M(I+tT)\big|_{0}=-\tfrac{g^{(2)}}2T,\qquad \dev\tfrac12\tfrac{d^2}{dt^2}M(I+tT)\big|_{0}=\tfrac{g^{(3)}}2\dev(T^2).\]
+These are second and third derivatives of $f$, hence unchanged by $f\mapsto f+c\Tr X$, which shifts only $m$ by $c$. The couplings agree with those of \cite{DKS2}: their eq.~(9) gives $f^{(2)}_{ijkl}=-\frac{g^{(2)}}2P_{ijkl}$, and contracting their eq.~(10) twice with traceless $T$ gives trace-free part $g^{(3)}\dev(T^2)$. Only after this do we choose the representative. In the representative with $m=g^{(2)}$ fixed below,
+\begin{equation}M(I+tT)=g^{(2)}I-\frac{g^{(2)}}2tT+\frac{g^{(3)}}2t^2\dev(T^2)+\beta_Tt^2I+o(t^2)\label{eq:param}\end{equation}
+where $\beta_T$ collects the trace part. The shift by $c\Tr X$ changes $f(I)$ by $3c$ and leaves $g^{(2)},g^{(3)}$ unchanged. GR obeys $f_{\rm GR}(I)=3g^{(2)}_{\rm GR}$ (\cite{DKS2}, eq.~(13): $f_{\rm GR}(\delta)=3M_p^2/M^2$, $g^{(2)}_{\rm GR}=M_p^2/M^2$, $g^{(3)}_{\rm GR}=3M_p^2/(4M^2)$), and we fix the \emph{isotropic-response representative} by $f(I)=3g^{(2)}$, i.e.\ $c_*=(3g^{(2)}-f(I))/3$. In it the first anisotropic response of $W$ cancels.
+\begin{corollary}If $f_c$ is exactly simple on a coherent branch for some constant $c$, then $f=C(\Tr\sqrt X)^2-c\Tr X$: GR plus a locally inert Pontryagin term. The tube estimate applied to a fixed $f_c$ controls the distance to the GR ray modulo that term; $c$ must be constant.\end{corollary}
+
+\section{A response susceptibility tied to a graviton-scattering coupling}
+\begin{proposition}\label{prop:sus}Let $f$ be $C^3$, invariant and degree-one homogeneous near $I\in\mathrm{Sym}^+_3$, in the representative $f(I)=3g^{(2)}$. For symmetric traceless $T$,
+\[\lim_{t\to0}\frac{\dev\hat W(I+tT)}{t^2}=\frac{g^{(2)}(4g^{(3)}-3g^{(2)})}{36}\dev(T^2),\qquad\hat W=W/(\Tr\sqrt X)^2 .\]\end{proposition}
+\begin{proof}With $m=f(I)/3=g^{(2)}$ and \eqref{eq:param}, the $O(t)$ term of $W=M(I+tT)M$ is $2m(-\frac{g^{(2)}}2T)+m^2T=0$. At $O(t^2)$ the trace-free part is $(mg^{(3)}-mg^{(2)}+\frac{(g^{(2)})^2}4)\dev(T^2)=\frac{g^{(2)}(4g^{(3)}-3g^{(2)})}4\dev(T^2)$, and $(\Tr\sqrt{I+tT})^2=9+O(t^2)$ divides by $9$.\end{proof}
+For $T_*=\mathrm{diag}(1,1,-2)$ the signed susceptibility $L_*=\lim_{t\to0}(\hat W_{33}-\hat W_{11})/t^2$ equals $g^{(2)}(4g^{(3)}-3g^{(2)})/12$; it vanishes for GR, where $g^{(3)}=\frac34g^{(2)}$. In the published normalisation \cite{DKS2}, the tree-level parity-violating amplitude is\footnote{Quoted from \cite{DKS2}, arXiv:1210.6215v2 (21 October 2014): the amplitude is eq.~(165) (spinor form eq.~(164)), $M_p^2=M^2g^{(2)}$ is eq.~(140), $\hat X$ is eq.~(4), the couplings are defined in eqs.~(9)--(10) and their GR values in eq.~(13). We checked these formulas against the arXiv text; we did not recompute the Feynman-diagram calculation.} $M_{-+++}=\frac{4g^{(3)}-3g^{(2)}}{8iM^2M_p^4}s_Mt_Mu_M$ with $M_p^2=M^2g^{(2)}$, which gives
+\[M_{-+++}=\frac{3L_*}{2iM_p^6}\,s_Mt_Mu_M,\]
+dimensionless as required. \emph{Convention statement.} Our $g^{(3)}$ is the trace-free quadratic response of $M$; Proposition~\ref{prop:sus} is exact in this convention (checked independently on an explicit non-GR family, where $L_*=-101/147$). As shown above, this convention coincides with the derivative parametrisation of eqs.~(9)--(10) of \cite{DKS2}, so the identification with the amplitude holds as quoted; the vanishing of both $L_*$ and $M_{-+++}$ exactly at the GR value $g^{(3)}=\frac34g^{(2)}$ is a convention-independent consistency check. A different normalisation of $g^{(3)}$ in \cite{DKS2} would rescale the factor $3/2$, not the vanishing locus. The single susceptibility does not determine the full $++++$ amplitude, which involves further couplings.
+
+\section{Four-dimensional and Lorentzian/PDE firewall}
+$F^i\wedge F^j$ defines $X^{ij}$ against a volume form only in $D=4$; the chiral internal rank is $n=3$. At linearised level the propagating connection is spatial symmetric trace-free transverse: $6-1-3=2$ components; equivalently $18$ complex canonical components and seven first-class constraints leave $(18-14)/2=2$ before reality conditions. The linearised Lorentzian two-polarisation sector with a Hermitian Hamiltonian is known around de Sitter \cite{DKS1}; this justifies using the perturbative coupling above as a diagnostic. Nonlinear Lorentzian reality is not established, and generic chiral deformations obstruct it \cite{KM}. There is no unconditional PDE bridge: the theorems control a first constitutive response, while field equations depend on higher derivatives of $f$ (e.g.\ $h_N(u)=\epsilon N^{-1}\sin Nu$ has $\|h'_N\|\le\epsilon$, $\|h''_N\|=\epsilon N$). Positivity of the gauge-fixed Hessian and local rigidity on compact Einstein manifolds with negative $R^+$ \cite{FKS}, and linear stability under a related chiral condition \cite{Artacho}, are anchors for a future PDE theorem under independent $C^2$/Sobolev assumptions. No quantum/RG closure is claimed \cite{GKS}.
+
+\section{Complex-matrix continuation (algebraic only)}
+\begin{remark}\label{rem:complex}On a sheet where $f$ is holomorphic, degree-one homogeneous and complex-orthogonally invariant, with $M^T=M$, $[M,Y]=0$ and $Y,Q$ simultaneously diagonalisable, the identity $\nabla_YH=\frac2{s^2}(Q-\bar qI)$ persists for the bilinear pairing (same proof as Theorem~\ref{thm:grad}), and for $\alpha\in\mathbb C$ with $Q+\alpha I$ invertible
+\[\|\nabla_YH\|_{\rm op}\le\frac{2(1+\chi)}{|s|^2}\|W-\alpha^2I\|_{\rm op}\|(Q+\alpha I)^{-1}\|_{\rm op},\qquad\chi=\|Y\|_*/|\Tr Y|.\]
+\emph{Proof.} $Q-\bar qI=(Q-\alpha I)-(\bar q-\alpha)I$. In a common eigenbasis $\bar q-\alpha=\sum_iy_i(q_i-\alpha)/s$, so $|\bar q-\alpha|\le\chi\,\|Q-\alpha I\|_{\rm op}$ (here $\|Y\|_*=\sum|y_i|$). Hence $\|Q-\bar qI\|_{\rm op}\le(1+\chi)\|Q-\alpha I\|_{\rm op}$, and $Q-\alpha I=(W-\alpha^2I)(Q+\alpha I)^{-1}$ since $Q$ commutes with itself. \qed
+Diagonal examples ($Y=\mathrm{diag}(1,2,3)$, $Q_\epsilon=\mathrm{diag}(-1+\epsilon,1,1)$; and $Y_\epsilon=\mathrm{diag}(1,-1+\epsilon)$) show that both conditioning factors are needed. This is not a Lorentzian theorem.\end{remark}
+
+\section{Claims ledger}
+\begin{center}\small\begin{tabular}{p{6cm}p{2.4cm}p{2.3cm}p{3.8cm}}\toprule
+Statement & Status & Check & Open\\\midrule
+Thm~\ref{thm:grad} response-gradient identity & proved & Thm2 & --\\
+Thm~\ref{thm:two} unconditioned two-sided bound & proved & Thm5 & --\\
+Thm~\ref{thm:up} conditioned upper, exact on $Y_\varepsilon$ & proved, sharp & Thm6, Prop10(iii) & --\\
+Thm~\ref{thm:low} conditioned lower & proved, sharp & Thm7, Prop10(iv) & --\\
+Prop.~\ref{prop:sharp} sharpness (i)--(iv) & proved & Prop10(i)--(iv) & --\\
+Thm~\ref{thm:tube} conditioned tube & proved & not checked & --\\
+Prop.~\ref{prop:tan} tangent rigidity & proved & not checked & --\\
+Prop.~\ref{prop:sus} susceptibility & proved & Prop14 (explicit family) & --\\
+Rem.~\ref{rem:complex} complex bound & proved & Rem15 (random) & --\\
+Link to $M_{-+++}$ & quoted from \cite{DKS2}, eqs.~(140), (165) & conventions matched to eqs.~(9),(10),(13); GR zero & amplitude not recomputed\\
+Nonlinear Lorentzian reality; PDE stability; RG closure & not claimed & -- & see firewall\\\bottomrule
+\end{tabular}\end{center}
+
+\section*{Reproducibility}
+Code (MIT licence) is archived with this preprint; check labels equal the theorem numbers above. \texttt{check\_bounds.py}: Theorem~\ref{thm:grad} (finite differences, 2000 points, $n=3$), Theorem~\ref{thm:two} ($2\times10^5$ random spectra, $n=3$), Theorems~\ref{thm:up}, \ref{thm:low} ($2\times10^5$ random spectra each, $n=2..5$), Proposition~\ref{prop:sharp}(i)--(iii) (exact), Remark~\ref{rem:complex} ($2\times10^4$ random complex spectra); 9 checks. \texttt{check\_susceptibility.py}: Proposition~\ref{prop:sus} in exact rational arithmetic; 5 checks. \texttt{check\_sharp\_n2.py}: Proposition~\ref{prop:sharp}(iv), 1188 exact cases; 1 check. Python~3.12 with NumPy and SymPy; seed 20261213; each script finishes in well under one minute on a laptop (about 10~s, 1~s and 0.1~s on an Apple-silicon Mac) and writes its JSON result next to itself. No external data.
+
+\begin{thebibliography}{99}
+\bibitem{Pleb} J.~F.~Pleba\'nski, On the separation of Einsteinian substructures, J.~Math.~Phys.~18 (1977) 2511.
+\bibitem{CJD89} R.~Capovilla, T.~Jacobson, J.~Dell, General relativity without the metric, Phys.~Rev.~Lett.~63 (1989) 2325.
+\bibitem{CJD91} R.~Capovilla, J.~Dell, T.~Jacobson, A pure spin-connection formulation of gravity, Class.~Quantum Grav.~8 (1991) 59.
+\bibitem{CJDM} R.~Capovilla, J.~Dell, T.~Jacobson, L.~J.~Mason, Self-dual 2-forms and gravity, Class.~Quantum Grav.~8 (1991) 41.
+\bibitem{Kr11PRL} K.~Krasnov, Pure connection action principle for general relativity, Phys.~Rev.~Lett.~106 (2011) 251103, arXiv:1103.4498.
+\bibitem{Kr11PRD} K.~Krasnov, Gravity as a diffeomorphism-invariant gauge theory, Phys.~Rev.~D 84 (2011) 024034, arXiv:1101.4788.
+\bibitem{Kr12} K.~Krasnov, A gauge-theoretic approach to gravity, Proc.~R.~Soc.~A 468 (2012) 2129, arXiv:1202.6183.
+\bibitem{FKS} J.~Fine, K.~Krasnov, M.~Singer, Local rigidity of Einstein 4-manifolds satisfying a chiral curvature condition, Math.~Ann.~379 (2021) 569, arXiv:1910.09790.
+\bibitem{Artacho} D.~Artacho, Stability of Einstein 4-manifolds satisfying a chiral curvature condition, arXiv:2609.15159 (2026).
+\bibitem{Lewis} A.~S.~Lewis, Derivatives of spectral functions, Math.~Oper.~Res.~21 (1996) 576.
+\bibitem{KM} K.~Krasnov, E.~Mitsou, Deformations of GR, geometrodynamics and reality conditions, Class.~Quantum Grav.~38 (2021) 085009, arXiv:2012.05706.
+\bibitem{GKS} K.~Groh, K.~Krasnov, C.~F.~Steinwachs, Pure connection gravity at one loop: instanton background, JHEP 07 (2013) 187, arXiv:1304.6946.
+\bibitem{DKS1} G.~Delfino, K.~Krasnov, C.~Scarinci, Pure connection formalism for gravity: linearized theory, JHEP 03 (2015) 118, arXiv:1205.7045.
+\bibitem{DKS2} G.~Delfino, K.~Krasnov, C.~Scarinci, Pure connection formalism for gravity: Feynman rules and the graviton-graviton scattering, JHEP 03 (2015) 119, arXiv:1210.6215.
+\end{thebibliography}
+\end{document}

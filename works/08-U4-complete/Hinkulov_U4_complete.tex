@@ -1,0 +1,659 @@
+\documentclass[11pt]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,longtable}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\st}[1]{\textsf{#1}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\xor}{\mathbin{\oplus}}
+\title{The U4 Transition Model: Exact Results\\[0.3em]
+\large Channels on a binary register, Gauss-sector encoding, the transition formulas G1--G5 on hypercubes,\\
+and a minimal four-mode parity certificate}
+\author{Pavlo Hinkulov\\\small Independent researcher}
+\date{Version 1.0, 14 December 2026. Preprint, not peer reviewed.}
+\begin{document}
+\maketitle\sloppy
+\begin{abstract}
+U4 is the author's model of transitions on a binary register: internal labels $x\in\F^n$ change under classical
+measure-and-prepare channels and bit-flip jumps, and coarse levels of description are linked by the transition
+formulas change, closure, connection, evolution and consistency (G1--G5). This paper collects every result of the
+U4 programme that is proved or verified by complete enumeration, with proofs, and lists separately what is
+conditional and what is open. Part~I gives exact continuous dynamics for the idempotent channel
+$\Phi_A$, its factorisation $\Phi_A=D_1D_2R_3$ into local operations, and rate-free predictions that separate a common
+event from independent events ($\langle X_1X_2\rangle=q$ versus $q^2$), robust to the link Hamiltonian
+$-JZ_1Z_2-K(X_1+X_2)$; seven initial slopes identify all seven event rates by M\"obius inversion. Part~II encodes the
+three-bit register exactly in a lattice Gauss sector (an isometry $128\times8$ intertwining all channels), gives a
+syndrome criterion for sector preservation, a rank criterion for register closure, and an exact memory interface in
+which reduced-state autonomy fails ($|\cos 2gt|$ revival). Part~III models G1--G5 on $Q_n$: G5 holds exactly iff the
+coarse-graining is lumpable; the counts are $2,7,48,735,15524$ for $n\le5$; resonance of rates creates new
+quotients iff $w(A)=w(B)$ with $|A|\neq|B|$; two-block counts at Walsh level $k$ are polynomials of degree
+$\le k2^{k-1}$, with $N(n,2)=\binom n2+4\binom n3+12\binom n4$ confirmed by blind predictions. Part~IV gives a
+projective bit-flip model with an explicit dimension-changing law and a minimal nine-parity certificate on four modes
+with sharp bounds. Four no-go results are proved. Everything physical is conditional: no rate, unit, carrier or
+experiment is asserted, and the model is not claimed to be a law of nature.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction and status conventions}
+The U4 model originates in the author's manuscript I--VII \cite{origin}, Appendix~V (p.~208): a physical
+theory may carry an independent eight-state internal register labelled by $x\in\F^3$, on which a binary matrix $A$
+acts by the classical channel
+\begin{equation}\label{eq:PhiA}
+\Phi_A(\rho)=\sum_{x}\langle x|\rho|x\rangle\,|Ax\rangle\langle Ax| ,\qquad \Phi_A\circ\Phi_B=\Phi_{AB}.
+\end{equation}
+The source fixes supports and symmetries, not rates, clocks or a Hamiltonian, and proves that a singular $A$ cannot be
+reached as $e^{tL}$ in finite time with a bounded generator. The author's unified-physics preprint v1.19 \cite{v119}
+supplies a reduced link Hamiltonian and a class-level Pauli catalogue of a body-centred lattice gauge model; these are
+used in Parts~I--II. The transition formulas G1--G5 \cite{printV} supply the architecture studied in Part~III.
+
+\paragraph{What is new here.} Each component result already exists in the author's working records; this paper is
+the first complete, self-contained and checked account. Standard tools (GKSL semigroups, M\"obius inversion, stabiliser
+syndromes, equitable partitions, Walsh analysis) are used with references; priority is not claimed for them.
+
+\paragraph{Status labels.} Every statement carries one label.
+\st{Proven}: proved here in full within the stated model.
+\st{Verified}: checked by complete computer enumeration or exact arithmetic in the stated range.
+\st{Known}: standard, with a reference.
+\st{Conditional}: proved under assumptions declared in the statement that are not derived from the source.
+\st{No-go}: proved impossibility.
+\st{Open}: needs a definition, data or a further proof.
+A proof inside a declared model is not a physical confirmation; a numerical PASS is not a proof.
+
+\paragraph{Notation.} $X_i,Y_i,Z_i$ are Pauli operators on factor $i$; $D_i(\rho)=\sum_{a}\Pi_{i,a}\rho\Pi_{i,a}$ is
+non-selective $Z$-measurement of factor $i$; $R_3(\rho)=\tr_3\rho\otimes|0\rangle\langle0|$ resets factor $3$;
+$N_3=|1\rangle\langle1|_3$; $q=e^{-\gamma t}$; for $V\subseteq[n]$, $X_V=\prod_{i\in V}X_i$.
+
+%====================================================================
+\part{Channels on the three-bit register}
+\section{Exact dynamics of the idempotent channel (U4-01)}
+Declared inputs: $H=0$, a constant rate $\gamma\ge0$, and $A=\mathrm{diag}(1,1,0)$, so that $A^2=A$ and
+$Ax=(x_1,x_2,0)$. These choices specialise the source; they are not derived from it.
+
+\begin{proposition}[\st{Proven}]\label{prop:gksl}
+With Kraus operators $K_x=|Ax\rangle\langle x|$, $\sum_xK_x^\dagger K_x=I_8$ and $\Phi_A(\rho)=\sum_xK_x\rho K_x^\dagger$, so
+$\Phi_A$ is CPTP. The jumps $L_x=\sqrt\gamma K_x$ give the GKSL generator $\mathcal L=\gamma(\Phi_A-\Id)$ \cite{gks,lindblad}.
+\end{proposition}
+\begin{proof}
+$\sum_x K_x^\dagger K_x=\sum_x|x\rangle\langle x|=I$, hence the anticommutator term equals $\rho$ and
+$\mathcal L(\rho)=\gamma(\sum_xK_x\rho K_x^\dagger-\rho)$.
+\end{proof}
+
+\begin{theorem}[\st{Proven}]\label{thm:relax}
+If $A^2=A$ then $\Phi_A^2=\Phi_A$ and, for every initial state,
+\begin{equation}\label{eq:relax}
+\rho(t)=q\rho_0+(1-q)\Phi_A(\rho_0),\qquad q=e^{-\gamma t}.
+\end{equation}
+The same formula holds for a time-dependent integrable rate $\gamma(t)\ge0$ with $q=\exp(-\int_0^t\gamma)$.
+\end{theorem}
+\begin{proof}
+$P=\Phi_A$ and $\Id-P$ are complementary projections; the generator is $0$ on $\mathrm{im}P$ and $-\gamma$ on
+$\ker P$, so $e^{\tau(P-\Id)}=P+e^{-\tau}(\Id-P)$. For variable rate the generators at different times commute.
+\end{proof}
+
+\begin{corollary}[\st{Proven}]
+(i) For $\rho_0=I_8/8$ the probability of $x_3=1$ is $P_{\rm out}=e^{-\gamma t}/2$, and $P_{\rm out}\le\varepsilon<1/2$ iff
+$\gamma t\ge\ln(1/2\varepsilon)$.
+(ii) For finite $t$, $\det E_t=e^{-4\gamma t}$ on probability vectors and $e^{-60\gamma t}$ on $8\times8$ operators: no
+finite-time rank jump. (iii) $|{+}\rangle^{\otimes3}$ and $I_8/8$ have the same limit but differ by
+$e^{-\gamma t}(\rho_+-\rho_{\rm mix})$ at every finite time.
+\end{corollary}
+\begin{proof}
+(i) Each $x$ with $x_3=1$ keeps weight $q/8$. (ii) $\mathrm{im}P$ has dimension $4$ in $\mathbb R^8$ and $4$ in the
+$64$-dimensional operator space, so $\ker P$ has dimension $4$ and $60$. (iii) Subtract (\ref{eq:relax}) for the two
+states; their diagonals agree so their $\Phi_A$-images agree.
+\end{proof}
+
+\section{A rate-free prediction (U4-02)}
+\begin{proposition}[\st{Proven}]\label{prop:ratio}
+Under (\ref{eq:relax}), for any observable $O$ with $O_\infty=\tr[O\Phi_A(\rho_0)]$,
+$\langle O\rangle_t-O_\infty=q(\langle O\rangle_0-O_\infty)$; hence normalised relaxations of all observables coincide and
+do not depend on $\gamma$.
+\end{proposition}
+\begin{theorem}[\st{Proven}]\label{thm:five8}
+$\Phi_A$ is diagonal and supported on $x_3=0$, so $\langle X_i\rangle_t=q\langle X_i\rangle_0$ and
+$p(Z_3{=}1)_t=q\,p(Z_3{=}1)_0$. For $\rho_0=|{+}{+}{+}\rangle\langle{+}{+}{+}|$,
+\begin{equation}
+p(X_1{=}{+}1)-p(Z_3{=}1)=p(X_3{=}{+}1)-p(Z_3{=}1)=\tfrac12 .
+\end{equation}
+When $p(Z_3{=}1)$ has fallen from $1/2$ to $1/8$, the model predicts $p(X_1{=}{+}1)=p(X_3{=}{+}1)=5/8$.
+\end{theorem}
+\begin{remark}
+The first two bits keep their $Z$-distribution but lose coherence; keeping the classical label is not keeping the
+quantum information. Population data alone cannot identify the channel: two further GKSL generators reproduce the
+same populations with different coherences.
+\end{remark}
+
+\section{Factorisation and common versus independent events (U4-03)}
+\begin{lemma}[\st{Proven}]\label{lem:fact}
+For $A=\mathrm{diag}(1,1,0)$, $\Phi_A=D_1D_2R_3$; the three maps act on different factors, commute and are idempotent.
+\end{lemma}
+\begin{proof}
+On a matrix unit $|abc\rangle\langle a'b'c'|$, $R_3$ gives $0$ unless $c=c'$, else $|ab0\rangle\langle a'b'0|$; $D_1D_2$
+further require $a=a'$, $b=b'$. The result is $\delta|ab0\rangle\langle ab0|$, which is $\Phi_A$ on the same unit.
+Matrix units span all operators, and the identity extends to $\Phi\otimes\Id$.
+\end{proof}
+A common Poisson stream of events of rate $\gamma$, each applying $\Phi_A$, averages to
+$e^{-\gamma t}\sum_k\frac{(\gamma t)^k}{k!}\Phi_A^k=q\Id+(1-q)\Phi_A$. Independent streams realise the different generator
+$\gamma\sum_i(P_i-\Id)$ with $P_1=D_1,P_2=D_2,P_3=R_3$, whose channel is $E_l=\prod_i[q\Id+(1-q)P_i]$.
+
+\begin{theorem}[\st{Proven}]\label{thm:pair}
+Both models give the same single-mode statistics as Theorem~\ref{thm:five8}. For $C_{12}=\langle X_1X_2\rangle$:
+$C_{12}^{\rm common}(t)=q\,C_{12}(0)$ and $C_{12}^{\rm indep}(t)=q^2C_{12}(0)$. For $|{+}{+}{+}\rangle$ and $p=p(Z_3{=}1)$,
+\begin{equation}\label{eq:psame}
+P_{\rm same}^{\rm common}=\tfrac12+p,\qquad P_{\rm same}^{\rm indep}=\tfrac12+2p^2,
+\end{equation}
+i.e.\ $5/8$ versus $17/32$ at $p=1/8$. The common-model state remains separable:
+$q|{+}{+}{+}\rangle\langle{+}{+}{+}|+(1-q)\tfrac I2\otimes\tfrac I2\otimes|0\rangle\langle0|$.
+\end{theorem}
+\begin{proof}
+The adjoint $P_i^*$ annihilates $X_i$ and fixes operators on other factors; $R_3^*$ annihilates $N_3$. A common event
+annihilates $X_1X_2$ once (factor $q$); independent $D_1,D_2$ each must be absent (factor $q^2$). Then
+$P_{\rm same}=(1+C_{12})/2$ and $p=q/2$.
+\end{proof}
+
+\section{Observables protected by the link Hamiltonian (U4-04)}
+From v1.19 \cite{v119} (eq.~13) take $H_{\rm link}=-JZ_1Z_2-K(X_1+X_2)$, embedded as $H_{\rm link}\otimes I$ (a declared
+embedding).
+\begin{lemma}[\st{Proven}]\label{lem:protect}
+If $[H(t),O]=0$ and $\mathcal D_t^*(O)=-r\gamma(t)O$, then $\langle O\rangle_t=e^{-r\Gamma(t)}\langle O\rangle_0$ with
+$\Gamma=\int_0^t\gamma$, without assuming that $H$ commutes with the dissipator.
+\end{lemma}
+\begin{proof}
+$\frac{d}{dt}\tr(\rho O)=\tr(\rho\,(i[H,O]/\hbar+\mathcal D^*(O)))=-r\gamma\langle O\rangle$.
+\end{proof}
+\begin{theorem}[\st{Proven}]
+$[H_{\rm link},X_1X_2]=[H_{\rm link},X_3]=[H_{\rm link},N_3]=0$. Hence (\ref{eq:psame}) holds for all $J,K$, in both the common
+and the independent model. The single $\langle X_1\rangle$ is not protected ($i[H,X_1]\propto Y_1Z_2$); the moments
+$a=\langle\frac{X_1+X_2}2\rangle$, $b=\langle\frac{Y_1Z_2+Z_1Y_2}2\rangle$, $c=\langle Y_1Y_2\rangle$, $d=\langle Z_1Z_2\rangle$ obey the closed
+linear system (with $j=J/\hbar$, $k=K/\hbar$)
+\[
+\frac{d}{dt}(a,b,c,d)^{\mathsf T}=
+\begin{pmatrix}-\gamma&2j&0&0\\-2j&-\gamma&-2k&2k\\0&4k&-\gamma&0\\0&-4k&0&0\end{pmatrix}(a,b,c,d)^{\mathsf T}
+\]
+in the common model; in the independent model the $(3,3)$ entry is $-2\gamma$.
+\end{theorem}
+\begin{remark}[\st{Proven}, negative control]
+A term $\delta Z_1$ breaks the pair equality, and independent unequal rates can mimic the common criterion; the test
+discriminates declared mechanisms, it does not identify an environment uniquely.
+\end{remark}
+
+\section{Joint readout with unequal rates (U4-05)}
+Allow $\dot\rho=-\frac i\hbar[H,\rho]+\lambda(\Phi-\Id)\rho+\alpha_1(D_1-\Id)\rho+\alpha_2(D_2-\Id)\rho+\beta(R_3-\Id)\rho$
+with nonnegative integrable rates. Let $C=X_1X_2$, $N=N_3$, and $c,p,z$ the means of $C,N,CN$.
+\begin{theorem}[\st{Proven}]\label{thm:three}
+$\dot c=-(\lambda+\alpha_1+\alpha_2)c$, $\dot p=-(\lambda+\beta)p$, $\dot z=-(\lambda+\alpha_1+\alpha_2+\beta)z$. With integrated
+intensities $\Lambda,A,B$ and $u=-\ln\frac c{c_0}$, $v=-\ln\frac p{p_0}$, $w=-\ln\frac z{z_0}$:
+\[
+\Lambda=u+v-w,\qquad A=w-v,\qquad B=w-u,
+\]
+and nonnegativity is equivalent to $ab\le d\le\min(a,b)$ for the normalised means $a,b,d$. For $|{+}{+}{+}\rangle$: a
+purely independent environment gives $z=cp$; a purely common one gives $z=p$. At $c=1/4$, $p=1/8$ the probability of
+opposite $X$-signs with third bit $1$ is $0$ (common) versus $3/64$ (independent).
+\end{theorem}
+\begin{proof}
+The adjoint table: $\Phi^*$ kills $C,N,CN$; $D_{1,2}^*$ kill $C$ and $CN$ and fix $N$; $R_3^*$ kills $N$ and $CN$ and fixes $C$.
+$H$ commutes with all three operators; Lemma~\ref{lem:protect} gives the system; logarithms invert it.
+\end{proof}
+\st{Open} within this readout: $\alpha_1$ and $\alpha_2$ are not separated.
+
+\section{Identification of all seven events (U4-06)}
+Allow all seven nonempty products $P_M=\prod_{i\in M}P_i$, $M\subseteq\{1,2,3\}$, with rates $\lambda_M\ge0$, and any $H$
+acting on factors $1,2$. For $S\subseteq\{1,2,3\}$ let $O_S$ be the product of $X_1,X_2,N$ over $S$, $m_S$ its mean, and
+$a_S=-\dot m_S(0)/m_S(0)$.
+\begin{theorem}[\st{Proven}]\label{thm:seven}
+For $\rho_0=|{+}{+}{+}\rangle\langle{+}{+}{+}|$, $a_S=\sum_{M\cap S\neq\emptyset}\lambda_M$, and
+\[
+\lambda_M=\sum_{B\subseteq M}(-1)^{|M|-|B|}\bigl(a_{123}-a_{\{1,2,3\}\setminus B}\bigr),
+\]
+so all seven rates are identified by one joint $XXZ$ setting recording all eight outcomes.
+\end{theorem}
+\begin{proof}
+$P_M^*(O_S)=0$ if $M\cap S\neq\emptyset$ and $O_S$ otherwise. The Hamiltonian contributes nothing at $t=0$: write
+$O_S=A_S\otimes B_S$ with $A_S$ a product of $X_1,X_2$; $\rho_{12}=|{+}{+}\rangle\langle{+}{+}|$ commutes with $A_S$, so
+$\tr(\rho_{12}[H,A_S])=\tr([A_S,\rho_{12}]H)=0$. Inversion is M\"obius inversion on the subset lattice: the coefficient
+of $\lambda_T$ is $\sum_{T\subseteq B\subseteq M}(-1)^{|M|-|B|}=\delta_{TM}$.
+\end{proof}
+\begin{remark}
+The models $D_1D_2R_3$, $D_1R_3$, $D_2R_3$ share $c,p,z$ at all times for $J=1,K=\tfrac12$, $t=\ln4$, yet differ in initial
+single-mode slopes. Uniqueness holds for the seven declared maps only; for $n$ factors the event family has
+$2^n-1$ parameters and no polynomial tomography is claimed. \st{Verified}: seven rates
+$(1/8,\dots,7/8)$ recovered exactly from the generator derivative.
+\end{remark}
+
+%====================================================================
+\part{Gauss sector, encoding, closure and memory}
+\section{Syndromes and sector preservation (U4-07)}
+Let $G_1,\dots,G_r$ be commuting Hermitian Pauli involutions not generating $-I$, $P=\prod_j\frac{I+G_j}2$, $Q=I-P$. Encode a
+Pauli $O$ by $(x,z)\in\F^{2N}$ and set $\sigma_j(O)=x\cdot z_j+z\cdot x_j$.
+\begin{proposition}[\st{Proven}]
+$O$ preserves the sector iff $\sigma(O)=0$; $\sigma(OB)=\sigma(O)+\sigma(B)$, so completing $O$ by a product of catalogue
+operators is a linear system over $\F$, solved or refuted by Gaussian elimination in $O(rcN)$ bit operations.
+\end{proposition}
+\begin{theorem}[\st{Known}/\st{Proven}]
+A channel with Kraus operators $K_a$ preserves every state of the sector iff $QK_aP=0$ for all $a$. A constant GKSL
+generator preserves it iff $QL_aP=0$ for all $a$ and $Q(-iH/\hbar-\frac12\sum_aL_a^\dagger L_a)P=0$ \cite{ticozzi}. A zero
+initial leakage slope is not sufficient ($P=|0\rangle\langle0|$, $H=X$: leakage $\sin^2t$).
+\end{theorem}
+\begin{proof}
+Leakage from a pure $\psi\in\mathrm{im}P$ is $\sum_a\|QK_a\psi\|^2$, a sum of nonnegative terms.
+\end{proof}
+\begin{proposition}[\st{No-go} for naive identification]
+Bare dephasing $D_Z(\rho)=\frac12(\rho+Z\rho Z)$ with $Z$ anticommuting with some $G_j$ is covariant under every
+$\mathrm{Ad}_{G_j}$, yet takes a sector state out of the sector with probability $1/2$ per event. Covariance is weaker
+than preservation of a fixed sector.
+\end{proposition}
+\st{Verified}: on the 594 class-level positions of v1.19 the Gauss rank is $108$; linear search reproduces the target
+Higgs factor of the crossing term.
+
+\section{Explicit encoding of U4 in the Gauss sector (U4-08)}
+For generators of the form $G_j=Z_{m_j}\prod X_{\rm free}$ the full sector has the basis
+$V_{\rm full}|b\rangle=|Bb\rangle_{m,Z}\otimes|b\rangle_{f,X}$, $b\in\F^{486}$. On edge $0$ ($u=0,v=27$) take link factors
+$e_0,e_1$ and Higgs $h_v$ with four matter ends; the four remaining constraints are
+$Z_{m_{0u}}X_{e_0}$, $Z_{m_{1u}}X_{e_1}$, $Z_{m_{0v}}X_{e_0}X_h$, $Z_{m_{1v}}X_{e_1}X_h$.
+\begin{theorem}[\st{Proven}]\label{thm:encode}
+$V|b_1b_2b_3\rangle=|b_1,b_2,b_1\xor b_3,b_2\xor b_3\rangle_Z\otimes|b_1b_2b_3\rangle_X$ is an isometry $128\times8$ with
+$VV^\dagger=P$, $\mathrm{rank}P=8$. Logical operators $\bar Z_1=X_{e_0}$, $\bar Z_2=X_{e_1}$, $\bar Z_3=X_h$,
+$\bar X_1=X_{m_{0u}}Z_{e_0}X_{m_{0v}}$, $\bar X_2=X_{m_{1u}}Z_{e_1}X_{m_{1v}}$, $\bar X_3=X_{m_{0v}}X_{m_{1v}}Z_h$ commute
+with all $108$ source generators and satisfy $\bar OV=VO$. The lifted channels $\bar D_i$, $\bar R_3$ (Kraus
+$(I\pm\bar Z_i)/2$; $E_+$, $\bar X_3E_-$) are CPTP on the full space, commute with $P$, and intertwine:
+$\bar{\mathcal L}(V\rho V^\dagger)=V\mathcal L(\rho)V^\dagger$ for $\bar H=-J\bar Z_1\bar Z_2-K(\bar X_1+\bar X_2)$ and all seven
+$P_M$.
+\end{theorem}
+\st{Verified}: a sparse $7$-factor computation reproduces $p_3=1/8$, $P_{\rm same}=5/8$ and $17/32$ with state error
+$<8.4\cdot10^{-17}$ and Gauss leakage $<5\cdot10^{-17}$, without projection or renormalisation; $\#$SAT$=8$ for the basis
+parity constraints. \st{Open}: $\bar H$ is a chosen lift, not shown to be the restriction of the full lattice
+Hamiltonian; logical errors of weight $1$ exist, so no error protection is claimed.
+
+\section{Register closure (U4-09)}
+\begin{theorem}[\st{Proven}]\label{thm:closure}
+A Gauss-invariant Pauli with masks $(x_m,x_f;z_m,z_f)$ satisfies $x_m=Bz_f$ and acts on logical labels with
+$x_L=z_f$, $z_L=x_f+B^{\mathsf T}z_m$. For active coordinates $S$ and frozen $T$, with $\mathcal C_S$ the span of
+$V_{\rm full}|b\rangle$, $b_T=0$: $(I-P_S)OP_S=0\iff(z_f)_T=0$; otherwise $P_SOP_S=0$. Gauss invariance does not imply
+register preservation. The minimal common invariant space of a catalogue has dimension $2^r$, where $r$ is the
+$\F$-rank of the active directions and logical flip masks.
+\end{theorem}
+\st{Verified} on the class-level catalogue: $9288$ entries, $6264$ distinct masks; $436$ entries preserve the register
+($430$ as identity, $6$ nontrivially), $8852$ activate frozen coordinates; nested catalogue ranks $3\to4\to434\to486$.
+The Higgs bond $O_e=Z_{H,u}Z_{1,e}Z_{2,e}Z_{H,v}$ acts logically as $XXXX$; under $H_{\rm test}=gO_e$ the exit probability
+is $\sin^2\theta$, $1/2$ at $\theta=\pi/4$, with no Gauss violation.
+
+\section{Memory interface (U4-10)}
+Add one factor $s$ and the coherent term $\hbar g\,A\otimes X_s$ with $A=X_1X_2X_3$ (the logical Higgs bond), keeping
+$H_0\otimes I$ and the seven channels on the system. Let $Q_\pm=(I\pm X_s)/2$ and $\xi_\pm=\tr_s[(I\otimes Q_\pm)R]$.
+\begin{theorem}[\st{Proven}]\label{thm:memory}
+$\dot\xi_\pm=\mathcal L_0(\xi_\pm)\mp ig[A,\xi_\pm]$ and $\rho=\xi_++\xi_-$. For $\lambda=0$, $\sigma_s=|0\rangle\langle0|$:
+$\rho(t)=U_0[\cos^2(gt)\rho_0+\sin^2(gt)A\rho_0A]U_0^\dagger$, and the inputs $|{+}{+}0\rangle$, $|{+}{+}1\rangle$ have trace
+distance $|\cos2gt|$. Hence no map of the current reduced state alone carries the evolution from $t=\pi/4g$ to
+$\pi/2g$. With $p=\langle N_3\rangle$, $r=\langle X_1X_2Y_3X_s\rangle$, $b=\sum_{3\in M}\lambda_M$, $d=\sum_M\lambda_M$:
+\[
+\dot p=-bp-gr,\qquad \dot r=4gp-dr-2g,
+\]
+and for a pure common rate $\gamma>0$, $p_\infty=2g^2/(\gamma^2+4g^2)$.
+\end{theorem}
+\begin{proof}
+In the $X_s$ basis the Hamiltonian is block diagonal with blocks $\Omega_0\pm gA$ and the system channels do not mix
+blocks; the diagonal blocks evolve autonomously. The trace distance follows from $A|{+}{+}c\rangle\propto|{+}{+}\bar c\rangle$.
+Two different outputs from one input exclude a reduced-state map.
+\end{proof}
+\st{Verified}: $p=0.2000268271457536$ at $J=\hbar$, $K=\hbar/2$, $g=0.5$, $\gamma=1$, $t=\ln4$; $g=0$ returns $1/8$. A
+$\delta Z_s$ term breaks the label; the interface does not extend to it automatically.
+
+%====================================================================
+\part{The transition formulas G1--G5 on hypercubes}
+\section{Formulas and model}
+\begin{center}\small
+\begin{tabular}{@{}l>{$}p{0.36\linewidth}<{$}p{0.44\linewidth}@{}}
+\toprule
+& \text{Formula} & Reading\\
+\midrule
+G1 change & X'=R[X+s;\,V\mid I,\varepsilon] & input $s$ taken to an admissible new state\\
+G2 closure & R+e\Rightarrow \mathrm{Cl}(R+e) & a new relation with everything it forces\\
+G3 connection & i\rightsquigarrow_\kappa j\iff\exists O\in\mathcal O_\kappa:P_jOP_i\neq0 & sectors joined by an admissible operator\\
+G4 evolution & \dot X_\kappa=L_\kappa X_\kappa & law of motion on level $\kappa$\\
+G5 consistency & \Pi_\kappa L_{\rm parent}\simeq L_\kappa\Pi_\kappa & project-then-evolve equals evolve-then-project\\
+\bottomrule
+\end{tabular}
+\end{center}
+On $Q_n=\{0,1\}^n$ let $L_\lambda=\sum_i\lambda_i(I-X_i)$, $\lambda_i\ge0$. A partition with indicator matrix $E$ is
+\emph{lumpable} (equitable) if $L_\lambda E=EB$ \cite{kemeny}. Walsh characters $\chi_S$ satisfy $L_\lambda\chi_S=2w(S)\chi_S$,
+$w(S)=\sum_{i\in S}\lambda_i$.
+
+\section{G1, G2, G3}
+\begin{proposition}[\st{Proven}, conditional]
+If the admissible family is closed under nonempty intersections, the least admissible result containing $X+s$ exists
+iff some admissible set contains it, and equals the intersection of all such sets.
+\end{proposition}
+\begin{proposition}[\st{Proven}]
+For a preorder $R$ and $e=(a\to b)$: $\mathrm{Cl}(R+e)=R\cup\{(x,y):xRa,\ bRy\}$.
+\end{proposition}
+\begin{proof}
+Any path in $R+e$ can be shortened to use $e$ at most once (prefix before the first use, suffix after the last).
+\end{proof}
+\begin{proposition}[\st{Proven}]
+For a lumpable partition and $\mathcal O_\kappa=\{L_\lambda\}$, $P_jL_\lambda P_i\neq0$ ($i\neq j$) iff $B_{ij}\neq0$ (the rate
+$-B_{ij}>0$). Given initial colours, the coarsest lumpable refinement is unique and equivariant under rate-preserving
+symmetries \cite{cc}.
+\end{proposition}
+\begin{proof}
+$(P_jL_\lambda P_i)_{yx}=-\lambda_k$ if $y=X_kx$ joins the blocks. Refinement by rate vectors terminates; every lumpable
+refinement of the start refines every intermediate partition, since rates to a union are sums.
+\end{proof}
+\st{Verified}: all $4140$ initial partitions of $Q_3$ against direct enumeration ($48$ fixed points, $198720$ symmetry checks).
+
+\section{G4: evolution}
+\begin{proposition}[\st{Proven}]\label{prop:g4}
+$\mathcal L(\rho)=\sum_i\lambda_i(X_i\rho X_i-\rho)+\gamma(X_{[n]}\rho X_{[n]}-\rho)$ has commuting involutive terms with
+channels $\frac{1+e^{-2at}}2\Id+\frac{1-e^{-2at}}2\mathcal U$, an explicit convex combination of unitary conjugations; its
+diagonal is the weighted cube walk with antipodal jumps. Normalised Walsh attenuations give
+$q_S=w(S)+\gamma\mathbf 1_{|S|\,\rm odd}$, so singles and pairs determine $\gamma,\lambda$ and a withheld triple must satisfy
+$C_{ijk}=C_{ij}C_k$. For $n\ge2$ the generator is not identified by its diagonal action (any extra diagonal dephasing is
+invisible on populations).
+\end{proposition}
+\begin{proposition}[\st{Proven}]
+Under the Gray code the torus $C_4^{\,d}$ is $Q_{2d}$ and its Laplacian is the unit-rate cube Laplacian; the $735$
+lumpable partitions of $Q_4$ are exactly the exact block coarse-grainings of $\nu\Delta$ on the $4\times4$ torus.
+\st{Verified}: with the discrete Navier--Stokes nonlinearity and Leray projector only translation-coset partitions stay
+exact in every tested scheme ($10$ of $15$ in 2D) \cite{noteNS}.
+\end{proposition}
+
+\section{G5: consistency, resonance and counts}
+\begin{theorem}[\st{Proven}]\label{thm:g5}
+For symmetric $L_\lambda$, $\Pi=D^{-1}E^{\mathsf T}$ with $D=E^{\mathsf T}E$: $\Pi L_\lambda=B\Pi$ for some $B$ iff the partition
+is lumpable. Computing a compressed matrix alone does not guarantee this (on $Q_3$, marking one vertex gives layers
+$1,3,3,1$; the original two classes fail the identity).
+\end{theorem}
+\begin{proof}
+If $L_\lambda E=EB$ then $DB=E^{\mathsf T}L_\lambda E$ is symmetric and $\Pi L_\lambda=D^{-1}B^{\mathsf T}E^{\mathsf T}=B\Pi$.
+Conversely the transposed identity makes the span of indicators invariant.
+\end{proof}
+\st{Verified}: unit-rate lumpable partitions number $2,7,48,735,15524$ for $n=1,\dots,5$ (two independent enumerators;
+not in the OEIS on 12.12.2026). \st{Known}: the quotient matrices of two- and three-block partitions of $Q_4,Q_5$
+coincide with the complete lists of Frettl\"oh \cite{frettloh}.
+
+\begin{theorem}[\st{Proven}, resonance]\label{thm:res}
+For $\lambda_i>0$ the weighted walk has a lumpable partition that is not lumpable at unit rates iff there are disjoint
+$A,B\subseteq[n]$ with $w(A)=w(B)$ and $|A|\neq|B|$.
+\end{theorem}
+\begin{proof}
+Without a collision, equal Walsh eigenvalues have equal levels, so $L_1=p(L_\lambda)$ by interpolation and every
+$L_\lambda$-invariant span is $L_1$-invariant. With a collision colour $x$ by $u+v$, the parities over $A$ and $B$: the
+types $10$ and $01$ have rates $w(A)$, $w(B)$ to colour $0$ and the reverse to colour $2$, so the partition is lumpable iff
+$w(A)=w(B)$, and at unit rates it is not because $|A|\neq|B|$.
+\end{proof}
+If some $\lambda_j=0$ ($n\ge2$), the half $x_j=0$ as one block plus singletons is weighted-lumpable but not unit-lumpable.
+\st{Verified}: the criterion matches enumeration for all $330$ rate multisets in $\{1..8\}^4$ and $126$ in $\{1..5\}^5$;
+new partitions need not raise the total ($(2,2,2,3,3)$ on $Q_5$: $2288$ against $15524$).
+
+\begin{theorem}[\st{Proven}; computer-assisted for $E_{2,m}$]\label{thm:rows}
+Two-block unit-rate partitions at Walsh level $k$ are sign functions with spectrum on $\{0,k\}$ \cite{ff,potapov}. With
+$E_{k,m}$ counting those on $Q_m$ with all coordinates essential,
+\[
+N(n,k)=\sum_{m=k}^{k2^{k-1}}\binom nmE_{k,m},\qquad N(n,1)=n,\qquad N(n,2)=\binom n2+4\binom n3+12\binom n4,
+\]
+and $N(n,n)=1$, $N(n,n-1)=n$ for $n\ge4$, $N(3,2)=7$.
+\end{theorem}
+\begin{proof}
+Restriction to essential coordinates is a bijection preserving the spectrum; a degree-$k$ Boolean function has at most
+$k2^{k-1}$ essential variables \cite{ns}; $E_{2,2..4}=1,4,12$ come from the complete $Q_4$ enumeration. Edge rows follow
+by comparing coefficients in $f^2=1$; for $n=3$, level $2$ functions are constant on antipodal pairs, giving
+$(2^4-2)/2=7$.
+\end{proof}
+\begin{center}\small
+\begin{tabular}{@{}c rrrrrrr r@{}}
+\toprule
+$n$ & $k=1$ & 2 & 3 & 4 & 5 & 6 & 7 & total\\
+\midrule
+3 & 3 & 7 & 1 & & & & & 11\\
+4 & 4 & 34 & 4 & 1 & & & & 43\\
+5 & 5 & 110 & 70 & 5 & 1 & & & 191\\
+6 & 6 & 275 & 9800 & 447 & 6 & 1 & & 10535\\
+7 & 7 & \textbf{581} & 505715 & & & 7 & 1 & \\
+8 & 8 & \textbf{1092} & & & & & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\st{Verified}: bold entries were frozen before enumeration and matched; the full $n=6$ two-block lists agree as sets
+between a neighbour-count enumerator and an independent Walsh-interpolation enumerator; $Q_6$ has $23076$ three-block
+partitions, confirmed as a set by a second, independent algorithm: \texttt{lump3.c} (vertices in Hamming-weight order, interval pruning on partial neighbour rates) and \texttt{lumpM.c} (the $3\times3$ quotient matrix is fixed first, then vertices are coloured in index order with exact neighbour counts; $5104$ matrices) each output $23076$ partitions in restricted-growth form, and the two sorted lists are identical (\texttt{enumerators/verify\_Q6\_three\_block.sh}, about $20$\,s and $30$\,s); $E_{3,3..7}=1,0,60,9420,438480$. \st{Known}: by
+\cite[Prop.~2]{kv} degree-3 colourings have at most $10$ essential coordinates, so the $k=3$ sum ends at $m=10$; our
+class counts agree for $m\le6$. \st{Open}: $E_{3,8},E_{3,9},E_{3,10}$ and closed forms for $k\ge3$; the weighted case.
+
+%====================================================================
+\part{Bit-flip dynamics and a four-mode parity certificate}
+\section{Projective bit-flip model}
+On $\F^n$ let $Q_n=\sum_{\emptyset\neq V}\lambda_V(T_V-I)$, $T_Vf(x)=f(x\xor V)$, $\lambda_V\ge0$; it is the population part of
+$\mathcal L(\rho)=\sum_V\lambda_V(X_V\rho X_V-\rho)$. The restricted family has local rates $\kappa_i$ and one full-register
+rate $\gamma$.
+\begin{proposition}[\st{Proven}]
+For retained coordinates $W$, $Q_n(f\circ\pi_W)=(Q_Wf)\circ\pi_W$ with $\lambda^W_U=\sum_{V\cap W=U}\lambda_V$. In the
+restricted family local rates are unchanged and $\gamma$ becomes the full rate on $W$: restriction and evolution commute.
+The equal-rate model satisfies $L_{n+1}E^+=E^+L_n$ and
+$L_{n+1}E^-=E^-[\kappa(nI-A_n)+2\kappa I+\gamma(I+B_n)]$; the signed branch is not a stochastic kernel.
+\end{proposition}
+Parities $C_S(t)=e^{-2tr_S}$ with $r_S=\sum_V\lambda_V\mathbf 1_{|S\cap V|\,\rm odd}$. Define
+$d_{ij|k}=\frac1{4t}\log\frac{C_{ijk}}{C_{ij}C_k}=\sum_{V:\,k\in V,\ |V\cap\{i,j\}|=1}\lambda_V$.
+\begin{theorem}[\st{Proven}; \st{Verified} by exact enumeration]\label{thm:cert}
+On four modes the defects $d_{12|3},d_{13|4},d_{14|2}$ detect every partial jump ($2\le|V|\le3$); no two pair--single
+defects suffice; they use nine parities, the minimum over all $2^{12}$ defect subsets; and with $S_d$ their sum and $m_d$
+their minimum, the total partial rate obeys the sharp bounds $S_d-2m_d\le\Lambda\le S_d$.
+\end{theorem}
+\begin{proof}
+Each row detects three private masks and $234$; they cover all ten partial masks; two rows cover at most eight. Since
+$S_d=\Lambda+2\lambda_{234}$ and $0\le\lambda_{234}\le m_d$, both ends are attained.
+\end{proof}
+\begin{proposition}[\st{Proven}]
+Three distinct three-mode faces detect every partial jump; two fixed faces cannot (the pair they delete is seen as a
+singleton on both).
+\end{proposition}
+\begin{proposition}[\st{Proven}, detection is not reconstruction]
+$\lambda_V=(2^nt)^{-1}\sum_S(-1)^{|S\cap V|}\log C_S$ \cite{akks}. The generators $\lambda^{(\pm)}_V=\eta(1\pm(-1)^{|V|})$
+agree on all $14$ proper parities ($r_S=8\eta$) and are separated only by $C_{1234}$ ($1$ versus $e^{-32\eta t}$).
+\end{proposition}
+\paragraph{Protocol.} Joint four-bit shots at $\ge2$ times, zero-time, null and positive (programmed pair-jump)
+controls, decision rules fixed in advance; simultaneous Hoeffding--union intervals of radius
+$\sqrt{2\log(2M/\alpha)/m}$; outcomes: partial jumps required, restricted model not excluded (upper bound), or no XOR
+generator fits. \st{Verified} on synthetic counts only.
+
+%====================================================================
+\part{No-go results and overall status}
+\section{Reduction of the remaining cells}
+Five cells were left open by the source: the admissible family (G1.1), the physical colouring (G3.3), the physical
+scale (G4.4), the gluing law (D3) and the global values $k,m,g$ with the input law (D4--D5). We reduce three of them.
+
+\begin{theorem}[\st{Proven}; \st{Verified} by exhaustive classification]\label{thm:p0}
+Among the $735$ unit-rate lumpable partitions of $Q_4$, exactly $205$ have four blocks, forming $17$ classes under
+$\mathrm{Aut}(Q_4)$ (order $384$). Exactly two classes satisfy: (i) equal blocks, (ii) the quotient graph is a closed
+four-cycle without self-loops (every jump changes the channel), (iii) invariance under the antipode, so the partition
+remains lumpable with the full-register jump of the restricted family. Exactly one of them, of orbit size $3$, is
+moreover the joint value of two parity observables:
+\[
+P_0:\quad x\ \mapsto\ (x_i\xor x_j,\ x_k\xor x_l),\qquad \{i,j\}\sqcup\{k,l\}=\{1,2,3,4\},
+\]
+with quotient generator the cycle $Q_2$ at rates $\lambda_i+\lambda_j$ and $\lambda_k+\lambda_l$. The other class (orbit $6$) is
+not determined by any two Walsh characters.
+\end{theorem}
+Thus G3.3 reduces from an arbitrary colouring to the choice of one of three pairings of the four modes, consistent with
+the no-go result that four channels require singling out pairs (Section~\ref{sec:nogo}).
+
+\begin{corollary}[\st{Proven}, conditional on $P_0$]
+With $P_0$ fixed, the gaps of the cube sector needed by G1.1 are the nonzero eigenvalues of the quotient:
+$\Delta=\{2(\lambda_i+\lambda_j),\ 2(\lambda_k+\lambda_l),\ 2\textstyle\sum\lambda\}$ (plus $2\gamma$ on odd sectors in the restricted
+family); at unit rates $\{4,4,8\}$. The admissible family of G1 is then the family of $P_0$-unions of spectral subspaces.
+\end{corollary}
+
+\paragraph{Global values $k,m,g$ (D4).} The author identifies $k,m,g$ as global values of Series~I--III, named differently
+there: one kind clusters, one recurses into nodes, one branches. Series~III supplies the first two as computable functions
+of the current prime $p$ of the state, as required by C227 (a computable $\Phi(S_t)$ without future primes): for
+$f(z)=\lambda z+z^2$,
+\[
+m(p)=\mathrm{ord}_p(\lambda)\ \text{(orbits cluster into $m$-cycles)},\qquad
+k(p)=\kappa(p)=\frac{i_0}{m},\ \ f^{\circ m}(z)\equiv z+cz^{i_0+1}+\dots \pmod p\ \text{(recursion into nodes)}.
+\]
+\st{Verified}: for $\lambda=6$, $p=13$ gives $m=12$, $\kappa=2$ (first deviation at $z^{25}$, the non-minimal ramification
+of Series~III), and $p=13$ is the only prime below $140$ with $\kappa\ge2$; the U4 four-step mode exists iff $4\mid m$, and for
+$p=13$ it is $\{1,8,12,5\}=\langle\lambda^3\rangle$. \st{Open}: the branching value $g$ (candidates: the degree $2$ of
+$z^2-6$, or the $p$-fold branching of the ramification tree), and a law $\Psi$ that uses $z_t$. Because C227's equations
+hold for every $\Phi$, no prime data can confirm this identification; it is a definition supplied by the author's
+Series, now explicit and computable.
+
+\paragraph{The floor transition (found 14.12.2026; numerical, not yet proved).} A slot $M=13m+1$ is the coefficient
+of index $13n$ with $n=12m+1$ the start of block $m$. On all computed data ($m\le2380$) the slot is the block lifted one
+floor:
+\[
+v_{13}(b_{13n})=v_{13}(b_n)-6m+\varepsilon(m),\qquad \nu(13m+1)\equiv B(r)\,\nu(m)\pmod{13},\quad r=m\bmod13 ,
+\]
+with $\nu$ the normalisation of Series~III. \st{Verified}: $\varepsilon=0$ and a constant $B(r)$ in every class $r\notin\{1,4\}$
+($2002/2002$); $r=4$: $\varepsilon=1$, $\nu(13m+1)\equiv7(q+1)\nu(m)$ ($169/169$), the factor vanishing at $q\equiv12$ exactly where
+the next floor starts; $r=1$ (a slot of a slot): $\varepsilon=-1$, ratio depending only on the next digit ($155/155$); hence the
+slot step law $\nu_s(m)\equiv-3(m-1)\nu_s(m-13)$ with the same constant as the proven block law. The main term
+$\lfloor(7m+6)/13\rfloor=m+v_{13}(m!)-\Psi(m)$ is an identity. On seven lifts $\lambda=6+13k$ the class $1$ is special for every
+lift (universal floor change), while the second special class depends on the lift ($4,3,12,0$ or none). A naive extension of
+the mod-$13^2$ Dwork step law to slots is refuted; the transition is multiplicative in the index ($n\mapsto13n$), i.e.\ of
+Frobenius--Dwork type $b_{pn}\approx c\,b_n$. \st{Open}: a proof of this Frobenius congruence for the Poincar\'e function.
+
+\paragraph{Still open.} G4.4 (a conversion to energy beyond the hadronic anchor, whose frozen radius test failed) and
+D3 (a model in which CT and T partners differ: in Series~V they coincide by construction) need physical input.
+
+\section{Four impossibility results}\label{sec:nogo}
+\begin{enumerate}
+\item \st{No-go} \cite{origin} A singular $A$ cannot be realised as $e^{tL}$ at finite $t$ with a bounded generator;
+Corollary of Theorem~\ref{thm:relax} gives the explicit determinant.
+\item \st{No-go} Every finite-time continuous Markov transition matrix has diagonal $\ge e^{-t\sum\lambda}>0$; the archived
+four-channel operator $P_4$ and its flip quotient have zero diagonal, so $P_4$ is not such a transition.
+\item \st{No-go} Hamiltonian weights are not jump rates: a coherent off-diagonal probability starts at order $t^2$, a
+Markov jump at order $t$.
+\item \st{No-go} A four-channel factor of $Q_4$ with full coordinate symmetry does not exist: symmetric lumpable
+quotients have $1,2,8$ or $16$ blocks; four channels require singling out pairs of modes.
+\end{enumerate}
+
+\section{Status table}
+\begin{longtable}{@{}p{0.30\linewidth}p{0.17\linewidth}p{0.46\linewidth}@{}}
+\toprule
+Result & Status & Remaining\\
+\midrule\endhead
+Relaxation (\ref{eq:relax}), no rank jump & Proven (model) & physical $\gamma$, carrier\\
+Rate-free $5/8$ prediction & Proven (model) & data\\
+$\Phi_A=D_1D_2R_3$; $q$ vs $q^2$ & Proven & device, noise\\
+Protection by $H_{\rm link}$ & Proven & $\delta Z_1$ breaks it\\
+Three intensities from $c,p,z$ & Proven & $\alpha_1,\alpha_2$ not separated\\
+Seven rates from slopes & Proven & only 7 declared maps\\
+Syndrome and leakage criteria & Known/Proven & physical bridge open\\
+Encoding $128\times8$, intertwining & Proven, Verified & $\bar H$ is a chosen lift\\
+Register closure, rank $2^r$ & Proven, Verified & interaction weights\\
+Memory interface & Proven & real $g$, reservoir\\
+G1 least result & Conditional & admissible family\\
+G2, G3, G5 theorems & Proven & --\\
+G4 lift, rate identification & Proven (model) & units, operator, experiment\\
+Counts $2,\dots,15524$; $10535$; $23076$ & Verified (two algorithms) & --\\
+Resonance criterion & Proven & --\\
+Rows $k=1,2$, edges; degree bound & Proven & $E_{3,8..10}$, weighted case\\
+Q4 certificate, faces, $C_{1234}$ & Proven, Verified & joint counts\\
+Gluing law (C/CT/T) & Open (input) & physical operator\\
+$P_0$ (G3.3) & Proven (rules i--iv) & choice of 1 of 3 pairings\\
+Gaps (G1.1) & Proven given $P_0$ & --\\
+$k=\kappa$, $m=\mathrm{ord}$ (D4) & Verified (Series III) & $g$; law $\Psi$ using $z_t$\\
+Floors $=$ modes, 5--8 counter-flow & Conjecture (Outlook) & proof of self-similarity\\
+Floor transition $b_{13n}\approx B\,13^{-6m}b_n$ & Verified 2002+169+155 & Frobenius congruence\\
+Physical scale & Open (input) & conversion to energy\\
+Four-mode gravity Jacobian (C238) & numerical only & not physical modes\\
+\bottomrule
+\end{longtable}
+
+\section{Cell register G1.1--P1 and walls D1--D5}\label{sec:register}
+This register is carried over from the author-review draft of 12.12.2026 (\emph{Projection and Resonance on Weighted
+Hypercubes}) so that every cell of the G1--G5 programme has one status in this paper. The only change is G5.2c,
+whose independent completeness is now established (Section on G5; two algorithms, identical sets).
+\begin{longtable}{@{}p{0.16\linewidth}p{0.30\linewidth}p{0.48\linewidth}@{}}
+\toprule
+Cell & Status & Scope\\
+\midrule\endhead
+G1.1 & Proven conditional / verified finite & given admissibility; $512$ inputs $\times$ $6$ types tested\\
+G2.1 & Proven & one arrow in a preorder\\
+G3.1--2 & Proven / verified finite & given colours; $4140$ starts and $198720$ symmetry checks\\
+G3.3 & Wall (data) & observables and initial colours open\\
+G4.1 & Proven (model) & explicit CPTP lift, no uniqueness\\
+G4.2 & Proven conditional & positive attenuations, specified time and model\\
+G4.3 & Proven (model) & $105$ internal triple checks, no physical test\\
+G4.4, C1, C2 & Wall (data) & primary law, calibration, units, data and uncertainties missing; C2 depends on C1 and model choice\\
+G5.1 & Proven & positive rates, no antipodal jump; physical projection open\\
+Rate grids & Verified finite & $128/330$ and $78/126$ show additions\\
+All blocks & Verified finite & $Q_1$--$Q_4$ sets, $Q_5$ totals and distributions; no $Q_6$ total\\
+G5.2a & Verified independently & two blocks $Q_1$--$Q_6$, Walsh and neighbour-count sets agree, $10535$ on $Q_6$\\
+G5.2b & Proven & outer Walsh rows including the $Q_3$ exception\\
+G5.2c & Verified independently (was: wall, math) & $23076$ three-block partitions of $Q_6$, two algorithms, identical sets; middle-row formulas open\\
+D1--D2 & Proven conditional & \cite[\S3b]{printV}; physical interpretation open\\
+D3 & Wall (model) & gluing and physical CT choice open\\
+D4--D5 & Wall (data) & parameter definitions, sensitive measurements and external input law open\\
+P1 & Review & author review and submission decision pending\\
+\bottomrule
+\end{longtable}
+\paragraph{Branches and faces (D1--D2).} Following \cite[\S3b]{printV}, suppose the parent commutes with the last flip,
+so $T=U\otimes I+V\otimes X$ with $X$ the bit swap. The face compression returns $U$, whereas projecting by
+$I\otimes(1,0)$ intertwines with $U$ only if $V=0$. The two branches $I\otimes(1,\pm1)^{\mathsf T}/\sqrt2$ carry $U\pm V$.
+If a correction $\Delta_{n+1}$ acts there as $+\Delta_n,-\Delta_n$ respectively, then $\Delta_{n+1}=\Delta_n\otimes X$.
+Assume entries depend only on Hamming distance at each level. All distances through $n$ occur within one face, where this
+tensor vanishes. Only antipodal entries remain, hence $\Delta_n=cC_n$ with $C_n$ the complement permutation and the same
+coefficient at the next level. This coefficient has no established identification with the jump rate $\gamma$.
+\paragraph{Walls D3--D5.} D3 (\st{Wall, model}) lacks a gluing operator and a physical choice of CT. D4 (\st{Wall, data})
+is an obstruction, not a missing datum: the search map $\Psi_0(w,z)$ ignores $z$, so any two choices of $\Phi$ give the
+same output and the formulas for $k,m,g$ cannot be recovered from data; they must be supplied by a primary law. D5
+(\st{Wall, data}) requires an external input law and sensitive observables. Parameters absent from a rule cannot be
+inferred from its predictions.
+
+\section{Outlook: conjectures}\label{sec:outlook}
+The following is a conjecture of the author. It is not used anywhere in Parts~I--IV and is not among the exact results; the numerical observations quoted in it support only the self-similarity of the floors, not their identification with U4 modes.
+
+\paragraph{Conjecture (the 13-adic floors as U4 modes; author's hypothesis, not a result of this paper).} In Series~III the floor law
+$v_{13}(b_{12M+1})=-\Psi(M)$ fails only on a hierarchy of slots indexed by base-$13$ tails of $M$: floor~1, $M\equiv1$;
+floor~2, $m\equiv1,4$ ($M=13m+1$); floor~3, tails $(\cdot,1,1)$, $(\cdot,12,4)$; floor~4, a new column at
+$(d,12,4)$ with $13\mid d$. \st{Verified} (blind, prediction frozen 13.12.2026 20:42, data 23:10, $M\le30942$): the excess at
+$(d,1,1)$ equals the floor-3 law applied to the digit, $L_3(d)$ ($m=2211\mapsto7$, $m=2380\mapsto8$; $14/14$ in total), i.e.\ each
+floor repeats the previous one a level down; the excess at $(d,12,4)$ is $1+[13\mid d]$ ($13/13$, found after the data). The
+author's hypothesis: the four floors $13,13^2,13^3,13^4$ are the four U4 modes, floor $5$ repeats floor $1$, and floors
+$5$--$8$ are the counter-flow of the two counter-rotating flows of the four-mode hypercube. \st{Open}: floor $5$ starts at
+$M\approx3.7\cdot10^5$, beyond direct computation; the route is a proof of the self-similarity from the digit-product
+structure of Series~III, which would give all floors at once. A further $25$ slot values for $m\le4554$ are frozen.
+
+
+\section{Scope}
+The results are exact statements about declared finite models. They do not derive $\gamma$, rates, units, a carrier,
+a microscopic Hamiltonian or the full lattice dynamics, and no experiment has been performed. The register labels are
+not spacetime dimensions and are not identified with a particle. ``Theory of everything'' is not claimed; the value of
+the programme is that each stated prediction ($5/8$; $17/32$; $z=p$ versus $z=cp$; seven slopes; the nine-parity
+certificate) can be falsified by a specified measurement.
+
+\paragraph{Reproducibility.} The bundle contains \texttt{check\_parts\_I\_II.py}, an independent re-implementation
+(NumPy/SciPy, under one second) of Parts~I--II that reproduces every identity and number quoted there, including
+$p=0.2000268271457536$ (19/19; the encoding is checked against the four reduced constraints, the full check against
+all $108$ generators being part of the original U4-08 study); \texttt{check\_theorems.py} for Part~IV (14/14 exact
+checks); and the C sources of the G1--G5 enumerators with the frozen predictions, including the two independent $Q_6$ three-block enumerators and the script \texttt{enumerators/verify\_Q6\_three\_block.sh} that compares their outputs. Text: CC~BY~4.0; code: MIT. AI-assisted drafting and
+internal checks are not external peer review.
+
+\begin{thebibliography}{20}
+\bibitem{origin} P.~Hinkulov, Collected manuscript I--VII (2026), Appendix V, p.~208; selected pages 29, 55, 155, 180, 208 attached.
+\bibitem{v119} P.~Hinkulov, Unified physics preprint, version 1.19 (2026), attached.
+\bibitem{printV} P.~Hinkulov, The U1--U4 framework on a closed cube basis, Series V, v3.5 (2026).
+\bibitem{noteNS} P.~Hinkulov, Cube lumpings and the discrete Navier--Stokes equations on $4^d$ tori, Series V, Note NS (2026).
+\bibitem{gks} V.~Gorini, A.~Kossakowski, E.~C.~G.~Sudarshan, J.~Math.~Phys.~17 (1976) 821.
+\bibitem{lindblad} G.~Lindblad, Commun.~Math.~Phys.~48 (1976) 119.
+\bibitem{ticozzi} F.~Ticozzi, L.~Viola, Quantum Markovian subsystems: invariance, attractivity, and control, IEEE Trans.~Autom.~Control 53 (2008) 2048--2063.
+\bibitem{kemeny} J.~G.~Kemeny, J.~L.~Snell, \emph{Finite Markov Chains}, Van Nostrand, 1960.
+\bibitem{cc} A.~Cardon, M.~Crochemore, Theoret.~Comput.~Sci.~19 (1982) 85.
+\bibitem{potapov} V.~N.~Potapov, Discrete Math.~312 (2012) 1269.
+\bibitem{ff} D.~G.~Fon-Der-Flaass, Siberian Math.~J.~48 (2007) 740.
+\bibitem{frettloh} D.~Frettl\"oh, arXiv:2402.18457 (2024).
+\bibitem{kv} D.~S.~Krotov, A.~A.~Valyuzhenich, Discrete Math.~347 (2024) 114138.
+\bibitem{ns} N.~Nisan, M.~Szegedy, Comput.~Complexity 4 (1994) 301.
+\bibitem{akks} M.~Ardiyansyah, D.~Kosta, K.~Kubjas, J.~Math.~Biol.~(2021), doi:10.1007/s00285-021-01656-5.
+\bibitem{maxwell} P.~Hinkulov, Maxwell-driven real-bundle holonomy in a four-mode fermionic model, Zenodo (2026), doi:10.5281/zenodo.22749546.
+\end{thebibliography}
+\end{document}
